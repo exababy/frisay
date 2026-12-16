@@ -7,6 +7,7 @@ if (!defined('IN_SCRIPT') && !defined('IN_ADMIN')) {
 require_once dirname(__DIR__, 2) . '/core/ModuleBase.php';
 require_once __DIR__ . '/lib/AntepliVitrinService.php';
 require_once __DIR__ . '/lib/AntepliVitrinBulkInstaller.php';
+require_once __DIR__ . '/lib/AntepliSocialService.php';
 
 /**
  * Antepli Vitrin — "antepli" (Antepli Ustalar) mağaza temasının yönetim modülü.
@@ -17,6 +18,7 @@ require_once __DIR__ . '/lib/AntepliVitrinBulkInstaller.php';
  * - FriSay modüllerinin toplu kurulumu
  * - Demo vitrin: kerebiç, kahke, kuru pasta, İzmir bombası… (isteğe bağlı)
  * - QR menü (/menu): bölüm, çeşit ve fiyat listesi; kurumsal üst menü
+ * - Sosyal bağlantı sayfası (/sosyal): menülerde görünmeyen "link in bio" sayfası
  *
  * Güncelleme dostu: şema sürümü ayarlarda tutulur, boot() sırasında
  * eksik tablo/kolonlar otomatik eklenir. Modülü yeniden kurmak gerekmez.
@@ -31,10 +33,14 @@ class AntepliVitrinModule extends ModuleBase
 
 	public array $adminStylesheets = ['admin.css'];
 
-	/** /menu → QR menü, /magaza → e-ticaret vitrinleri (şablonlar: templates/antepli/menu.tpl, magaza.tpl) */
+	/**
+	 * /menu → QR menü, /magaza → e-ticaret vitrinleri (şablonlar: templates/antepli/menu.tpl, magaza.tpl)
+	 * /sosyal → sosyal bağlantı sayfası (şablon modülde: assets/templates/front/sosyal.tpl)
+	 */
 	public array $routes = [
 		'menu' => 'front/menu.php',
 		'magaza' => 'front/shop.php',
+		'sosyal' => 'front/social.php',
 	];
 
 	public function install(): bool
@@ -165,6 +171,14 @@ class AntepliVitrinModule extends ModuleBase
 				$flash = $result['message'];
 				$flashType = $result['success'] ? 'success' : 'warning';
 				$tab = 'menu';
+			} elseif (Tools::isSubmit('cvSocialSave')) {
+				$result = AntepliSocialService::save($_POST);
+				$flash = $result['message'];
+				$tab = 'sosyal';
+			} elseif (Tools::isSubmit('cvSocialReset')) {
+				AntepliSocialService::reset();
+				$flash = 'Sosyal bağlantı sayfası hazır listeye döndürüldü.';
+				$tab = 'sosyal';
 			} elseif (Tools::isSubmit('cvLoadDemo')) {
 				require_once __DIR__ . '/lib/AntepliVitrinDemo.php';
 				$result = AntepliVitrinDemo::load();
@@ -177,10 +191,18 @@ class AntepliVitrinModule extends ModuleBase
 		$smarty->assign([
 			'cvFlash' => $flash,
 			'cvFlashType' => $flashType,
-			'cvTab' => in_array($tab, ['vitrin', 'genel', 'menu', 'moduller'], true) ? $tab : 'vitrin',
+			'cvTab' => in_array($tab, ['vitrin', 'genel', 'menu', 'sosyal', 'moduller'], true) ? $tab : 'vitrin',
 			'cvMenu' => AntepliMenuService::getMenu(false),
 			'cvMenuUrl' => AntepliMenuService::menuUrl(),
 			'cvQrLib' => $this->getAssetUrl('js/qrcode.js'),
+			'cvSocial' => [
+				'url' => AntepliSocialService::url(),
+				'title' => AntepliSocialService::title(),
+				'bio' => AntepliSocialService::bio(),
+				'links' => AntepliSocialService::links(),
+				'icons' => AntepliSocialService::iconNames(),
+				'customized' => AntepliSocialService::isCustomized(),
+			],
 			'cvSettings' => AntepliVitrinService::getSettings(),
 			'cvCategories' => AntepliVitrinService::getAdminCategories(),
 			'cvPalettes' => AntepliVitrinService::palettes(),

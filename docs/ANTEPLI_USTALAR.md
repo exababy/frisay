@@ -47,10 +47,11 @@ Site üç bölüme ayrılır:
 | `/` | **Tek sayfalık tanıtım:** giriş kutuları, Hakkımızda, Vizyon & Misyon, menü önizlemesi, online sipariş önizlemesi, iletişim. Üst menüdeki Hakkımızda / Vizyon & Misyon / İletişim bu sayfadaki bölümlere kaydırır. |
 | `/menu` | **QR menü:** sepetsiz, sade bölüm → çeşit → fiyat listesi. Masalardaki QR kod bu adrese gider. |
 | `/magaza` | **E-ticaret:** kargoyla satılan ürünlerin vitrinleri (kategori, ürün, sepet ve ödeme sayfaları buradan devam eder). |
+| `/sosyal` | **Sosyal bağlantı sayfası:** Instagram vb. profile konacak tek bağlantı (logo, kısa açıklama, düğmeler). Sitenin menülerinde ve site haritasında yer almaz, arama motorlarına kapalıdır. Antepli Vitrin → **Sosyal (bağlantı sayfası)** sekmesinden düzenlenir; kaydedilene kadar bağlantılar site ayarlarından (menü, mağaza, WhatsApp, Instagram, telefon, adres) üretilir. |
 
 - **Metinler:** Hakkımızda ve Vizyon & Misyon içerikleri Admin → Sayfalar bölümündeki aynı adlı sayfalardan gelir. Vizyon & Misyon sayfasındaki her başlık (H2/H3) ana sayfada ayrı bir kart olur.
 - **QR menü yönetimi:** Admin → Modüller → Antepli Vitrin → **QR Menü** sekmesi. Bölüm ekleme/silme, her çeşit için ad, açıklama, fiyat, birim, etiket, sıra ve görsel. Fiyatı 0 bırakılan çeşitte fiyat görünmez. Aynı sekmeden QR kod PNG olarak indirilir.
-- **İlk menü içeriği:** Menü boşsa kafe çeşitleri (poğaça, börek, simit & açma, sandviç, pizza, tatlı çeşitler) fotoğraflarıyla bir kez yüklenir (`modules/antepli-vitrin/assets/menu/`). Adlar taslaktır, fiyatlar boştur.
+- **İlk menü içeriği:** Menü boşsa kafe çeşitleri (poğaça, börek, simit & açma, sandviç, pizza, tatlı çeşitler) fotoğraflarıyla bir kez yüklenir (`modules/antepli-vitrin/assets/menu/`). Adlar taslaktır, fiyatlar piyasa ortalamasına göre tahminidir.
 - **Üst menü:** Ana Sayfa, Hakkımızda, Vizyon & Misyon, Menü, Online Sipariş, İletişim. Eski vitrin (kategori) menüsüne dönmek için Antepli Vitrin → Ana sayfa & genel → "Üst menü içeriği" alanını "Mağaza" yapın.
 - Yüklenen menü görselleri `modules/antepli-vitrin/assets/uploads/menu/` klasöründe tutulur (git dışında, güncellemelerde korunur).
 - **FriSay sürümü:** Tema FriSay 3.2'nin `default` temasını altyapı olarak kullanır (sepet, ödeme, hesap, ürün sayfaları). FriSay güncellemesinden sonra Admin → Güncelleme ekranından bekleyen adımları çalıştırın.

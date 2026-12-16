@@ -1,0 +1,263 @@
+/* /sosyal — sosyal medya bağlantı sayfası. Siteden bağımsız, tek başına yüklenir. */
+
+:root {
+	--sl-ink: #3b1f0f;
+	--sl-ink-soft: #7a6555;
+	--sl-bg: #f6ecdc;
+	--sl-card: #fffaf2;
+	--sl-line: rgba(59, 31, 15, .14);
+	--sl-accent: #f5d7a1;
+	--sl-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body.sl {
+	margin: 0;
+	min-height: 100vh;
+	min-height: 100dvh;
+	background: var(--sl-bg);
+	color: var(--sl-ink);
+	font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	font-size: 16px;
+	line-height: 1.4;
+	-webkit-font-smoothing: antialiased;
+}
+
+.sl__wrap {
+	position: relative;
+	width: 100%;
+	max-width: 520px;
+	margin: 0 auto;
+	padding: calc(28px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ---- Paylaş ---- */
+.sl__share {
+	position: absolute;
+	top: calc(16px + env(safe-area-inset-top));
+	right: 16px;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid var(--sl-line);
+	border-radius: 50%;
+	background: var(--sl-card);
+	color: var(--sl-ink);
+	cursor: pointer;
+	transition: transform .2s var(--sl-ease), background-color .2s;
+}
+
+.sl__share:active { transform: scale(.94); }
+
+.sl__share-tip {
+	position: absolute;
+	top: 50%;
+	right: calc(100% + 8px);
+	transform: translateY(-50%);
+	max-width: 60vw;
+	padding: 7px 12px;
+	border-radius: 999px;
+	background: var(--sl-ink);
+	color: #fff7ea;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s;
+}
+
+.sl__share.is-tip .sl__share-tip { opacity: 1; }
+
+/* ---- Başlık ---- */
+.sl__head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 20px 8px 26px;
+	text-align: center;
+}
+
+.sl__logo {
+	display: block;
+	width: 112px;
+	height: 112px;
+}
+
+.sl__logo img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.sl__title {
+	margin: 16px 0 0;
+	font-family: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -.02em;
+}
+
+.sl__bio {
+	max-width: 34ch;
+	margin: 8px 0 0;
+	color: var(--sl-ink-soft);
+	font-size: 15px;
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+/* ---- Bağlantılar ---- */
+.sl__links {
+	display: grid;
+	gap: 12px;
+}
+
+.sl__link {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 68px;
+	padding: 12px 18px 12px 12px;
+	border: 1px solid var(--sl-line);
+	border-radius: 22px;
+	background: var(--sl-card);
+	color: var(--sl-ink);
+	text-decoration: none;
+	transition: transform .25s var(--sl-ease), border-color .2s, background-color .2s;
+	animation: sl-in .6s var(--sl-ease) both;
+	animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+.sl__link--primary {
+	border-color: var(--sl-ink);
+	background: var(--sl-ink);
+	color: #fff7ea;
+}
+
+.sl__icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 14px;
+	background: var(--sl-accent);
+	color: var(--sl-ink);
+}
+
+.sl__text {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 2px;
+}
+
+.sl__text strong {
+	overflow: hidden;
+	font-size: 16px;
+	font-weight: 700;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sl__text small {
+	overflow: hidden;
+	color: var(--sl-ink-soft);
+	font-size: 13px;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sl__link--primary .sl__text small { color: rgba(255, 247, 234, .72); }
+
+.sl__arrow {
+	flex: none;
+	opacity: .45;
+	transition: transform .25s var(--sl-ease), opacity .2s;
+}
+
+.sl__link:active { transform: scale(.985); }
+
+@media (hover: hover) {
+	.sl__link:hover { transform: translateY(-2px); border-color: var(--sl-ink); }
+	.sl__link:hover .sl__arrow { transform: translate(2px, -2px); opacity: 1; }
+	.sl__share:hover { background: var(--sl-accent); }
+}
+
+.sl__link:focus-visible,
+.sl__share:focus-visible,
+.sl__socials a:focus-visible,
+.sl__logo:focus-visible,
+.sl__foot a:focus-visible {
+	outline: 2px solid var(--sl-ink);
+	outline-offset: 3px;
+}
+
+/* ---- Sosyal simgeler ---- */
+.sl__socials {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin: 26px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sl__socials a {
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border: 1px solid var(--sl-line);
+	border-radius: 50%;
+	color: var(--sl-ink);
+	transition: background-color .2s, transform .2s var(--sl-ease);
+}
+
+@media (hover: hover) {
+	.sl__socials a:hover { background: var(--sl-accent); transform: translateY(-2px); }
+}
+
+.sl__foot {
+	margin-top: 22px;
+	text-align: center;
+}
+
+.sl__foot a {
+	color: var(--sl-ink-soft);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+@keyframes sl-in {
+	from { opacity: 0; transform: translateY(14px); }
+	to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 600px) {
+	.sl__wrap { padding-top: 56px; }
+	.sl__title { font-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sl__link { animation: none; }
+	.sl__link,
+	.sl__arrow,
+	.sl__share,
+	.sl__socials a { transition: none; }
+}

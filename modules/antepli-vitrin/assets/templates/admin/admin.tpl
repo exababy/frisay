@@ -29,6 +29,7 @@
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'vitrin'} active{/if}" href="{$moduleConfigUrl}?tab=vitrin">Kategori vitrinleri</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'genel'} active{/if}" href="{$moduleConfigUrl}?tab=genel">Ana sayfa &amp; genel</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'menu'} active{/if}" href="{$moduleConfigUrl}?tab=menu">QR Menü</a></li>
+		<li class="nav-item"><a class="nav-link{if $cvTab == 'sosyal'} active{/if}" href="{$moduleConfigUrl}?tab=sosyal">Sosyal (bağlantı sayfası)</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'moduller'} active{/if}" href="{$moduleConfigUrl}?tab=moduller">Modüller (toplu kurulum)</a></li>
 	</ul>
 
@@ -387,6 +388,74 @@
 	})();
 	</script>
 	{/literal}
+	{/if}
+
+	{if $cvTab == 'sosyal'}
+	<div class="admin-panel p-3 cv-admin__panel">
+		<h3 class="h6">Sosyal bağlantı sayfası</h3>
+		<p class="text-muted small mb-3">
+			Instagram, TikTok vb. profilinize koyacağınız tek bağlantı: <a href="{$cvSocial.url|escape}" target="_blank" rel="noopener">{$cvSocial.url|escape}</a><br>
+			Bu sayfa sitenin menülerinde yer almaz ve arama motorlarına kapalıdır. İlk bağlantı koyu (öne çıkan) düğme olarak gösterilir.
+			{if !$cvSocial.customized}<br><strong>Şu an hazır liste gösteriliyor</strong> (WhatsApp, Instagram, telefon ve adres site ayarlarından gelir). Kaydettiğinizde buradaki liste geçerli olur.{/if}
+		</p>
+		<form method="post">
+			<input type="hidden" name="token" value="{$adminToken}">
+			<div class="row g-3 mb-3">
+				<div class="col-md-4">
+					<label class="form-label small mb-1">Başlık</label>
+					<input type="text" name="social_title" value="{$cvSocial.title|escape}" class="form-control" maxlength="80">
+				</div>
+				<div class="col-md-8">
+					<label class="form-label small mb-1">Kısa açıklama</label>
+					<input type="text" name="social_bio" value="{$cvSocial.bio|escape}" class="form-control" maxlength="200">
+				</div>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-sm align-middle cv-admin__table">
+					<thead>
+						<tr>
+							<th style="width:96px">Sıra</th>
+							<th>Başlık</th>
+							<th>Alt yazı</th>
+							<th>Adres</th>
+							<th style="width:170px">Simge</th>
+							<th style="width:48px">Sil</th>
+						</tr>
+					</thead>
+					<tbody>
+						{assign var=cvSocialRows value=$cvSocial.links|@count}
+						{section name=r loop=$cvSocialRows+3}
+						{assign var=i value=$smarty.section.r.index}
+						{if $i < $cvSocialRows}{assign var=l value=$cvSocial.links[$i]}{else}{assign var=l value=['title' => '', 'sub' => '', 'url' => '', 'icon' => 'link']}{/if}
+						<tr{if $i >= $cvSocialRows} class="table-light"{/if}>
+							<td><input type="number" name="links[{$i}][pos]" value="{if $i < $cvSocialRows}{$i+1}{/if}" class="form-control form-control-sm px-2 text-center" style="min-width:64px" min="0" step="1"></td>
+							<td><input type="text" name="links[{$i}][title]" value="{$l.title|escape}" class="form-control form-control-sm" maxlength="80"{if $i >= $cvSocialRows} placeholder="Yeni bağlantı"{/if}></td>
+							<td><input type="text" name="links[{$i}][sub]" value="{$l.sub|escape}" class="form-control form-control-sm" maxlength="120"></td>
+							<td><input type="text" name="links[{$i}][url]" value="{$l.url|escape}" class="form-control form-control-sm" maxlength="500"{if $i >= $cvSocialRows} placeholder="https://… ya da menu"{/if}></td>
+							<td>
+								<select name="links[{$i}][icon]" class="form-select form-select-sm">
+									{foreach $cvSocial.icons as $iconKey => $iconLabel}
+									<option value="{$iconKey|escape}"{if $l.icon == $iconKey} selected{/if}>{$iconLabel|escape}</option>
+									{/foreach}
+								</select>
+							</td>
+							<td class="text-center">{if $i < $cvSocialRows}<input type="checkbox" name="links[{$i}][delete]" value="1" class="form-check-input" aria-label="Sil">{/if}</td>
+						</tr>
+						{/section}
+					</tbody>
+				</table>
+			</div>
+			<p class="form-text">
+				Adres: tam bağlantı (<code>https://…</code>), telefon (<code>tel:+905…</code>), e-posta (<code>mailto:…</code>) ya da site içi yol (<code>menu</code>, <code>magaza</code>, <code>/</code>).
+				Başlığı ya da adresi boş satır kaydedilmez. Alttaki boş satırlar yeni bağlantı eklemek içindir; daha fazlası için kaydedip devam edin.
+				Sayfanın altındaki sosyal medya simgeleri Ayarlar › sosyal medya bağlantılarından gelir.
+			</p>
+			<button type="submit" name="cvSocialSave" value="1" class="btn btn-dark">Kaydet</button>
+			{if $cvSocial.customized}
+			<button type="submit" name="cvSocialReset" value="1" class="btn btn-outline-secondary ms-2" formnovalidate onclick="return confirm('Kayıtlı bağlantılar silinip hazır listeye dönülsün mü?');">Hazır listeye dön</button>
+			{/if}
+		</form>
+	</div>
 	{/if}
 
 	{if $cvTab == 'moduller'}
