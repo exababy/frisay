@@ -34,11 +34,8 @@
 					<h1 class="cv-hero__title" data-cv-split>{$cv.hero_title|default:'Antep\'in ustalığı, her gün taze.'|escape}</h1>
 					<p class="cv-hero__text cv-anim" style="--d:.5s">{$cv.hero_text|default:'Fıstıklı kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastadan İzmir bombasına; ustalarımızın elinden, her gün sıcak fırından.'|escape}</p>
 					<div class="cv-hero__cta cv-anim" style="--d:.6s">
-						<a href="#cvVitrinler" class="cv-btn cv-btn--primary" data-cv-scroll>{$cv.hero_cta|default:'Vitrini keşfet'|escape}</a>
-						{if $cv.hero_cta2|default:'' != ''}
-						{assign var=_cta2 value=$cv.hero_cta2_url|default:'contact'}
-						<a href="{if $_cta2|substr:0:4 == 'http'}{$_cta2|escape}{else}{$domain}{$_cta2|escape}{/if}" class="cv-hero__more">{$cv.hero_cta2|escape}</a>
-						{/if}
+						<a href="{$cv.menu_url|default:($domain|cat:'menu')|escape}" class="cv-btn cv-btn--primary">Menüyü gör</a>
+						<a href="{$cv.shop_url|default:($domain|cat:'magaza')|escape}" class="cv-hero__more">Online sipariş</a>
 					</div>
 					{assign var=_badges value=$cv.badges|default:['Bol Antep fıstığı','Günlük üretim','Kiloyla & kutuyla']}
 					{if $_badges|@count}
@@ -71,10 +68,10 @@
 					<p class="cv-bento__seal-text"><strong>Her gün</strong> taze üretim</p>
 				</div>
 
-				<a href="#cvVitrinler" class="cv-tile cv-tile--line cv-bento__go" data-cv-scroll>
+				<a href="{$cv.shop_url|default:($domain|cat:'magaza')|escape}" class="cv-tile cv-tile--line cv-bento__go">
 					<span class="cv-bento__go-num">{if isset($categoryBlocks)}{$categoryBlocks|@count}{else}0{/if}</span>
-					<span class="cv-bento__go-label">vitrin, tepsi tepsi</span>
-					<span class="cv-bento__go-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+					<span class="cv-bento__go-label">vitrin, online sipariş</span>
+					<span class="cv-bento__go-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
 				</a>
 			</div>
 		</div>
@@ -96,115 +93,102 @@
 	<div class="cv-container cv-home__hook cv-home__hook--slider" data-cv-reveal>{$hooks.home_slider nofilter}</div>
 	{/if}
 
-	{* ================= VİTRİNLER ================= *}
-	<div class="cv-showcases" id="cvVitrinler">
-		<div class="cv-container">
-			<header class="cv-section-head" data-cv-reveal>
-				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>{$categoryBlocks|@count} vitrin</p>
-				<h2 class="cv-section-head__title">{$cv.showcase_title|default:'Vitrinlerimiz'|escape}</h2>
-				<p class="cv-section-head__text">{$cv.showcase_text|default:'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi.'|escape}</p>
-			</header>
-		</div>
-
-		{if $categoryBlocks|@count > 1}
-		<nav class="cv-picker" data-cv-picker aria-label="Vitrin seçici">
-			<div class="cv-picker__track" data-cv-picker-track>
-				<span class="cv-picker__indicator" data-cv-picker-indicator aria-hidden="true"></span>
-				{foreach $categoryBlocks as $block name=pick}
-					{assign var=_cid value=$block.category.id_category}
-					<a href="#vitrin-{$_cid}" class="cv-picker__pill" data-cv-pill="vitrin-{$_cid}">{$block.category.category_name|escape}</a>
+	{* ================= HAKKIMIZDA ================= *}
+	{assign var=op value=AntepliVitrinService::onePage()}
+	<section class="cv-op cv-op--about" id="hakkimizda">
+		<div class="cv-container cv-op__about">
+			<div class="cv-op__about-copy" data-cv-reveal>
+				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Biz kimiz</p>
+				<h2 class="cv-section-head__title">{$op.about.title|default:'Hakkımızda'|escape}</h2>
+				<div class="cv-prose">
+					{if $op.about.html != ''}{$op.about.html nofilter}{else}<p>{$cv.footer_text|default:''|escape}</p>{/if}
+				</div>
+			</div>
+			<div class="cv-op__about-media" data-cv-reveal>
+				{foreach $op.menu as $ms name=am}
+					{if $smarty.foreach.am.index > 3}{break}{/if}
+					{if $ms.image != ''}<figure class="cv-op__shot cv-op__shot--{$smarty.foreach.am.index}"><img src="{$ms.image|escape}" alt="{$ms.name|escape}" loading="lazy" decoding="async"></figure>{/if}
 				{/foreach}
 			</div>
-		</nav>
-		{/if}
-
-		<div class="cv-container cv-showcases__list">
-			{foreach $categoryBlocks as $block name=vit}
-				{assign var=_cid value=$block.category.id_category}
-				{assign var=_st value=$cv.styles[$_cid]|default:[]}
-				{include file='./partials/pal.tpl' id=$_cid idx=$smarty.foreach.vit.index assign=_pal}
-				{include file='./partials/vitrin.tpl'
-					products=$block.products
-					title=$block.category.category_name
-					url=$block.url
-					pal=$_pal
-					tagline=$_st.tagline|default:''
-					ribbon=$_st.ribbon|default:''
-					vid="vitrin-{$_cid}"
-					mode='shelf'
-					idx=$smarty.foreach.vit.index
-					eagerFirst=false}
-			{foreachelse}
-				{if isset($featuredProducts) && $featuredProducts|@count > 0}
-					{include file='./partials/vitrin.tpl' products=$featuredProducts title='Günün vitrini' url=$domain|cat:'special' pal='susam' tagline='Kategorilerinizi “Ana sayfada göster” olarak işaretleyince her biri ayrı vitrin olur.' vid='vitrin-gunun' mode='shelf' idx=0}
-				{else}
-					<div class="cv-empty" data-cv-reveal>
-						<p>Vitrinler hazırlanıyor. Yönetim panelinden kategorileri “Ana sayfada göster” olarak işaretleyin.</p>
-					</div>
-				{/if}
-			{/foreach}
-
-			{if isset($newProducts) && $newProducts|@count > 0 && $categoryBlocks|@count > 0}
-				{include file='./partials/vitrin.tpl' products=$newProducts title='Fırından yeni çıktı' url='' pal='tereyagi' tagline='Tepsiden vitrine yeni gelenler' vid='vitrin-yeni' mode='shelf' idx=$categoryBlocks|@count}
-			{/if}
-
-			{if isset($dealProducts) && $dealProducts|@count > 0}
-				{include file='./partials/vitrin.tpl' products=$dealProducts title='Günün fırsatları' url=$domain|cat:'special' pal='bayram' tagline='İndirimli lezzetler tükenmeden' vid='vitrin-firsat' mode='shelf' idx=$categoryBlocks|@count + 1}
-			{/if}
-		</div>
-	</div>
-
-	{if $hooks.home_promo_slider}
-	<div class="cv-container cv-home__hook" data-cv-reveal>{$hooks.home_promo_slider nofilter}</div>
-	{/if}
-
-	{* ================= USTALIK ================= *}
-	<section class="cv-craft">
-		<div class="cv-container">
-			<header class="cv-section-head" data-cv-reveal>
-				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Sipariş</p>
-				<h2 class="cv-section-head__title">Fırından kapınıza</h2>
-			</header>
-			<ol class="cv-craft__list">
-				<li class="cv-craft__item" data-cv-reveal style="--i:0">
-					<span class="cv-craft__num">01</span>
-					<svg class="cv-craft__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h36M10 30c0-9 6-16 14-16s14 7 14 16"/><path d="M18 30c0-5 2.5-9 6-11M30 30c0-5-2.5-9-6-11M24 19v11"/><path d="M8 36h32"/></svg>
-					<h3>Vitrinden seçin</h3>
-					<p>Kerebiç, kahke, kuru pasta… Rafları gezin, dilediğinizi sepete ekleyin.</p>
-				</li>
-				<li class="cv-craft__item" data-cv-reveal style="--i:1">
-					<span class="cv-craft__num">02</span>
-					<svg class="cv-craft__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32v22H8z"/><path d="M8 18l4-8h24l4 8M24 18v22M18 26h12"/></svg>
-					<h3>Özenle kutulanır</h3>
-					<p>Siparişiniz sıcak fırından alınır, ezilmeden özel kutusuna yerleştirilir.</p>
-				</li>
-				<li class="cv-craft__item" data-cv-reveal style="--i:2">
-					<span class="cv-craft__num">03</span>
-					<svg class="cv-craft__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 14h24v18H4zM28 20h8l6 6v6H28z"/><circle cx="12" cy="35" r="4"/><circle cx="35" cy="35" r="4"/></svg>
-					<h3>Taze teslim</h3>
-					<p>Paketiniz aynı gün yola çıkar, tazeliğinden ödün vermeden kapınıza gelir.</p>
-				</li>
-			</ol>
 		</div>
 	</section>
 
-	{if $hooks.home_text|default:''}
-	<div class="cv-container cv-home__hook" data-cv-reveal>{$hooks.home_text nofilter}</div>
+	{* ================= VİZYON & MİSYON ================= *}
+	{if $op.vision|@count}
+	<section class="cv-op cv-op--vision" id="vizyon-misyon">
+		<div class="cv-container">
+			<header class="cv-section-head" data-cv-reveal>
+				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Neye inanıyoruz</p>
+				<h2 class="cv-section-head__title">Vizyon &amp; Misyon</h2>
+			</header>
+			<div class="cv-op__vision">
+				{foreach $op.vision as $vb name=vb}
+				<article class="cv-op__card cv-op__card--{$smarty.foreach.vb.index % 3}" data-cv-reveal style="--i:{$smarty.foreach.vb.index}">
+					<span class="cv-op__card-num" aria-hidden="true">{$smarty.foreach.vb.iteration|string_format:'%02d'}</span>
+					<h3>{$vb.title|escape}</h3>
+					<div class="cv-prose">{$vb.html nofilter}</div>
+				</article>
+				{/foreach}
+			</div>
+		</div>
+	</section>
 	{/if}
+
+	{* ================= MENÜ (önizleme → /menu) ================= *}
+	{if $op.menu|@count}
+	<section class="cv-op cv-op--menu" id="menu">
+		<div class="cv-container">
+			<header class="cv-op__head" data-cv-reveal>
+				<div>
+					<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Mağazada · {$op.menu_count} çeşit</p>
+					<h2 class="cv-section-head__title">{$cv.menu_title|default:'Menü'|escape}</h2>
+					{if $cv.menu_intro|default:'' != ''}<p class="cv-section-head__text">{$cv.menu_intro|escape}</p>{/if}
+				</div>
+				<a href="{$cv.menu_url|escape}" class="cv-link">Tüm menü<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+			</header>
+			<div class="cv-op__menu">
+				{foreach $op.menu as $ms}
+				<a href="{$cv.menu_url|escape}#menu-{$ms.id}" class="cv-op__menu-tile" data-cv-reveal>
+					<span class="cv-op__menu-img">{if $ms.image != ''}<img src="{$ms.image|escape}" alt="" loading="lazy" decoding="async">{/if}</span>
+					<span class="cv-op__menu-name">{$ms.name|escape}</span>
+					<span class="cv-op__menu-count">{$ms.count} çeşit</span>
+				</a>
+				{/foreach}
+			</div>
+		</div>
+	</section>
+	{/if}
+
+	{* ================= ONLINE SİPARİŞ (önizleme → /magaza) ================= *}
+	{assign var=_shopItems value=$newProducts|default:[]}
+	{if !$_shopItems|@count && isset($featuredProducts)}{assign var=_shopItems value=$featuredProducts}{/if}
+	{if $_shopItems|@count}
+	<section class="cv-op cv-op--shop" id="online-siparis">
+		<div class="cv-container">
+			{include file='./partials/vitrin.tpl' products=$_shopItems title='Kargoyla kapınıza' url=$cv.shop_url pal='susam' tagline='Kuru pasta, kurabiye, kahke ve kerebiç; özenle kutulanır, taze gönderilir.' ribbon='Online sipariş' vid='vitrin-online' mode='shelf' idx=0}
+		</div>
+	</section>
+	{/if}
+
 	{if $hooks.home_bottom}
 	<div class="cv-container cv-home__hook" data-cv-reveal>{$hooks.home_bottom nofilter}</div>
 	{/if}
 
-	{* ================= TOPLU SİPARİŞ ================= *}
-	<section class="cv-cta" data-cv-reveal>
+	{* ================= İLETİŞİM ================= *}
+	<section class="cv-cta cv-op--contact" id="iletisim" data-cv-reveal>
 		<div class="cv-container cv-cta__inner">
 			<div class="cv-cta__copy">
-				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Kurumsal &amp; özel gün</p>
-				<h2>Bayram, misafir ve kurumsal <em>ikramlarınız</em> için</h2>
-				<p>Kiloyla kuru pasta, karışık bayram paketleri ve firmanıza özel ikram kutuları hazırlıyoruz.</p>
+				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>İletişim</p>
+				<h2>Bayram, misafir ve kurumsal <em>ikramlarınız</em> için bize yazın</h2>
+				<ul class="cv-op__contact">
+					{if $contactPhone|default:'' != ''}<li><span>Telefon</span><a href="tel:{$contactPhoneTel|default:$contactPhone|escape}">{$contactPhone|escape}</a></li>{/if}
+					{if $contactEmail|default:'' != ''}<li><span>E-posta</span><a href="mailto:{$contactEmail|escape}">{$contactEmail|escape}</a></li>{/if}
+					{if $contactAddress|default:'' != ''}<li><span>Adres</span>{$contactAddress|escape}</li>{/if}
+					{if $openHour|default:'' != ''}<li><span>Çalışma saatleri</span>{$openHour|escape} – {$closeHour|default:''|escape}</li>{/if}
+				</ul>
 			</div>
 			<div class="cv-cta__actions">
-				<a href="{$domain}contact" class="cv-btn cv-btn--light">Teklif isteyin</a>
+				<a href="{$domain}contact" class="cv-btn cv-btn--light">Mesaj gönderin</a>
 				{if $cv.whatsapp_link|default:'' != ''}
 				<a href="{$cv.whatsapp_link|escape}" class="cv-btn cv-btn--ghost-light" target="_blank" rel="noopener">WhatsApp</a>
 				{/if}

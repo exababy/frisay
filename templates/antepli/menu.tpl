@@ -57,7 +57,7 @@
 				<h2>Kargoyla gönderdiklerimiz</h2>
 				<p>Kuru pasta, kurabiye, kahke ve kerebiç çeşitlerimizi sitemizden sipariş verebilirsiniz.</p>
 			</div>
-			<a href="{$domain}#cvVitrinler" class="cv-btn cv-btn--light">Online siparişe git</a>
+			<a href="{$antepli.shop_url|default:($domain|cat:'magaza')|escape}" class="cv-btn cv-btn--light">Online siparişe git</a>
 		</aside>
 	{else}
 		<div class="cv-empty">

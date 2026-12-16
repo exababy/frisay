@@ -38,14 +38,22 @@ Yeni nesil, uygulama hissi veren bir pastane vitrini: Bricolage Grotesque kalın
 
 ---
 
-## 1.1 QR menü ve kurumsal üst menü
+## 1.1 Site yapısı: tek sayfa + menü + mağaza
 
-- **Menü sayfası:** `/menu` adresinde sade bir liste yayınlanır (bölüm → çeşit → fiyat, görselli). Sepet yoktur; mağazadaki masalara konacak QR kod bu adrese gider.
-- **Yönetim:** Admin → Modüller → Antepli Vitrin → **QR Menü** sekmesi. Bölüm ekleme/silme, her çeşit için ad, açıklama, fiyat, birim, etiket, sıra ve görsel. Fiyatı 0 bırakılan çeşitte fiyat görünmez. Aynı sekmeden QR kod PNG olarak indirilir.
-- **İlk içerik:** Menü boşsa kafe çeşitleri (poğaça, börek, simit & açma, sandviç, pizza, tatlı çeşitler) fotoğraflarıyla bir kez yüklenir (`modules/antepli-vitrin/assets/menu/`). Adlar taslaktır, fiyatlar boştur.
-- **Üst menü:** Varsayılan olarak "kurumsal" düzendedir: Ana Sayfa, Hakkımızda, Vizyon & Misyon, Menü. Vitrin (kategori) listesine dönmek için Antepli Vitrin → Ana sayfa & genel → "Üst menü içeriği" alanını "Mağaza" yapın. Ana sayfadaki vitrinler (kargoyla satılan ürünler) iki düzende de yerinde kalır.
-- **Sayfalar:** "Vizyon & Misyon" sayfası taslak metinle oluşturulur; "Hakkımızda" yalnızca FriSay'in hazır metnindeyse taslakla değiştirilir. İkisi de Admin → Sayfalar bölümünden düzenlenir.
+Site üç bölüme ayrılır:
+
+| Adres | İçerik |
+|-------|--------|
+| `/` | **Tek sayfalık tanıtım:** giriş kutuları, Hakkımızda, Vizyon & Misyon, menü önizlemesi, online sipariş önizlemesi, iletişim. Üst menüdeki Hakkımızda / Vizyon & Misyon / İletişim bu sayfadaki bölümlere kaydırır. |
+| `/menu` | **QR menü:** sepetsiz, sade bölüm → çeşit → fiyat listesi. Masalardaki QR kod bu adrese gider. |
+| `/magaza` | **E-ticaret:** kargoyla satılan ürünlerin vitrinleri (kategori, ürün, sepet ve ödeme sayfaları buradan devam eder). |
+
+- **Metinler:** Hakkımızda ve Vizyon & Misyon içerikleri Admin → Sayfalar bölümündeki aynı adlı sayfalardan gelir. Vizyon & Misyon sayfasındaki her başlık (H2/H3) ana sayfada ayrı bir kart olur.
+- **QR menü yönetimi:** Admin → Modüller → Antepli Vitrin → **QR Menü** sekmesi. Bölüm ekleme/silme, her çeşit için ad, açıklama, fiyat, birim, etiket, sıra ve görsel. Fiyatı 0 bırakılan çeşitte fiyat görünmez. Aynı sekmeden QR kod PNG olarak indirilir.
+- **İlk menü içeriği:** Menü boşsa kafe çeşitleri (poğaça, börek, simit & açma, sandviç, pizza, tatlı çeşitler) fotoğraflarıyla bir kez yüklenir (`modules/antepli-vitrin/assets/menu/`). Adlar taslaktır, fiyatlar boştur.
+- **Üst menü:** Ana Sayfa, Hakkımızda, Vizyon & Misyon, Menü, Online Sipariş, İletişim. Eski vitrin (kategori) menüsüne dönmek için Antepli Vitrin → Ana sayfa & genel → "Üst menü içeriği" alanını "Mağaza" yapın.
 - Yüklenen menü görselleri `modules/antepli-vitrin/assets/uploads/menu/` klasöründe tutulur (git dışında, güncellemelerde korunur).
+- **FriSay sürümü:** Tema FriSay 3.2'nin `default` temasını altyapı olarak kullanır (sepet, ödeme, hesap, ürün sayfaları). FriSay güncellemesinden sonra Admin → Güncelleme ekranından bekleyen adımları çalıştırın.
 
 ---
 

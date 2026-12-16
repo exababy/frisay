@@ -21,10 +21,17 @@
 		</span>
 		<span>{'Cart'|translate}</span>
 	</a>
+{if $antepli.nav_mode|default:'kurumsal' == 'kurumsal' && $antepli.shop_url|default:'' != ''}
+	<a href="{$antepli.shop_url|escape}" class="cv-bottom-nav__item{if $pageName == 'magaza' || $pageName == 'category' || $pageName == 'product'} is-active{/if}">
+		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5"/></svg>
+		<span>Mağaza</span>
+	</a>
+	{else}
 	<a href="{$domain}favorites" class="cv-bottom-nav__item{if $pageName == 'favorites'} is-active{/if}">
 		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
 		<span>{'Favorites'|translate}</span>
 	</a>
+	{/if}
 	<a href="{$domain}{if $isLoggedIn}my-account{else}login{/if}" class="cv-bottom-nav__item{if $pageName == 'my-account' || $pageName == 'login'} is-active{/if}">
 		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
 		<span>{if $isLoggedIn}Hesabım{else}{'Login'|translate}{/if}</span>

@@ -96,6 +96,22 @@
 	}, { passive: true });
 	onScroll();
 
+	// Yan menüde aynı sayfadaki bir bölüme (#hakkimizda gibi) gidilince menü kapanır
+	var drawerEl = doc.getElementById('cvDrawer');
+	if (drawerEl) {
+		drawerEl.addEventListener('click', function (e) {
+			var link = e.target.closest ? e.target.closest('a[href*="#"]') : null;
+			if (!link) return;
+			var url;
+			try { url = new URL(link.href, window.location.href); } catch (err) { return; }
+			if (url.pathname !== window.location.pathname || !url.hash || !doc.getElementById(url.hash.slice(1))) return;
+			if (window.bootstrap && window.bootstrap.Offcanvas) {
+				var oc = window.bootstrap.Offcanvas.getInstance(drawerEl);
+				if (oc) oc.hide();
+			}
+		});
+	}
+
 	/* ------------------------------------------------------------------
 	 * 4) Arama paneli
 	 * ------------------------------------------------------------------ */

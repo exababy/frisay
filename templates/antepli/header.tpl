@@ -117,7 +117,6 @@
 							{foreach $_navLinks as $nl}
 							<li><a href="{$nl.url|escape}" class="cv-nav__link{if $pageName == $nl.slug || ($pageName == 'cms' && $_cmsSlug == $nl.slug)} is-active{/if}">{$nl.label|escape}</a></li>
 							{/foreach}
-							<li><a href="{$domain}contact" class="cv-nav__link{if $pageName == 'contact'} is-active{/if}">{'Contact Us'|translate}</a></li>
 						{else}
 						<li class="cv-nav__mega">
 							<button type="button" class="cv-nav__link" aria-haspopup="true">Vitrinler</button>
@@ -172,7 +171,7 @@
 </header>
 
 <main class="page cv-main" role="main" id="cvMain">
-{if $pageName != 'home' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}
+{if $pageName != 'home' && $pageName != 'magaza' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}
 <div class="cv-container sm-container sm-page-wrap cv-page-wrap">
 {include file='default/partials/breadcrumb.tpl'}
 {/if}

@@ -31,9 +31,10 @@ class AntepliVitrinModule extends ModuleBase
 
 	public array $adminStylesheets = ['admin.css'];
 
-	/** /menu → QR menü sayfası (şablon: templates/antepli/menu.tpl) */
+	/** /menu → QR menü, /magaza → e-ticaret vitrinleri (şablonlar: templates/antepli/menu.tpl, magaza.tpl) */
 	public array $routes = [
 		'menu' => 'front/menu.php',
+		'magaza' => 'front/shop.php',
 	];
 
 	public function install(): bool

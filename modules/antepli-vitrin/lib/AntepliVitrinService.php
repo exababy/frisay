@@ -12,7 +12,10 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.3.0';
+	public const VERSION = '1.4.0';
+
+	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
+	public const SHOP_ROUTE = 'magaza';
 
 	/** Şema sürümü — tablo/kolon değişince artırın. */
 	public const SCHEMA_VERSION = 1;
@@ -620,6 +623,7 @@ class AntepliVitrinService
 			'nav_mode' => $settings['AU_NAV_MODE'] === 'magaza' ? 'magaza' : 'kurumsal',
 			'nav_links' => self::navLinks(),
 			'menu_url' => AntepliMenuService::menuUrl(),
+			'shop_url' => rtrim((string) ($GLOBALS['domain'] ?? ''), '/') . '/' . self::SHOP_ROUTE,
 			'menu_title' => $settings['AU_MENU_TITLE'] !== '' ? $settings['AU_MENU_TITLE'] : 'Menü',
 			'menu_intro' => $settings['AU_MENU_INTRO'],
 			'menu_note' => $settings['AU_MENU_NOTE'],
@@ -636,7 +640,8 @@ class AntepliVitrinService
 	/* ------------------------------------------------------------------ */
 
 	/**
-	 * Kurumsal üst menü bağlantıları (yalnızca var olan sayfalar listelenir).
+	 * Kurumsal üst menü: ana sayfa tek sayfadır (bölümlere çapa ile gidilir),
+	 * QR menü ve mağaza ayrı sayfalardır.
 	 *
 	 * @return list<array{label: string, url: string, slug: string}>
 	 */
@@ -645,27 +650,106 @@ class AntepliVitrinService
 		global $domain;
 
 		$base = rtrim((string) $domain, '/') . '/';
-		$links = [['label' => 'Ana Sayfa', 'url' => $base, 'slug' => 'home']];
+		$menuTitle = trim((string) Settings::get('AU_MENU_TITLE'));
+
+		return [
+			['label' => 'Ana Sayfa', 'url' => $base, 'slug' => 'home'],
+			['label' => 'Hakkımızda', 'url' => $base . '#hakkimizda', 'slug' => 'hakkimizda'],
+			['label' => 'Vizyon & Misyon', 'url' => $base . '#vizyon-misyon', 'slug' => 'vizyon-misyon'],
+			['label' => $menuTitle !== '' ? $menuTitle : 'Menü', 'url' => $base . AntepliMenuService::ROUTE, 'slug' => AntepliMenuService::ROUTE],
+			['label' => 'Online Sipariş', 'url' => $base . self::SHOP_ROUTE, 'slug' => self::SHOP_ROUTE],
+			['label' => 'İletişim', 'url' => $base . '#iletisim', 'slug' => 'iletisim'],
+		];
+	}
+
+	/**
+	 * Tek sayfalık ana sayfanın içerikleri: Hakkımızda ve Vizyon & Misyon metinleri
+	 * (Sayfalar/CMS'ten), menü bölümlerinin önizlemesi.
+	 *
+	 * @return array{about: array{title: string, html: string}, vision: list<array{title: string, html: string}>, menu: list<array<string, mixed>>, menu_count: int}
+	 */
+	public static function onePage(): array
+	{
+		$out = ['about' => ['title' => 'Hakkımızda', 'html' => ''], 'vision' => [], 'menu' => [], 'menu_count' => 0];
 
 		try {
 			if (class_exists('Cms')) {
-				foreach (['hakkimizda' => 'Hakkımızda', 'vizyon-misyon' => 'Vizyon & Misyon'] as $slug => $fallback) {
-					$page = Cms::getBySlug($slug);
+				$about = Cms::getBySlug('hakkimizda');
 
-					if ($page && (int) ($page['active'] ?? 1) === 1) {
-						$title = trim((string) ($page['title'] ?? ''));
-						$links[] = ['label' => $title !== '' ? $title : $fallback, 'url' => $base . $slug, 'slug' => $slug];
-					}
+				if ($about && (int) ($about['active'] ?? 1) === 1) {
+					$out['about'] = ['title' => (string) ($about['title'] ?? 'Hakkımızda'), 'html' => (string) ($about['content'] ?? '')];
+				}
+
+				$vision = Cms::getBySlug('vizyon-misyon');
+
+				if ($vision && (int) ($vision['active'] ?? 1) === 1) {
+					$out['vision'] = self::splitByHeadings((string) ($vision['content'] ?? ''), (string) ($vision['title'] ?? 'Vizyon & Misyon'));
 				}
 			}
+
+			foreach (AntepliMenuService::getMenu(true) as $section) {
+				$image = '';
+
+				foreach ($section['items'] as $item) {
+					if ((string) $item['image_url'] !== '') {
+						$image = (string) $item['image_url'];
+						break;
+					}
+				}
+
+				$count = count($section['items']);
+				$out['menu_count'] += $count;
+				$out['menu'][] = [
+					'id' => (int) $section['id_section'],
+					'name' => (string) $section['name'],
+					'note' => (string) $section['note'],
+					'count' => $count,
+					'image' => $image,
+				];
+			}
 		} catch (Throwable $e) {
-			error_log('antepli-vitrin nav: ' . $e->getMessage());
+			error_log('antepli-vitrin onepage: ' . $e->getMessage());
 		}
 
-		$menuTitle = trim((string) Settings::get('AU_MENU_TITLE'));
-		$links[] = ['label' => $menuTitle !== '' ? $menuTitle : 'Menü', 'url' => $base . AntepliMenuService::ROUTE, 'slug' => AntepliMenuService::ROUTE];
+		return $out;
+	}
 
-		return $links;
+	/**
+	 * CMS içeriğini h2/h3 başlıklarına göre kartlara böler ("Misyonumuz", "Vizyonumuz"…).
+	 *
+	 * @return list<array{title: string, html: string}>
+	 */
+	private static function splitByHeadings(string $html, string $fallbackTitle): array
+	{
+		$html = trim($html);
+
+		if ($html === '') {
+			return [];
+		}
+
+		$parts = preg_split('#<h[23][^>]*>(.*?)</h[23]>#is', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+		if (!is_array($parts) || count($parts) < 3) {
+			return [['title' => $fallbackTitle, 'html' => $html]];
+		}
+
+		$blocks = [];
+		$intro = trim((string) $parts[0]);
+
+		if ($intro !== '') {
+			$blocks[] = ['title' => $fallbackTitle, 'html' => $intro];
+		}
+
+		for ($i = 1; $i + 1 < count($parts); $i += 2) {
+			$title = trim(html_entity_decode(strip_tags((string) $parts[$i]), ENT_QUOTES, 'UTF-8'));
+			$body = trim((string) $parts[$i + 1]);
+
+			if ($title !== '' || $body !== '') {
+				$blocks[] = ['title' => $title, 'html' => $body];
+			}
+		}
+
+		return $blocks;
 	}
 
 	/** Menü boşsa hazır kafe çeşitlerini (fotoğraflarıyla, fiyatsız) bir kez yükler. */

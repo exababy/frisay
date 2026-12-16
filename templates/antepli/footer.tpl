@@ -1,7 +1,7 @@
 {assign var=t4IsAuthScreen value=(isset($authMode) && $authMode == 'gate')}
 {assign var=_t4js value=$domain|cat:'templates/default/js/'}
 {if !$t4IsAuthScreen}
-{if $pageName != 'home' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}</div>{/if}
+{if $pageName != 'home' && $pageName != 'magaza' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}</div>{/if}
 </main>
 
 {include file='default/plugin/schema-jsonld.tpl'}
