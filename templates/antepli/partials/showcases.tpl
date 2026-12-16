@@ -6,7 +6,7 @@
 			<header class="cv-section-head" data-cv-reveal>
 				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>{$categoryBlocks|@count} vitrin</p>
 				<h2 class="cv-section-head__title">{$cv.showcase_title|default:'Vitrinlerimiz'|escape}</h2>
-				<p class="cv-section-head__text">{$cv.showcase_text|default:'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi.'|escape}</p>
+				<p class="cv-section-head__text">{$cv.showcase_text|default:'Ürünleri çeşidine göre ayırdık. İstediğiniz bölüme bakıp sipariş verebilirsiniz.'|escape}</p>
 			</header>
 		</div>
 
@@ -49,11 +49,11 @@
 			{/foreach}
 
 			{if isset($newProducts) && $newProducts|@count > 0 && $categoryBlocks|@count > 0}
-				{include file='./vitrin.tpl' products=$newProducts title='Fırından yeni çıktı' url='' pal='tereyagi' tagline='Tepsiden vitrine yeni gelenler' vid='vitrin-yeni' mode='shelf' idx=$categoryBlocks|@count}
+				{include file='./vitrin.tpl' products=$newProducts title='Yeni ürünler' url='' pal='tereyagi' tagline='Mağazaya son eklediklerimiz' vid='vitrin-yeni' mode='shelf' idx=$categoryBlocks|@count}
 			{/if}
 
 			{if isset($dealProducts) && $dealProducts|@count > 0}
-				{include file='./vitrin.tpl' products=$dealProducts title='Günün fırsatları' url=$domain|cat:'special' pal='bayram' tagline='İndirimli lezzetler tükenmeden' vid='vitrin-firsat' mode='shelf' idx=$categoryBlocks|@count + 1}
+				{include file='./vitrin.tpl' products=$dealProducts title='Günün fırsatları' url=$domain|cat:'special' pal='bayram' tagline='Şu an indirimde olan ürünler' vid='vitrin-firsat' mode='shelf' idx=$categoryBlocks|@count + 1}
 			{/if}
 		</div>
 	</div>

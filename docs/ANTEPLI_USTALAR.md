@@ -1,6 +1,6 @@
 # Antepli Ustalar — Tema + Modül + Plesk Kurulumu
 
-Bu dal, FriSay 3.0.2 üzerine **Antepli Ustalar** (Sıcak Fırından · Patisserie) için şunları ekler:
+Bu dal, FriSay 3.0.2 üzerine **Antepli Ustalar** için şunları ekler:
 
 | Parça | Konum | Ne yapar |
 |-------|-------|----------|
@@ -25,7 +25,7 @@ Yeni nesil, uygulama hissi veren bir pastane vitrini: Bricolage Grotesque kalın
 3. Hero: bento düzeni. Büyük koyu kutuda başlık ("Antep'in ustalığı, *her gün taze.*"), butonlar ve rozetler; yanında üç ürün fotoğrafı kutusu (admin'den girilen adresler, yoksa her vitrinin ilk ürün fotoğrafı ve vitrin adı etiketi), dönen "Sıcak Fırından · Antepli Ustalar" mührü ve vitrin sayısını gösteren kutu
 4. Büyük harfli kayan ürün bandı
 5. **Vitrinlerimiz**: yüzen hap sekmeler (kayan dolgu göstergesi, scrollspy) ve her kategori için "Vitrin 01, 02…" başlıklı ayrı vitrin. Her vitrin kendi tonunda yuvarlak bir panel; mobilde kaydırılan raf, masaüstünde oklar ve sürükleme
-6. "Fırından kapınıza" üç kart, kurumsal / bayram siparişi paneli, yuvarlak köşeli koyu footer
+6. "Sipariş nasıl gelir?" üç kart, kurumsal / bayram siparişi paneli, yuvarlak köşeli koyu footer
 7. Mobilde ekranın altında yüzen koyu menü çubuğu (Ana sayfa, Vitrinler, Sepet, Favoriler, Hesap)
 
 **10 vitrin tonu:** Susam, Fıstık (adaçayı), Kakao (koyu), Tereyağı, Ceviz, Mağaza yeşili, Bordo (koyu), Tahin, Mürdüm, Espresso (koyu). Ton seçilmezse kategori adına göre otomatik atanır ("Kerebiç" → fıstık, "Kahke" → susam, "İzmir Bombası" → bordo, "Bayram" → espresso…).

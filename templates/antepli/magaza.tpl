@@ -10,7 +10,7 @@
 				<div>
 					<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Online sipariş</p>
 					<h1 class="cv-shop__title">Kargoyla kapınıza</h1>
-					<p class="cv-shop__text">Kuru pasta, kurabiye, kahke ve kerebiç çeşitlerimizi buradan sipariş verebilirsiniz. Özenle kutulanır, taze gönderilir.</p>
+					<p class="cv-shop__text">Kuru pasta, kurabiye, kahke ve kerebiç çeşitlerimizi buradan sipariş verebilirsiniz. Siparişiniz kutulanıp kargoyla gönderilir.</p>
 				</div>
 				<ul class="cv-shop__facts">
 					<li><strong>{if isset($categoryBlocks)}{$categoryBlocks|@count}{else}0{/if}</strong> vitrin</li>

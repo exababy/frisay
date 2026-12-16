@@ -18,7 +18,10 @@ class AntepliSocialService
 	public const KEY_TITLE = 'AU_SOCIAL_TITLE';
 	public const KEY_BIO = 'AU_SOCIAL_BIO';
 	public const MAX_LINKS = 20;
-	public const DEFAULT_BIO = 'Kerebiç, kahke ve kuru pasta. Sıcak fırından, her gün taze.';
+	public const DEFAULT_BIO = 'Kuru pasta, kurabiye, kahke ve kerebiç.';
+
+	/** Önceki sürümün hazır tanıtım yazısı (elle değiştirilmediyse yenisiyle değişir) */
+	public const OLD_BIO = 'Kerebiç, kahke ve kuru pasta. Sıcak fırından, her gün taze.';
 
 	public static function url(): string
 	{

@@ -75,7 +75,7 @@
 
 		{if $menuCategories|@count > 1}
 		<nav class="cv-other" data-cv-reveal aria-label="Diğer vitrinler">
-			<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Keşfetmeye devam</p>
+			<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Mağaza</p>
 			<h2 class="cv-other__title">Diğer vitrinler</h2>
 			<ul class="cv-other__list">
 				{foreach $menuCategories as $oc name=oth}

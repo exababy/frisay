@@ -79,7 +79,7 @@
 {if !$t4IsAuthScreen}
 {include file='./partials/drawer.tpl'}
 
-{assign var=cvAnnounce value=$cv.announce|default:'Sıcak fırından, her gün taze · Kerebiç, kahke ve kuru pasta'}
+{assign var=cvAnnounce value=$cv.announce|default:'Kuru pasta, kurabiye, kahke ve kerebiç çeşitlerimizi sitemizden sipariş verebilirsiniz.'}
 {if $cvAnnounce != ''}
 <div class="cv-announce" role="note">
 	<div class="cv-announce__track">

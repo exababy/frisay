@@ -17,7 +17,7 @@ class AntepliMenuSeed
 	public static function data(): array
 	{
 		return [
-			['Poğaçalar', 'Her sabah taze, sıcak fırından', [
+			['Poğaçalar', 'Her sabah taze çıkar', [
 				['Sade Poğaça', '', 'sade-pogaca.jpg', 20, 'adet'],
 				['Peynirli Poğaça', 'Beyaz peynirli', 'peynirli-pogaca.jpg', 25, 'adet'],
 				['Susamlı Poğaça', 'Susam ve çörek otlu', 'susamli-pogaca.jpg', 25, 'adet'],
@@ -50,7 +50,7 @@ class AntepliMenuSeed
 				['Susamlı Açma', '', 'susamli-acma.jpg', 25, 'adet'],
 				['Tahıllı Açma', 'Ay çekirdeği, susam ve keten tohumlu', 'tahilli-acma.jpg', 30, 'adet'],
 			]],
-			['Sandviçler', 'Taze ekmek, günlük yeşillik', [
+			['Sandviçler', '', [
 				['Somun Sandviç', 'Peynir, domates, salatalık, marul', 'somun-sandvic.jpg', 90, 'adet'],
 				['Çıtır Ekmek Sandviç', 'Kaşar, beyaz peynir, domates, salatalık, marul', 'citir-ekmek-sandvic.jpg', 110, 'adet'],
 				['Zeytinli Ekmek Sandviç', 'Peynir, domates, salatalık, marul', 'zeytinli-ekmek-sandvic.jpg', 110, 'adet'],
