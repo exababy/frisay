@@ -21,7 +21,7 @@
 	<meta name="robots" content="index, follow">
 	<meta name="publisher" content="{$siteName|escape}" />
 	<meta name="language" content="{$selectLang}">
-	<link rel="icon" type="image/x-icon" href="{$domain}img/favicon.ico?v=1">
+	<link rel="icon" type="image/x-icon" href="{$domain}img/favicon.ico?v=2">
 	{if $lcpImage}
 	<link rel="preload" as="image" href="{$lcpImage|escape}" fetchpriority="high">
 	{/if}

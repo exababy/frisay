@@ -276,7 +276,7 @@ class AntepliSocialService
 			'site_url' => self::base(),
 			'host' => self::host(),
 			'css' => self::base() . 'modules/antepli-vitrin/assets/css/sosyal.css?v=' . AntepliVitrinService::VERSION,
-			'favicon' => self::base() . 'img/favicon.ico',
+			'favicon' => self::base() . 'img/favicon.ico?v=' . AntepliVitrinService::VERSION,
 		];
 	}
 
