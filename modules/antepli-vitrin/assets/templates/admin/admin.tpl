@@ -8,7 +8,7 @@
 			<span class="cv-admin__logo" aria-hidden="true"><img src="{$cvLogoUrl|escape}" alt=""></span>
 			<div>
 				<h2 class="cv-admin__title">Antepli Vitrin <small>v{$cvVersion|escape}</small></h2>
-				<p class="cv-admin__lead">Her ürün grubu ayrı bir vitrin. Vitrin tonlarını, sloganları ve ana sayfa metinlerini buradan yönetin.</p>
+				<p class="cv-admin__lead">Tema ayarları: vitrinler, ana sayfa metinleri, QR menü ve sosyal sayfa.</p>
 			</div>
 		</div>
 		<div class="cv-admin__status">
@@ -26,18 +26,18 @@
 	</div>
 
 	<ul class="nav nav-tabs cv-admin__tabs" role="tablist">
-		<li class="nav-item"><a class="nav-link{if $cvTab == 'vitrin'} active{/if}" href="{$moduleConfigUrl}?tab=vitrin">Kategori vitrinleri</a></li>
+		<li class="nav-item"><a class="nav-link{if $cvTab == 'vitrin'} active{/if}" href="{$moduleConfigUrl}?tab=vitrin">Vitrinler</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'genel'} active{/if}" href="{$moduleConfigUrl}?tab=genel">Ana sayfa &amp; genel</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'menu'} active{/if}" href="{$moduleConfigUrl}?tab=menu">QR Menü</a></li>
-		<li class="nav-item"><a class="nav-link{if $cvTab == 'sosyal'} active{/if}" href="{$moduleConfigUrl}?tab=sosyal">Sosyal (bağlantı sayfası)</a></li>
-		<li class="nav-item"><a class="nav-link{if $cvTab == 'moduller'} active{/if}" href="{$moduleConfigUrl}?tab=moduller">Modüller (toplu kurulum)</a></li>
+		<li class="nav-item"><a class="nav-link{if $cvTab == 'sosyal'} active{/if}" href="{$moduleConfigUrl}?tab=sosyal">Sosyal sayfa</a></li>
+		<li class="nav-item"><a class="nav-link{if $cvTab == 'moduller'} active{/if}" href="{$moduleConfigUrl}?tab=moduller">Modüller</a></li>
 	</ul>
 
 	{if $cvTab == 'vitrin'}
 	<div class="admin-panel p-3 cv-admin__panel">
 		<p class="text-muted small mb-3">
-			Ana sayfada yalnızca <strong>“Ana sayfada göster”</strong> işaretli kategoriler vitrin olarak listelenir (sıra: Kategoriler sayfasındaki ana sayfa sırası).
-			Palet seçmezseniz kategori adına göre otomatik renk atanır (ör. “Kerebiç” → fıstık yeşili, “Kahke” → susam, “İzmir Bombası” → vişne).
+			Sitede yalnızca <strong>“Ana sayfada göster”</strong> işaretli kategoriler görünür. Sıra, Kategoriler sayfasındaki sıradır.
+			Renk seçmezseniz otomatik atanır.
 		</p>
 		<form method="post">
 			<input type="hidden" name="token" value="{$adminToken}">
@@ -47,9 +47,9 @@
 						<tr>
 							<th>Kategori</th>
 							<th class="text-center">Ana sayfada</th>
-							<th>Vitrin paleti</th>
-							<th>Slogan</th>
-							<th>Kurdele</th>
+							<th>Renk</th>
+							<th>Açıklama</th>
+							<th>Etiket</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -81,8 +81,8 @@
 									{/foreach}
 								</select>
 							</td>
-							<td><input type="text" name="styles[{$c.id_category}][tagline]" value="{$c.style.tagline|escape}" class="form-control form-control-sm" maxlength="190" placeholder="Kısa vitrin açıklaması"></td>
-							<td><input type="text" name="styles[{$c.id_category}][ribbon]" value="{$c.style.ribbon|escape}" class="form-control form-control-sm" maxlength="64" placeholder="Günün favorisi"></td>
+							<td><input type="text" name="styles[{$c.id_category}][tagline]" value="{$c.style.tagline|escape}" class="form-control form-control-sm" maxlength="190" placeholder="Kısa açıklama"></td>
+							<td><input type="text" name="styles[{$c.id_category}][ribbon]" value="{$c.style.ribbon|escape}" class="form-control form-control-sm" maxlength="64" placeholder="ör. Yeni"></td>
 						</tr>
 					{foreachelse}
 						<tr><td colspan="5" class="text-muted">Henüz kategori yok. Katalog › Kategoriler bölümünden ekleyin.</td></tr>
@@ -111,7 +111,7 @@
 						<input type="text" name="AU_ANNOUNCE" value="{$cvSettings.AU_ANNOUNCE|escape}" class="form-control" placeholder="Boş bırakırsanız gizlenir">
 					</div>
 
-					<div class="col-12 mt-4"><h3 class="h6 mb-0">Ana sayfa hero</h3></div>
+					<div class="col-12 mt-4"><h3 class="h6 mb-0">Ana sayfa üst bölüm</h3></div>
 					<div class="col-md-6">
 						<label class="form-label">Üst küçük başlık</label>
 						<input type="text" name="AU_HERO_EYEBROW" value="{$cvSettings.AU_HERO_EYEBROW|escape}" class="form-control">
@@ -125,9 +125,9 @@
 						<textarea name="AU_HERO_TEXT" class="form-control" rows="2">{$cvSettings.AU_HERO_TEXT|escape}</textarea>
 					</div>
 					<div class="col-12">
-						<label class="form-label">Hero görselleri (en fazla 3 adres, her satıra bir tane)</label>
+						<label class="form-label">Üst bölüm görselleri (en fazla 3, her satıra bir adres)</label>
 						<textarea name="AU_HERO_IMAGES" class="form-control" rows="3" placeholder="https://…/kerebic.jpg">{$cvSettings.AU_HERO_IMAGES|escape}</textarea>
-						<div class="form-text">Boş bırakırsanız her vitrinin ilk ürün fotoğrafı kullanılır. Dikey (portre) fotoğraflar en iyi sonucu verir.</div>
+						<div class="form-text">Boş kalırsa ürün fotoğrafları kullanılır. Dikey fotoğraf daha iyi durur.</div>
 					</div>
 					<div class="col-md-4">
 						<label class="form-label">Ana buton</label>
@@ -170,12 +170,12 @@
 
 					<div class="col-12 mt-4"><h3 class="h6 mb-0">Üst menü ve QR menü</h3></div>
 					<div class="col-md-5">
-						<label class="form-label">Üst menü (üç çizgi) içeriği</label>
+						<label class="form-label">Üst menü</label>
 						<select name="AU_NAV_MODE" class="form-select">
 							<option value="kurumsal"{if $cvSettings.AU_NAV_MODE != 'magaza'} selected{/if}>Kurumsal: Ana Sayfa, Hakkımızda, Vizyon &amp; Misyon, Menü</option>
-							<option value="magaza"{if $cvSettings.AU_NAV_MODE == 'magaza'} selected{/if}>Mağaza: vitrin (kategori) listesi</option>
+							<option value="magaza"{if $cvSettings.AU_NAV_MODE == 'magaza'} selected{/if}>Mağaza: kategori listesi</option>
 						</select>
-						<div class="form-text">Hakkımızda ve Vizyon &amp; Misyon metinleri: Sayfalar (CMS) bölümünden düzenlenir.</div>
+						<div class="form-text">Hakkımızda ve Vizyon &amp; Misyon yazıları Sayfalar bölümünden düzenlenir.</div>
 					</div>
 					<div class="col-md-3">
 						<label class="form-label">Menü sayfası başlığı</label>
@@ -212,7 +212,7 @@
 						</div>
 						<div class="form-check form-switch">
 							<input class="form-check-input" type="checkbox" id="cvSlider" name="AU_SHOW_HOME_SLIDER" value="1"{if $cvSettings.AU_SHOW_HOME_SLIDER == '1'} checked{/if}>
-							<label class="form-check-label" for="cvSlider">Slider / Story modüllerini hero altında göster</label>
+							<label class="form-check-label" for="cvSlider">Slider ve Story modüllerini ana sayfada göster</label>
 						</div>
 					</div>
 
@@ -225,11 +225,7 @@
 		<div class="col-lg-4">
 			<div class="admin-panel p-3 cv-admin__panel">
 				<h3 class="h6">Güncellemeler</h3>
-				<ul class="small text-muted ps-3 mb-0">
-					<li>Tema <code>templates/antepli/</code>, modül <code>modules/antepli-vitrin/</code> klasöründedir; çekirdek güncellemesi bu klasörlere dokunmaz.</li>
-					<li>Modül yeni sürüme geçince tablo/ayarlar otomatik güncellenir — yeniden kurmanız gerekmez.</li>
-					<li>Temada bulunmayan yeni bir sayfa şablonu gelirse otomatik olarak altyapının <code>default</code> şablonu kullanılır.</li>
-				</ul>
+				<p class="small text-muted mb-0">Güncelleme için sunucuda <code>git pull</code> yeterlidir. Yeniden kurulum gerekmez; ayarlarınız ve yazdığınız metinler korunur.</p>
 			</div>
 		</div>
 	</div>
@@ -241,9 +237,9 @@
 			<div class="col-lg-8">
 				<h3 class="h6">QR menü</h3>
 				<p class="text-muted small mb-3">
-					Masalardaki QR kod şu adrese gider: <a href="{$cvMenuUrl|escape}" target="_blank" rel="noopener">{$cvMenuUrl|escape}</a><br>
-					Buradaki çeşitler mağaza ürünlerinden bağımsızdır: sepete eklenmez, yalnızca ad, açıklama, fiyat ve görsel gösterilir.
-					Fiyatı <strong>0</strong> bırakılan çeşitte fiyat görünmez. İçinde aktif çeşit olmayan bölüm menüde listelenmez.
+					QR kod adresi: <a href="{$cvMenuUrl|escape}" target="_blank" rel="noopener">{$cvMenuUrl|escape}</a><br>
+					Menüdeki çeşitler mağaza ürünlerinden ayrıdır, sepete eklenmez.
+					Fiyatı <strong>0</strong> olan çeşitte fiyat görünmez. Boş bölüm menüde çıkmaz.
 				</p>
 				<form method="post" class="row g-2 align-items-end mb-3">
 					<input type="hidden" name="token" value="{$adminToken}">
@@ -262,7 +258,7 @@
 				<form method="post" onsubmit="return confirm('Mağazadaki kategoriler ve ürünler menüye bölüm olarak eklensin mi? Aynı adlı bölümler atlanır.');">
 					<input type="hidden" name="token" value="{$adminToken}">
 					<button type="submit" name="cvMenuImport" value="1" class="btn btn-sm btn-outline-secondary">Mağaza ürünlerinden aktar</button>
-					<span class="text-muted small ms-2">Kargoyla satılan ürünleri de menüde göstermek isterseniz.</span>
+					<span class="text-muted small ms-2">Mağazadaki ürünleri menüye de ekler.</span>
 				</form>
 			</div>
 			<div class="col-lg-4">
@@ -386,9 +382,9 @@
 	<div class="admin-panel p-3 cv-admin__panel">
 		<h3 class="h6">Sosyal bağlantı sayfası</h3>
 		<p class="text-muted small mb-3">
-			Instagram, TikTok vb. profilinize koyacağınız tek bağlantı: <a href="{$cvSocial.url|escape}" target="_blank" rel="noopener">{$cvSocial.url|escape}</a><br>
-			Bu sayfa sitenin menülerinde yer almaz ve arama motorlarına kapalıdır. İlk bağlantı koyu (öne çıkan) düğme olarak gösterilir.
-			{if !$cvSocial.customized}<br><strong>Şu an hazır liste gösteriliyor</strong> (WhatsApp, Instagram, telefon ve adres site ayarlarından gelir). Kaydettiğinizde buradaki liste geçerli olur.{/if}
+			Instagram profilinize koyacağınız bağlantı: <a href="{$cvSocial.url|escape}" target="_blank" rel="noopener">{$cvSocial.url|escape}</a><br>
+			Sayfa site menüsünde görünmez. İlk bağlantı koyu düğme olur.
+			{if !$cvSocial.customized}<br><strong>Şu an hazır liste gösteriliyor.</strong> Kaydedince buradaki liste geçerli olur.{/if}
 		</p>
 		<form method="post">
 			<input type="hidden" name="token" value="{$adminToken}">
@@ -438,9 +434,8 @@
 				</table>
 			</div>
 			<p class="form-text">
-				Adres: tam bağlantı (<code>https://…</code>), telefon (<code>tel:+905…</code>), e-posta (<code>mailto:…</code>) ya da site içi yol (<code>menu</code>, <code>magaza</code>, <code>/</code>).
-				Başlığı ya da adresi boş satır kaydedilmez. Alttaki boş satırlar yeni bağlantı eklemek içindir; daha fazlası için kaydedip devam edin.
-				Sayfanın altındaki sosyal medya simgeleri Ayarlar › sosyal medya bağlantılarından gelir.
+				Adrese <code>https://…</code>, <code>tel:+905…</code>, <code>mailto:…</code> ya da site içi yol (<code>menu</code>, <code>magaza</code>) yazabilirsiniz.
+				Boş satırlar kaydedilmez. Alttaki simgeler Ayarlar'daki sosyal medya bağlantılarından gelir.
 			</p>
 			<button type="submit" name="cvSocialSave" value="1" class="btn btn-dark">Kaydet</button>
 			{if $cvSocial.customized}
@@ -458,8 +453,8 @@
 		</div>
 		{/if}
 		<p class="small text-muted">
-			Seçili modüller tek seferde kurulur. <strong>Ödeme ve API anahtarı gerektiren modüller pasif kurulur</strong> — ayarlarını girdikten sonra
-			Modüller sayfasından etkinleştirin. Böylece kimlik bilgisi girilmemiş bir ödeme yöntemi müşteriye görünmez.
+			Seçtiğiniz modüller birlikte kurulur. <strong>Ödeme ve API anahtarı isteyen modüller pasif kurulur</strong>;
+			ayarlarını girdikten sonra Modüller sayfasından açın.
 		</p>
 		<form method="post">
 			<input type="hidden" name="token" value="{$adminToken}">

@@ -32,12 +32,12 @@
 					<svg class="cv-bento__mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 4 196 100 100 196 4 100Z"/><path d="M100 22 178 100 100 178 22 100Z"/></svg>
 					<p class="cv-kicker cv-anim" style="--d:.05s"><span class="cv-rule" aria-hidden="true"></span>{$cv.hero_eyebrow|default:'Kuru Pasta & Kurabiye'|escape}</p>
 					<h1 class="cv-hero__title" data-cv-split>{$cv.hero_title|default:'Antep usulü kuru pasta, kahke ve kerebiç'|escape}</h1>
-					<p class="cv-hero__text cv-anim" style="--d:.5s">{$cv.hero_text|default:'Kerebiç, köylü kahkesi, çubuk kahke, şekerli ve tuzlu kuru pasta yapıyoruz. Hepsi kendi fırınımızda, günlük çıkıyor.'|escape}</p>
+					<p class="cv-hero__text cv-anim" style="--d:.5s">{$cv.hero_text|default:'Antepli Ustalar olarak kerebiç, kahke, şekerli ve tuzlu kuru pasta çeşitlerini kendi fırınımızda günlük olarak üretiyoruz.'|escape}</p>
 					<div class="cv-hero__cta cv-anim" style="--d:.6s">
 						<a href="{$cv.menu_url|default:($domain|cat:'menu')|escape}" class="cv-btn cv-btn--primary">Menüyü gör</a>
 						<a href="{$cv.shop_url|default:($domain|cat:'magaza')|escape}" class="cv-hero__more">Online sipariş</a>
 					</div>
-					{assign var=_badges value=$cv.badges|default:['Bol Antep fıstığı','Günlük üretim','Kiloyla & kutuyla']}
+					{assign var=_badges value=$cv.badges|default:['Günlük üretim','Toplu ve kurumsal sipariş','Kargo ile gönderim']}
 					{if $_badges|@count}
 					<ul class="cv-hero__facts cv-anim" style="--d:.7s">
 						{foreach $_badges as $b}<li>{$b|escape}</li>{/foreach}
@@ -98,7 +98,7 @@
 	<section class="cv-op cv-op--about" id="hakkimizda">
 		<div class="cv-container cv-op__about">
 			<div class="cv-op__about-copy" data-cv-reveal>
-				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Biz kimiz</p>
+				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Kurumsal</p>
 				<h2 class="cv-section-head__title">{$op.about.title|default:'Hakkımızda'|escape}</h2>
 				<div class="cv-prose">
 					{if $op.about.html != ''}{$op.about.html nofilter}{else}<p>{$cv.footer_text|default:''|escape}</p>{/if}
@@ -118,7 +118,7 @@
 	<section class="cv-op cv-op--vision" id="vizyon-misyon">
 		<div class="cv-container">
 			<header class="cv-section-head" data-cv-reveal>
-				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Kurumsal</p>
+				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>Hedef ve ilkelerimiz</p>
 				<h2 class="cv-section-head__title">Vizyon &amp; Misyon</h2>
 			</header>
 			<div class="cv-op__vision">
@@ -165,7 +165,7 @@
 	{if $_shopItems|@count}
 	<section class="cv-op cv-op--shop" id="online-siparis">
 		<div class="cv-container">
-			{include file='./partials/vitrin.tpl' products=$_shopItems title='Kargoyla kapınıza' url=$cv.shop_url pal='susam' tagline='Kargoya uygun ürünlerimizi buradan sipariş verebilirsiniz.' ribbon='Online sipariş' vid='vitrin-online' mode='shelf' idx=0}
+			{include file='./partials/vitrin.tpl' products=$_shopItems title='Online Sipariş' url=$cv.shop_url pal='susam' tagline='Kargo ile gönderilebilen ürünlerimizi sitemiz üzerinden sipariş edebilirsiniz.' ribbon='Kargo ile gönderim' vid='vitrin-online' mode='shelf' idx=0}
 		</div>
 	</section>
 	{/if}
@@ -179,7 +179,7 @@
 		<div class="cv-container cv-cta__inner">
 			<div class="cv-cta__copy">
 				<p class="cv-kicker"><span class="cv-rule" aria-hidden="true"></span>İletişim</p>
-				<h2>Toplu sipariş ve sorularınız için <em>bize yazın</em></h2>
+				<h2>Kurumsal ve toplu siparişleriniz için <em>bize ulaşın</em></h2>
 				<ul class="cv-op__contact">
 					{if $contactPhone|default:'' != ''}<li><span>Telefon</span><a href="tel:{$contactPhoneTel|default:$contactPhone|escape}">{$contactPhone|escape}</a></li>{/if}
 					{if $contactEmail|default:'' != ''}<li><span>E-posta</span><a href="mailto:{$contactEmail|escape}">{$contactEmail|escape}</a></li>{/if}

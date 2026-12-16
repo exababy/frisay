@@ -14,7 +14,7 @@
 	<div class="cv-container cv-footer__inner">
 		<div class="cv-footer__brand">
 			<a href="{$domain}" class="cv-footer__logo" title="{$siteName|escape}"><img src="{$antepli.logo_url|default:($domain|cat:'templates/antepli/img/logo.png')|escape}" alt="{$siteName|escape}" width="120" height="113" loading="lazy"></a>
-			<p>{if $antepli.footer_text|default:'' != ''}{$antepli.footer_text|escape}{elseif $footerDescription|default:'' != ''}{$footerDescription|escape|truncate:160}{else}Antep usulü kuru pasta, kurabiye, kahke ve kerebiç yapıyoruz. Mağazamıza bekleriz, kargoyla da gönderiyoruz.{/if}</p>
+			<p>{if $antepli.footer_text|default:'' != ''}{$antepli.footer_text|escape}{elseif $footerDescription|default:'' != ''}{$footerDescription|escape|truncate:160}{else}Antepli Ustalar, Antep usulü kuru pasta, kurabiye, kahke ve kerebiç üretimi yapmaktadır. Ürünlerimize mağazamızdan ve online sipariş ile ulaşabilirsiniz.{/if}</p>
 			<div class="cv-footer__social">
 				{if $socialLinks.instagram}<a href="{$socialLinks.instagram|escape}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>{/if}
 				{if $socialLinks.facebook}<a href="{$socialLinks.facebook|escape}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5Z"/></svg></a>{/if}

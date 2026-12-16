@@ -27,7 +27,7 @@ class AntepliVitrinModule extends ModuleBase
 	public string $name = 'antepli-vitrin';
 	public string $title = 'Antepli Vitrin';
 	public string $version = AntepliVitrinService::VERSION;
-	public string $description = 'Antepli Ustalar vitrin teması: kategori vitrinleri, renkler, ana sayfa metinleri, toplu modül kurulumu';
+	public string $description = 'Antepli Ustalar tema ayarları: vitrinler, ana sayfa metinleri, QR menü, sosyal sayfa';
 	public string $author = 'Antepli Ustalar';
 
 	public array $adminStylesheets = ['admin.css'];

@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.5.5';
+	public const VERSION = '1.5.6';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -38,6 +38,9 @@ class AntepliVitrinService
 	}
 	public const KEY_SCHEMA = 'AU_SCHEMA_VERSION';
 	public const KEY_HTACCESS = 'AU_HTACCESS_MTIME';
+
+	/** Hazır metinlerin sürümü; artınca refreshCopyOnce() yeniden çalışır */
+	private const COPY_VERSION = '2';
 	public const TABLE = 'antepli_vitrin_styles';
 
 	/** @var array<string, mixed>|null */
@@ -240,14 +243,14 @@ class AntepliVitrinService
 			'AU_ANNOUNCE' => 'Kuru pasta, kurabiye, kahke ve kerebiç çeşitlerimizi sitemizden sipariş verebilirsiniz.',
 			'AU_HERO_EYEBROW' => 'Kuru Pasta & Kurabiye',
 			'AU_HERO_TITLE' => 'Antep usulü kuru pasta, kahke ve kerebiç',
-			'AU_HERO_TEXT' => 'Kerebiç, köylü kahkesi, çubuk kahke, şekerli ve tuzlu kuru pasta yapıyoruz. Hepsi kendi fırınımızda, günlük çıkıyor.',
+			'AU_HERO_TEXT' => 'Antepli Ustalar olarak kerebiç, kahke, şekerli ve tuzlu kuru pasta çeşitlerini kendi fırınımızda günlük olarak üretiyoruz.',
 			'AU_HERO_IMAGES' => '',
 			'AU_HERO_CTA' => 'Ürünlere bak',
-			'AU_HERO_CTA2' => 'Bayram & toplu sipariş',
+			'AU_HERO_CTA2' => 'Kurumsal ve toplu sipariş',
 			'AU_HERO_CTA2_URL' => 'contact',
-			'AU_BADGE_1' => 'Bol Antep fıstığı',
-			'AU_BADGE_2' => 'Günlük üretim',
-			'AU_BADGE_3' => 'Kiloyla & kutuyla',
+			'AU_BADGE_1' => 'Günlük üretim',
+			'AU_BADGE_2' => 'Toplu ve kurumsal sipariş',
+			'AU_BADGE_3' => 'Kargo ile gönderim',
 			'AU_SHOWCASE_TITLE' => 'Vitrinlerimiz',
 			'AU_SHOWCASE_TEXT' => 'Ürünleri çeşidine göre ayırdık. İstediğiniz bölüme bakıp sipariş verebilirsiniz.',
 			'AU_WHATSAPP' => '',
@@ -259,9 +262,9 @@ class AntepliVitrinService
 			// Üst menü: 'kurumsal' = Ana Sayfa / Hakkımızda / Vizyon & Misyon / Menü, 'magaza' = vitrin (kategori) listesi
 			'AU_NAV_MODE' => 'kurumsal',
 			'AU_MENU_TITLE' => 'Menü',
-			'AU_MENU_INTRO' => 'Mağazamızda satılan ürünler ve fiyatları.',
+			'AU_MENU_INTRO' => 'Mağazamızda satışa sunulan ürünler ve güncel fiyatları.',
 			'AU_MENU_NOTE' => 'Fiyatlarımıza KDV dahildir.',
-			'AU_FOOTER_TEXT' => 'Antep usulü kuru pasta, kurabiye, kahke ve kerebiç yapıyoruz. Mağazamıza bekleriz, kargoyla da gönderiyoruz.',
+			'AU_FOOTER_TEXT' => 'Antepli Ustalar, Antep usulü kuru pasta, kurabiye, kahke ve kerebiç üretimi yapmaktadır. Ürünlerimize mağazamızdan ve online sipariş ile ulaşabilirsiniz.',
 		];
 	}
 
@@ -278,14 +281,22 @@ class AntepliVitrinService
 			'AU_HERO_TEXT' => [
 				'Fıstıklı kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastadan İzmir bombasına; her lezzet kendi vitrininde. Kaydır, seç, sepete at.',
 				'Fıstıklı kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastadan İzmir bombasına; ustalarımızın elinden, her gün sıcak fırından.',
+				'Kerebiç, köylü kahkesi, çubuk kahke, şekerli ve tuzlu kuru pasta yapıyoruz. Hepsi kendi fırınımızda, günlük çıkıyor.',
 			],
 			'AU_HERO_CTA' => ['Vitrine göz at', 'Vitrini keşfet'],
+			'AU_HERO_CTA2' => ['Bayram & toplu sipariş'],
+			'AU_BADGE_1' => ['Bol Antep fıstığı'],
+			'AU_BADGE_2' => ['Günlük üretim'],
+			'AU_BADGE_3' => ['Kiloyla & kutuyla'],
 			'AU_SHOWCASE_TEXT' => [
 				'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi. Rafları kaydırarak keşfet.',
 				'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi.',
 			],
-			'AU_MENU_INTRO' => ['Fırından taze çıkan çeşitlerimiz ve güncel fiyatlarımız.'],
-			'AU_FOOTER_TEXT' => ['Antep\'in köklü fırın geleneğini; kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastalara kadar her gün taze üretip özenle kutuluyoruz.'],
+			'AU_MENU_INTRO' => ['Fırından taze çıkan çeşitlerimiz ve güncel fiyatlarımız.', 'Mağazamızda satılan ürünler ve fiyatları.'],
+			'AU_FOOTER_TEXT' => [
+				'Antep\'in köklü fırın geleneğini; kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastalara kadar her gün taze üretip özenle kutuluyoruz.',
+				'Antep usulü kuru pasta, kurabiye, kahke ve kerebiç yapıyoruz. Mağazamıza bekleriz, kargoyla da gönderiyoruz.',
+			],
 		];
 	}
 
@@ -929,57 +940,75 @@ class AntepliVitrinService
 	/** Hakkımızda taslağı */
 	private static function aboutDraft(): string
 	{
-		return '<p>Antepli Ustalar bir kuru pasta ve kurabiye fırınıdır. Kerebiç, köylü kahkesi, çubuk kahke, şekerli ve tuzlu kuru pasta yapıyoruz. Ürünlerimiz günlük çıkar.</p>'
-			. '<p>Mağazamızdan kiloyla ya da kutuyla alabilirsiniz. Kargoya uygun olanları sitemizden de sipariş verebilirsiniz. Bayram ve misafir için toplu sipariş de alıyoruz.</p>'
-			. '<p class="mb-0 mt-4">Sormak istediğiniz bir şey olursa <a href="contact">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>';
+		return '<p>Antepli Ustalar, Antep usulü kuru pasta, kurabiye, kahke ve kerebiç üretimi yapan bir fırın işletmesidir. Ürünlerimiz kendi fırınımızda günlük olarak üretilmektedir.</p>'
+			. '<p>Ürünlerimizi mağazamızdan kilo veya kutu olarak satın alabilir, kargoya uygun çeşitleri sitemiz üzerinden sipariş edebilirsiniz. Bayram, özel gün ve kurumsal ihtiyaçlarınız için toplu sipariş kabul ediyoruz.</p>'
+			. '<p class="mb-0 mt-4">Bilgi ve sipariş için <a href="contact">iletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>';
 	}
 
 	/** Vizyon & Misyon taslağı */
 	private static function visionDraft(): string
 	{
 		return '<h2 class="fs-6">Misyonumuz</h2>'
-			. '<p>Antep usulü kahke, kerebiç ve kuru pastayı tarifini bozmadan, günlük yapıp uygun fiyata satmak.</p>'
+			. '<p>Antep usulü kahke, kerebiç ve kuru pasta çeşitlerini geleneksel tarifine bağlı kalarak günlük üretmek ve müşterilerimize uygun fiyatla sunmak.</p>'
 			. '<h2 class="fs-6 mt-4">Vizyonumuz</h2>'
-			. '<p>Kuru pasta ve kahke denince ilk akla gelen fırınlardan biri olmak ve ürünlerimizi Türkiye\'nin her yerine gönderebilmek.</p>'
-			. '<h2 class="fs-6 mt-4">Dikkat ettiklerimiz</h2>'
-			. '<ul><li>Ürünler günlük çıkar, bayat ürün satmayız.</li>'
-			. '<li>Tarifi ve malzemeyi değiştirmeyiz.</li>'
-			. '<li>Fiyat ve gramaj etikette ne yazıyorsa odur.</li>'
-			. '<li>Üretim ve paketleme temiz ortamda yapılır.</li></ul>';
+			. '<p>Kuru pasta ve kahke alanında tanınan ve tercih edilen bir marka olmak, ürünlerimizi Türkiye genelinde müşterilerimize ulaştırmak.</p>'
+			. '<h2 class="fs-6 mt-4">Kalite İlkelerimiz</h2>'
+			. '<ul><li>Ürünlerimiz günlük olarak üretilir.</li>'
+			. '<li>Tariflerde ve kullanılan malzemede değişiklik yapılmaz.</li>'
+			. '<li>Fiyat ve gramaj bilgisi açık olarak belirtilir.</li>'
+			. '<li>Üretim ve paketleme hijyen kurallarına uygun yapılır.</li></ul>';
 	}
 
 	/**
-	 * 1.5.4 ve öncesinin hazır metinleri hiç düzenlenmemişse yenileriyle değiştirir: Hakkımızda,
+	 * Önceki sürümlerin hazır metinleri hiç düzenlenmemişse yenileriyle değiştirir: Hakkımızda,
 	 * Vizyon & Misyon, menü bölüm notları, /sosyal tanıtım yazısı. Birebir eşleşme arar; elle
-	 * düzenlenmiş içeriğe dokunmaz. Bir kez çalışır (AU_COPY_REFRESHED).
+	 * düzenlenmiş içeriğe dokunmaz. Metin sürümü başına bir kez çalışır (AU_COPY_REFRESHED).
 	 */
 	private static function refreshCopyOnce(): void
 	{
-		if (Settings::get('AU_COPY_REFRESHED') === '1') {
+		if (Settings::get('AU_COPY_REFRESHED') === self::COPY_VERSION) {
 			return;
 		}
 
-		$oldAbout = '<p>Antepli Ustalar, Gaziantep\'in fırın geleneğini sofralarınıza taşıyan bir kuru pasta ve kurabiye fırınıdır. '
-			. 'Kerebiçten köylü kahkesine, çubuk kahkeden şekerli ve tuzlu kuru pastaya kadar bütün çeşitlerimizi her gün taze üretiyoruz.</p>'
-			. '<p>Mağazamızda vitrinden seçtiğiniz çeşitleri çayınızın yanında tadabilir, dilerseniz kiloyla ya da kutuyla alabilirsiniz. '
-			. 'Kargoya uygun ürünlerimizi sitemizden sipariş verebilir; bayram, misafir ve kurumsal ikramlarınız için toplu sipariş oluşturabilirsiniz.</p>'
-			. '<p class="mb-0 mt-4">Sorularınız ve toplu siparişleriniz için <a href="contact">iletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>';
-		$oldVision = '<h2 class="fs-6">Misyonumuz</h2>'
-			. '<p>Antep\'in yöresel fırın lezzetlerini usta elinden çıktığı gibi; taze, özenli ve dürüst fiyatla sofralarınıza ulaştırmak.</p>'
-			. '<h2 class="fs-6 mt-4">Vizyonumuz</h2>'
-			. '<p>Kahke, kerebiç ve kuru pastada güvenle tercih edilen bir marka olmak; geleneksel tarifleri bozmadan Türkiye\'nin her yerine ulaştırmak.</p>'
-			. '<h2 class="fs-6 mt-4">Değerlerimiz</h2>'
-			. '<ul><li><strong>Tazelik:</strong> Her gün üretim, bekletilmiş ürün yok.</li>'
-			. '<li><strong>Ustalık:</strong> Tarifler ustalarımızın elinden, ölçüsü bozulmadan.</li>'
-			. '<li><strong>Dürüstlük:</strong> Ne görüyorsanız o; açık fiyat, doğru gramaj.</li>'
-			. '<li><strong>Temizlik:</strong> Üretimden paketlemeye kadar hijyen önceliğimiz.</li></ul>';
+		$oldAbout = [
+			'<p>Antepli Ustalar, Gaziantep\'in fırın geleneğini sofralarınıza taşıyan bir kuru pasta ve kurabiye fırınıdır. '
+				. 'Kerebiçten köylü kahkesine, çubuk kahkeden şekerli ve tuzlu kuru pastaya kadar bütün çeşitlerimizi her gün taze üretiyoruz.</p>'
+				. '<p>Mağazamızda vitrinden seçtiğiniz çeşitleri çayınızın yanında tadabilir, dilerseniz kiloyla ya da kutuyla alabilirsiniz. '
+				. 'Kargoya uygun ürünlerimizi sitemizden sipariş verebilir; bayram, misafir ve kurumsal ikramlarınız için toplu sipariş oluşturabilirsiniz.</p>'
+				. '<p class="mb-0 mt-4">Sorularınız ve toplu siparişleriniz için <a href="contact">iletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>',
+			'<p>Antepli Ustalar bir kuru pasta ve kurabiye fırınıdır. Kerebiç, köylü kahkesi, çubuk kahke, şekerli ve tuzlu kuru pasta yapıyoruz. Ürünlerimiz günlük çıkar.</p>'
+				. '<p>Mağazamızdan kiloyla ya da kutuyla alabilirsiniz. Kargoya uygun olanları sitemizden de sipariş verebilirsiniz. Bayram ve misafir için toplu sipariş de alıyoruz.</p>'
+				. '<p class="mb-0 mt-4">Sormak istediğiniz bir şey olursa <a href="contact">iletişim</a> sayfasından bize ulaşabilirsiniz.</p>',
+		];
+		$oldVision = [
+			'<h2 class="fs-6">Misyonumuz</h2>'
+				. '<p>Antep\'in yöresel fırın lezzetlerini usta elinden çıktığı gibi; taze, özenli ve dürüst fiyatla sofralarınıza ulaştırmak.</p>'
+				. '<h2 class="fs-6 mt-4">Vizyonumuz</h2>'
+				. '<p>Kahke, kerebiç ve kuru pastada güvenle tercih edilen bir marka olmak; geleneksel tarifleri bozmadan Türkiye\'nin her yerine ulaştırmak.</p>'
+				. '<h2 class="fs-6 mt-4">Değerlerimiz</h2>'
+				. '<ul><li><strong>Tazelik:</strong> Her gün üretim, bekletilmiş ürün yok.</li>'
+				. '<li><strong>Ustalık:</strong> Tarifler ustalarımızın elinden, ölçüsü bozulmadan.</li>'
+				. '<li><strong>Dürüstlük:</strong> Ne görüyorsanız o; açık fiyat, doğru gramaj.</li>'
+				. '<li><strong>Temizlik:</strong> Üretimden paketlemeye kadar hijyen önceliğimiz.</li></ul>',
+			'<h2 class="fs-6">Misyonumuz</h2>'
+				. '<p>Antep usulü kahke, kerebiç ve kuru pastayı tarifini bozmadan, günlük yapıp uygun fiyata satmak.</p>'
+				. '<h2 class="fs-6 mt-4">Vizyonumuz</h2>'
+				. '<p>Kuru pasta ve kahke denince ilk akla gelen fırınlardan biri olmak ve ürünlerimizi Türkiye\'nin her yerine gönderebilmek.</p>'
+				. '<h2 class="fs-6 mt-4">Dikkat ettiklerimiz</h2>'
+				. '<ul><li>Ürünler günlük çıkar, bayat ürün satmayız.</li>'
+				. '<li>Tarifi ve malzemeyi değiştirmeyiz.</li>'
+				. '<li>Fiyat ve gramaj etikette ne yazıyorsa odur.</li>'
+				. '<li>Üretim ve paketleme temiz ortamda yapılır.</li></ul>',
+		];
 
 		try {
-			foreach (['hakkimizda' => [$oldAbout, self::aboutDraft()], 'vizyon-misyon' => [$oldVision, self::visionDraft()]] as $slug => [$old, $new]) {
-				DB::execute(
-					'UPDATE cms_lang cl JOIN cms_pages cp ON cp.id_cms = cl.id_cms SET cl.content = ? WHERE cp.slug = ? AND cl.content = ?',
-					[$new, $slug, $old]
-				);
+			foreach (['hakkimizda' => [$oldAbout, self::aboutDraft()], 'vizyon-misyon' => [$oldVision, self::visionDraft()]] as $slug => [$olds, $new]) {
+				foreach ($olds as $old) {
+					DB::execute(
+						'UPDATE cms_lang cl JOIN cms_pages cp ON cp.id_cms = cl.id_cms SET cl.content = ? WHERE cp.slug = ? AND cl.content = ?',
+						[$new, $slug, $old]
+					);
+				}
 			}
 
 			foreach (['Her sabah taze, sıcak fırından' => 'Her sabah taze çıkar', 'Taze ekmek, günlük yeşillik' => ''] as $old => $new) {
@@ -995,6 +1024,6 @@ class AntepliVitrinService
 			return;
 		}
 
-		Settings::set('AU_COPY_REFRESHED', '1');
+		Settings::set('AU_COPY_REFRESHED', self::COPY_VERSION);
 	}
 }
