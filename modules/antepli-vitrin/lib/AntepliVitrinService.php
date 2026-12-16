@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.4.0';
+	public const VERSION = '1.4.1';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -37,6 +37,7 @@ class AntepliVitrinService
 		return $base;
 	}
 	public const KEY_SCHEMA = 'AU_SCHEMA_VERSION';
+	public const KEY_HTACCESS = 'AU_HTACCESS_MTIME';
 	public const TABLE = 'antepli_vitrin_styles';
 
 	/** @var array<string, mixed>|null */
@@ -56,6 +57,8 @@ class AntepliVitrinService
 	 */
 	public static function migrateIfNeeded(): void
 	{
+		self::syncRewriteBase();
+
 		$stored = (string) Settings::get(self::KEY_SCHEMA);
 
 		if ($stored === self::SCHEMA_VERSION . '@' . self::VERSION) {
@@ -63,6 +66,40 @@ class AntepliVitrinService
 		}
 
 		self::migrate();
+	}
+
+	/**
+	 * Depo güncellemesi (git pull / Plesk dağıtımı) kökteki .htaccess dosyasını depodaki
+	 * haliyle geri yazar. RewriteBase kurulumdaki değerden (env REWRITE_BASE) saparsa
+	 * /admin, /menu, /magaza gibi tüm adresler 404 verir; burada kurulum değerine çekilir.
+	 * Dosya değişmediği sürece tek bir filemtime çağrısından ibarettir.
+	 */
+	public static function syncRewriteBase(): void
+	{
+		$htaccess = dirname(__DIR__, 3) . '/.htaccess';
+		$mtime = (string) @filemtime($htaccess);
+
+		if ($mtime === '' || $mtime === (string) Settings::get(self::KEY_HTACCESS)) {
+			return;
+		}
+
+		$base = class_exists('App', false) ? (string) App::env('REWRITE_BASE', '') : '';
+
+		if (preg_match('#^/(?:[A-Za-z0-9_.-]+/)*$#', $base)) {
+			$content = (string) @file_get_contents($htaccess);
+			$next = preg_replace('/^(\s*RewriteBase[ \t]+)\S+[ \t]*$/m', '${1}' . $base, $content, 1);
+
+			if (is_string($next) && $next !== $content) {
+				if (!is_writable($htaccess) || @file_put_contents($htaccess, $next, LOCK_EX) === false) {
+					return;
+				}
+
+				clearstatcache(true, $htaccess);
+				$mtime = (string) @filemtime($htaccess);
+			}
+		}
+
+		Settings::set(self::KEY_HTACCESS, $mtime);
 	}
 
 	/**

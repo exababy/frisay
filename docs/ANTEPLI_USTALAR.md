@@ -150,7 +150,7 @@ Tasarım gereği hiçbir güncellemede tema veya modülü kaldırıp yeniden kur
 - Çekirdeği güncellemenin iki yolu var, birini seçin:
   1. **Admin → Güncelleme** butonu (en kolayı). Antepli dosyaları korunur. Ancak sonra Git'ten yeni bir şey çekerseniz Plesk çekirdek dosyalarını repodaki eski haline döndürür. Git ile deploy kullanıyorsanız 2. yolu tercih edin.
   2. **Git üzerinden**: FriSay'in yeni sürümünü bu dala birleştirin (`git merge`), Plesk'te **Pull** + **Deploy** yapın, ardından `https://alanadiniz.com/admin/upgrade` sayfasından bekleyen veritabanı göçlerini çalıştırın. (Antepli Vitrin modülünün kendi göçleri buna gerek kalmadan otomatik çalışır.)
-- `.htaccess` repoda bulunur. `config/env.php` içindeki `ADMIN_URI` değerini değiştirdiyseniz her deploy'dan sonra `/admin` adresinden bir kez giriş yapın; FriSay `.htaccess`'i kendiliğinden yeniden senkronlar.
+- `.htaccess` repoda bulunur ve `RewriteBase /` (alan adının kökü) ile gelir. Dağıtım dosyayı farklı bir değerle geri yazarsa modül, ana sayfanın ilk açılışında `config/env.php` içindeki `REWRITE_BASE` değerine kendiliğinden döndürür (aksi halde `/admin`, `/menu`, `/magaza` 404 verir). `config/env.php` içindeki `ADMIN_URI` değerini değiştirdiyseniz her deploy'dan sonra `/admin` adresinden bir kez giriş yapın; FriSay `.htaccess`'i kendiliğinden yeniden senkronlar.
 
 ---
 

@@ -25,7 +25,7 @@
 </IfModule>
 
 RewriteEngine On
-RewriteBase /fshop/
+RewriteBase /
 
 # PrestaShop / Prapazar HTTP Basic (mod_fcgid Authorization başlığını PHP'ye geçirir)
 <IfModule mod_authz_core.c>
