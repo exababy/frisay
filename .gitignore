@@ -68,3 +68,5 @@ modules/story/assets/uploads/*
 !modules/story/assets/uploads/index.php
 modules/product-files/uploads/*
 !modules/product-files/uploads/index.php
+modules/antepli-vitrin/assets/uploads/menu/*
+!modules/antepli-vitrin/assets/uploads/menu/index.php

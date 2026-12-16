@@ -7,10 +7,12 @@ if (!defined('IN_SCRIPT') && !defined('IN_ADMIN')) {
 /**
  * Antepli Vitrin ayarları, kategori vitrin stilleri ve otomatik şema göçü.
  */
+require_once __DIR__ . '/AntepliMenuService.php';
+
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.2.0';
+	public const VERSION = '1.3.0';
 
 	/** Şema sürümü — tablo/kolon değişince artırın. */
 	public const SCHEMA_VERSION = 1;
@@ -96,6 +98,11 @@ class AntepliVitrinService
 				Settings::set($key, $defaults[$key]);
 			}
 		}
+
+		// QR menü tabloları ve kurumsal sayfalar (Hakkımızda taslağı, Vizyon & Misyon)
+		AntepliMenuService::migrate();
+		self::seedMenuOnce();
+		self::ensureCorporatePages();
 
 		// Instagram linki boşsa bir kereliğine markanın hesabını yaz (admin'den değiştirilebilir)
 		if (trim((string) Settings::get('INSTAGRAM_LINK')) === '' && Settings::get('AU_IG_PREFILLED') === '') {
@@ -187,6 +194,11 @@ class AntepliVitrinService
 			'AU_SHOW_SPRINKLES' => '1',
 			'AU_SHOW_MARQUEE' => '1',
 			'AU_MARQUEE' => 'Fıstıklı Kerebiç • Köylü Kahkesi • Çubuk Kahke • Tahinli • Tarsus Çöreği • Kömbe • İzmir Bombası • Şekerli Kuru Pasta • Tuzlu Kuru Pasta',
+			// Üst menü: 'kurumsal' = Ana Sayfa / Hakkımızda / Vizyon & Misyon / Menü, 'magaza' = vitrin (kategori) listesi
+			'AU_NAV_MODE' => 'kurumsal',
+			'AU_MENU_TITLE' => 'Menü',
+			'AU_MENU_INTRO' => 'Fırından taze çıkan çeşitlerimiz ve güncel fiyatlarımız.',
+			'AU_MENU_NOTE' => 'Fiyatlarımıza KDV dahildir.',
 			'AU_FOOTER_TEXT' => 'Antep\'in köklü fırın geleneğini; kerebiçten köylü kahkesine, şekerli ve tuzlu kuru pastalara kadar her gün taze üretip özenle kutuluyoruz.',
 		];
 	}
@@ -237,6 +249,10 @@ class AntepliVitrinService
 
 			if ($key === 'AU_WHATSAPP') {
 				$value = preg_replace('/\D+/', '', $value) ?? '';
+			}
+
+			if ($key === 'AU_NAV_MODE') {
+				$value = $value === 'magaza' ? 'magaza' : 'kurumsal';
 			}
 
 			if ($key === 'AU_HERO_CTA2_URL') {
@@ -581,11 +597,149 @@ class AntepliVitrinService
 			'show_marquee' => $settings['AU_SHOW_MARQUEE'] === '1',
 			'marquee' => $marquee,
 			'footer_text' => $settings['AU_FOOTER_TEXT'],
+			'nav_mode' => $settings['AU_NAV_MODE'] === 'magaza' ? 'magaza' : 'kurumsal',
+			'nav_links' => self::navLinks(),
+			'menu_url' => AntepliMenuService::menuUrl(),
+			'menu_title' => $settings['AU_MENU_TITLE'] !== '' ? $settings['AU_MENU_TITLE'] : 'Menü',
+			'menu_intro' => $settings['AU_MENU_INTRO'],
+			'menu_note' => $settings['AU_MENU_NOTE'],
 			'logo_url' => self::logoUrl(),
 			'hero_images' => self::parseImageList((string) ($settings['AU_HERO_IMAGES'] ?? '')),
 			'styles' => $styles,
 		];
 
 		return self::$frontConfig;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Kurumsal menü ve sayfalar                                           */
+	/* ------------------------------------------------------------------ */
+
+	/**
+	 * Kurumsal üst menü bağlantıları (yalnızca var olan sayfalar listelenir).
+	 *
+	 * @return list<array{label: string, url: string, slug: string}>
+	 */
+	public static function navLinks(): array
+	{
+		global $domain;
+
+		$base = rtrim((string) $domain, '/') . '/';
+		$links = [['label' => 'Ana Sayfa', 'url' => $base, 'slug' => 'home']];
+
+		try {
+			if (class_exists('Cms')) {
+				foreach (['hakkimizda' => 'Hakkımızda', 'vizyon-misyon' => 'Vizyon & Misyon'] as $slug => $fallback) {
+					$page = Cms::getBySlug($slug);
+
+					if ($page && (int) ($page['active'] ?? 1) === 1) {
+						$title = trim((string) ($page['title'] ?? ''));
+						$links[] = ['label' => $title !== '' ? $title : $fallback, 'url' => $base . $slug, 'slug' => $slug];
+					}
+				}
+			}
+		} catch (Throwable $e) {
+			error_log('antepli-vitrin nav: ' . $e->getMessage());
+		}
+
+		$menuTitle = trim((string) Settings::get('AU_MENU_TITLE'));
+		$links[] = ['label' => $menuTitle !== '' ? $menuTitle : 'Menü', 'url' => $base . AntepliMenuService::ROUTE, 'slug' => AntepliMenuService::ROUTE];
+
+		return $links;
+	}
+
+	/** Menü boşsa hazır kafe çeşitlerini (fotoğraflarıyla, fiyatsız) bir kez yükler. */
+	private static function seedMenuOnce(): void
+	{
+		if (Settings::get('AU_MENU_SEEDED') === '1') {
+			return;
+		}
+
+		try {
+			if (AntepliMenuService::isEmpty()) {
+				require_once __DIR__ . '/AntepliMenuSeed.php';
+				$dir = 'modules/antepli-vitrin/assets/menu/';
+
+				foreach (AntepliMenuSeed::data() as [$name, $note, $items]) {
+					$section = AntepliMenuService::saveSection(['name' => $name, 'note' => $note, 'active' => 1]);
+
+					if (empty($section['id'])) {
+						continue;
+					}
+
+					foreach ($items as [$itemName, $description, $image]) {
+						AntepliMenuService::saveItem([
+							'id_section' => (int) $section['id'],
+							'name' => $itemName,
+							'description' => $description,
+							'image' => $dir . $image,
+							'active' => 1,
+						]);
+					}
+				}
+			}
+		} catch (Throwable $e) {
+			error_log('antepli-vitrin menu seed: ' . $e->getMessage());
+
+			return;
+		}
+
+		Settings::set('AU_MENU_SEEDED', '1');
+	}
+
+	/**
+	 * "Vizyon & Misyon" sayfası yoksa taslak olarak oluşturur; "Hakkımızda" hâlâ FriSay'in
+	 * hazır metnindeyse markaya uygun bir taslakla değiştirir. Elle düzenlenmiş içeriğe dokunmaz.
+	 * Bir kez çalışır (AU_PAGES_SEEDED).
+	 */
+	private static function ensureCorporatePages(): void
+	{
+		if (Settings::get('AU_PAGES_SEEDED') === '1' || !class_exists('Cms') || !class_exists('Lang')) {
+			return;
+		}
+
+		try {
+			Cms::ensureSchema();
+			$langs = Lang::getAvailable();
+
+			if (!Cms::exists('vizyon-misyon')) {
+				$content = '<h2 class="fs-6">Misyonumuz</h2>'
+					. '<p>Antep\'in yöresel fırın lezzetlerini usta elinden çıktığı gibi; taze, özenli ve dürüst fiyatla sofralarınıza ulaştırmak.</p>'
+					. '<h2 class="fs-6 mt-4">Vizyonumuz</h2>'
+					. '<p>Kahke, kerebiç ve kuru pastada güvenle tercih edilen bir marka olmak; geleneksel tarifleri bozmadan Türkiye\'nin her yerine ulaştırmak.</p>'
+					. '<h2 class="fs-6 mt-4">Değerlerimiz</h2>'
+					. '<ul><li><strong>Tazelik:</strong> Her gün üretim, bekletilmiş ürün yok.</li>'
+					. '<li><strong>Ustalık:</strong> Tarifler ustalarımızın elinden, ölçüsü bozulmadan.</li>'
+					. '<li><strong>Dürüstlük:</strong> Ne görüyorsanız o; açık fiyat, doğru gramaj.</li>'
+					. '<li><strong>Temizlik:</strong> Üretimden paketlemeye kadar hijyen önceliğimiz.</li></ul>';
+				$entries = [];
+
+				foreach ($langs as $lang) {
+					$entries[$lang] = ['title' => 'Vizyon & Misyon', 'slug' => 'vizyon-misyon', 'summary' => 'Antepli Ustalar\'ın vizyonu, misyonu ve değerleri.', 'content' => $content];
+				}
+
+				Cms::save(0, ['active' => 1, 'show_footer' => 1, 'position' => 2, 'langs' => $entries]);
+			}
+
+			// Hakkımızda: yalnızca FriSay'in hazır metni duruyorsa değiştir
+			$about = '<p>Antepli Ustalar, Gaziantep\'in fırın geleneğini sofralarınıza taşıyan bir kuru pasta ve kurabiye fırınıdır. '
+				. 'Kerebiçten köylü kahkesine, çubuk kahkeden şekerli ve tuzlu kuru pastaya kadar bütün çeşitlerimizi her gün taze üretiyoruz.</p>'
+				. '<p>Mağazamızda vitrinden seçtiğiniz çeşitleri çayınızın yanında tadabilir, dilerseniz kiloyla ya da kutuyla alabilirsiniz. '
+				. 'Kargoya uygun ürünlerimizi sitemizden sipariş verebilir; bayram, misafir ve kurumsal ikramlarınız için toplu sipariş oluşturabilirsiniz.</p>'
+				. '<p class="mb-0 mt-4">Sorularınız ve toplu siparişleriniz için <a href="contact">iletişim</a> sayfamızdan bize ulaşabilirsiniz.</p>';
+
+			DB::execute(
+				"UPDATE cms_lang cl JOIN cms_pages cp ON cp.id_cms = cl.id_cms
+				 SET cl.content = ?, cl.summary = ?
+				 WHERE cp.slug = 'hakkimizda' AND cl.content LIKE '<p>FShop, açık kaynak e-ticaret%'",
+				[$about, 'Antepli Ustalar: Antep usulü kuru pasta, kurabiye, kahke ve kerebiç.']
+			);
+		} catch (Throwable $e) {
+			error_log('antepli-vitrin pages: ' . $e->getMessage());
+
+			return;
+		}
+
+		Settings::set('AU_PAGES_SEEDED', '1');
 	}
 }

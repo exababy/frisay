@@ -28,6 +28,7 @@
 	<ul class="nav nav-tabs cv-admin__tabs" role="tablist">
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'vitrin'} active{/if}" href="{$moduleConfigUrl}?tab=vitrin">Kategori vitrinleri</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'genel'} active{/if}" href="{$moduleConfigUrl}?tab=genel">Ana sayfa &amp; genel</a></li>
+		<li class="nav-item"><a class="nav-link{if $cvTab == 'menu'} active{/if}" href="{$moduleConfigUrl}?tab=menu">QR Menü</a></li>
 		<li class="nav-item"><a class="nav-link{if $cvTab == 'moduller'} active{/if}" href="{$moduleConfigUrl}?tab=moduller">Modüller (toplu kurulum)</a></li>
 	</ul>
 
@@ -166,6 +167,28 @@
 						<input type="text" name="AU_MARQUEE" value="{$cvSettings.AU_MARQUEE|escape}" class="form-control">
 					</div>
 
+					<div class="col-12 mt-4"><h3 class="h6 mb-0">Üst menü ve QR menü</h3></div>
+					<div class="col-md-5">
+						<label class="form-label">Üst menü (üç çizgi) içeriği</label>
+						<select name="AU_NAV_MODE" class="form-select">
+							<option value="kurumsal"{if $cvSettings.AU_NAV_MODE != 'magaza'} selected{/if}>Kurumsal: Ana Sayfa, Hakkımızda, Vizyon &amp; Misyon, Menü</option>
+							<option value="magaza"{if $cvSettings.AU_NAV_MODE == 'magaza'} selected{/if}>Mağaza: vitrin (kategori) listesi</option>
+						</select>
+						<div class="form-text">Hakkımızda ve Vizyon &amp; Misyon metinleri: Sayfalar (CMS) bölümünden düzenlenir.</div>
+					</div>
+					<div class="col-md-3">
+						<label class="form-label">Menü sayfası başlığı</label>
+						<input type="text" name="AU_MENU_TITLE" value="{$cvSettings.AU_MENU_TITLE|escape}" class="form-control">
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Menü alt notu</label>
+						<input type="text" name="AU_MENU_NOTE" value="{$cvSettings.AU_MENU_NOTE|escape}" class="form-control">
+					</div>
+					<div class="col-12">
+						<label class="form-label">Menü sayfası açıklaması</label>
+						<input type="text" name="AU_MENU_INTRO" value="{$cvSettings.AU_MENU_INTRO|escape}" class="form-control">
+					</div>
+
 					<div class="col-12 mt-4"><h3 class="h6 mb-0">WhatsApp sipariş butonu</h3></div>
 					<div class="col-md-5">
 						<label class="form-label">Numara (ülke koduyla)</label>
@@ -217,6 +240,153 @@
 			</div>
 		</div>
 	</div>
+	{/if}
+
+	{if $cvTab == 'menu'}
+	<div class="admin-panel p-3 cv-admin__panel">
+		<div class="row g-4 mb-2">
+			<div class="col-lg-8">
+				<h3 class="h6">QR menü</h3>
+				<p class="text-muted small mb-3">
+					Masalardaki QR kod şu adrese gider: <a href="{$cvMenuUrl|escape}" target="_blank" rel="noopener">{$cvMenuUrl|escape}</a><br>
+					Buradaki çeşitler mağaza ürünlerinden bağımsızdır: sepete eklenmez, yalnızca ad, açıklama, fiyat ve görsel gösterilir.
+					Fiyatı <strong>0</strong> bırakılan çeşitte fiyat görünmez. İçinde aktif çeşit olmayan bölüm menüde listelenmez.
+				</p>
+				<form method="post" class="row g-2 align-items-end mb-3">
+					<input type="hidden" name="token" value="{$adminToken}">
+					<div class="col-sm-4">
+						<label class="form-label small mb-1">Yeni bölüm adı</label>
+						<input type="text" name="section_name" class="form-control form-control-sm" placeholder="ör. İçecekler" required maxlength="120">
+					</div>
+					<div class="col-sm-5">
+						<label class="form-label small mb-1">Kısa not (isteğe bağlı)</label>
+						<input type="text" name="section_note" class="form-control form-control-sm" maxlength="255">
+					</div>
+					<div class="col-sm-3">
+						<button type="submit" name="cvMenuAddSection" value="1" class="btn btn-sm btn-primary w-100">Bölüm ekle</button>
+					</div>
+				</form>
+				<form method="post" onsubmit="return confirm('Mağazadaki kategoriler ve ürünler menüye bölüm olarak eklensin mi? Aynı adlı bölümler atlanır.');">
+					<input type="hidden" name="token" value="{$adminToken}">
+					<button type="submit" name="cvMenuImport" value="1" class="btn btn-sm btn-outline-secondary">Mağaza ürünlerinden aktar</button>
+					<span class="text-muted small ms-2">Kargoyla satılan ürünleri de menüde göstermek isterseniz.</span>
+				</form>
+			</div>
+			<div class="col-lg-4">
+				<div class="cv-admin__qr">
+					<div id="cvQr" data-url="{$cvMenuUrl|escape}"></div>
+					<a id="cvQrDownload" class="btn btn-sm btn-outline-secondary mt-2" download="antepli-ustalar-menu-qr.png" href="#">QR kodu indir (PNG)</a>
+					<div class="form-text">Baskı için: en az 3 × 3 cm.</div>
+				</div>
+			</div>
+		</div>
+
+		{foreach $cvMenu as $sec}
+		<form method="post" enctype="multipart/form-data" class="cv-admin__menu-sec">
+			<input type="hidden" name="token" value="{$adminToken}">
+			<input type="hidden" name="id_section" value="{$sec.id_section}">
+			<div class="row g-2 align-items-end cv-admin__menu-head">
+				<div class="col-md-3">
+					<label class="form-label small mb-1">Bölüm</label>
+					<input type="text" name="section_name" value="{$sec.name|escape}" class="form-control fw-semibold" required maxlength="120">
+				</div>
+				<div class="col-md-4">
+					<label class="form-label small mb-1">Not</label>
+					<input type="text" name="section_note" value="{$sec.note|escape}" class="form-control" maxlength="255">
+				</div>
+				<div class="col-4 col-md-1">
+					<label class="form-label small mb-1">Sıra</label>
+					<input type="number" name="section_position" value="{$sec.position}" class="form-control" min="0">
+				</div>
+				<div class="col-8 col-md-1">
+					<div class="form-check mb-2">
+						<input type="checkbox" class="form-check-input" name="section_active" value="1" id="cvSecAct{$sec.id_section}"{if $sec.active} checked{/if}>
+						<label class="form-check-label small" for="cvSecAct{$sec.id_section}">Aktif</label>
+					</div>
+				</div>
+				<div class="col-md-3 text-md-end">
+					<button type="submit" name="cvMenuSaveSection" value="1" class="btn btn-sm btn-primary">Bölümü kaydet</button>
+					<button type="submit" name="cvMenuDeleteSection" value="1" class="btn btn-sm btn-outline-danger" formnovalidate onclick="return confirm('“{$sec.name|escape}” bölümü ve içindeki tüm çeşitler silinsin mi?');">Sil</button>
+				</div>
+			</div>
+			<div class="table-responsive">
+				<table class="table table-sm align-middle cv-admin__menu-table">
+					<thead>
+						<tr>
+							<th style="width:150px">Görsel</th>
+							<th>Ad</th>
+							<th>Açıklama</th>
+							<th style="width:110px">Fiyat (₺)</th>
+							<th style="width:100px">Birim</th>
+							<th style="width:110px">Etiket</th>
+							<th style="width:70px">Sıra</th>
+							<th style="width:60px" class="text-center">Aktif</th>
+							<th style="width:50px"></th>
+						</tr>
+					</thead>
+					<tbody>
+					{foreach $sec.items as $it}
+						<tr{if !$it.active} class="opacity-50"{/if}>
+							<td>
+								<div class="d-flex align-items-center gap-2">
+									{if $it.image_url != ''}<img src="{$it.image_url|escape}" alt="" class="cv-admin__menu-thumb" loading="lazy">{else}<span class="cv-admin__menu-thumb"></span>{/if}
+									<input type="file" name="item_image[{$it.id_item}]" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm cv-admin__menu-file">
+								</div>
+							</td>
+							<td><input type="text" name="items[{$it.id_item}][name]" value="{$it.name|escape}" class="form-control form-control-sm" required maxlength="160"></td>
+							<td><input type="text" name="items[{$it.id_item}][description]" value="{$it.description|escape}" class="form-control form-control-sm" maxlength="400"></td>
+							<td><input type="text" inputmode="decimal" name="items[{$it.id_item}][price]" value="{if $it.price > 0}{$it.price|string_format:'%.2f'}{/if}" class="form-control form-control-sm text-end" placeholder="0,00"></td>
+							<td><input type="text" name="items[{$it.id_item}][unit]" value="{$it.unit|escape}" class="form-control form-control-sm" placeholder="adet" maxlength="32"></td>
+							<td><input type="text" name="items[{$it.id_item}][badge]" value="{$it.badge|escape}" class="form-control form-control-sm" placeholder="Yeni" maxlength="40"></td>
+							<td><input type="number" name="items[{$it.id_item}][position]" value="{$it.position}" class="form-control form-control-sm" min="0"></td>
+							<td class="text-center"><input type="checkbox" class="form-check-input" name="items[{$it.id_item}][active]" value="1"{if $it.active} checked{/if}></td>
+							<td class="text-end"><button type="submit" name="cvMenuDeleteItem" value="{$it.id_item}" class="btn btn-sm btn-link text-danger p-0" formnovalidate onclick="return confirm('“{$it.name|escape}” silinsin mi?');">Sil</button></td>
+						</tr>
+					{/foreach}
+						<tr class="cv-admin__menu-new">
+							<td><input type="file" name="new_image" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm"></td>
+							<td><input type="text" name="new[name]" class="form-control form-control-sm" placeholder="Yeni çeşit adı" maxlength="160"></td>
+							<td><input type="text" name="new[description]" class="form-control form-control-sm" placeholder="Açıklama" maxlength="400"></td>
+							<td><input type="text" inputmode="decimal" name="new[price]" class="form-control form-control-sm text-end" placeholder="0,00"></td>
+							<td><input type="text" name="new[unit]" class="form-control form-control-sm" placeholder="adet" maxlength="32"></td>
+							<td><input type="text" name="new[badge]" class="form-control form-control-sm" maxlength="40"></td>
+							<td colspan="3" class="text-muted small">Adı yazıp “Bölümü kaydet”e basın</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</form>
+		{foreachelse}
+			<p class="text-muted">Henüz bölüm yok. Yukarıdan bir bölüm ekleyin.</p>
+		{/foreach}
+	</div>
+	<script src="{$cvQrLib|escape}"></script>
+	{literal}
+	<script>
+	(function () {
+		var el = document.getElementById('cvQr');
+		var link = document.getElementById('cvQrDownload');
+		if (!el || typeof qrcode === 'undefined') { return; }
+		var qr = qrcode(0, 'M');
+		qr.addData(el.getAttribute('data-url'));
+		qr.make();
+		var n = qr.getModuleCount(), cell = 12, margin = cell * 4, size = n * cell + margin * 2;
+		var canvas = document.createElement('canvas');
+		canvas.width = canvas.height = size;
+		var ctx = canvas.getContext('2d');
+		ctx.fillStyle = '#ffffff';
+		ctx.fillRect(0, 0, size, size);
+		ctx.fillStyle = '#000000';
+		for (var r = 0; r < n; r++) {
+			for (var c = 0; c < n; c++) {
+				if (qr.isDark(r, c)) { ctx.fillRect(margin + c * cell, margin + r * cell, cell, cell); }
+			}
+		}
+		el.appendChild(canvas);
+		if (link) { link.href = canvas.toDataURL('image/png'); }
+	})();
+	</script>
+	{/literal}
 	{/if}
 
 	{if $cvTab == 'moduller'}

@@ -38,6 +38,17 @@ Yeni nesil, uygulama hissi veren bir pastane vitrini: Bricolage Grotesque kalın
 
 ---
 
+## 1.1 QR menü ve kurumsal üst menü
+
+- **Menü sayfası:** `/menu` adresinde sade bir liste yayınlanır (bölüm → çeşit → fiyat, görselli). Sepet yoktur; mağazadaki masalara konacak QR kod bu adrese gider.
+- **Yönetim:** Admin → Modüller → Antepli Vitrin → **QR Menü** sekmesi. Bölüm ekleme/silme, her çeşit için ad, açıklama, fiyat, birim, etiket, sıra ve görsel. Fiyatı 0 bırakılan çeşitte fiyat görünmez. Aynı sekmeden QR kod PNG olarak indirilir.
+- **İlk içerik:** Menü boşsa kafe çeşitleri (poğaça, börek, simit & açma, sandviç, pizza, tatlı çeşitler) fotoğraflarıyla bir kez yüklenir (`modules/antepli-vitrin/assets/menu/`). Adlar taslaktır, fiyatlar boştur.
+- **Üst menü:** Varsayılan olarak "kurumsal" düzendedir: Ana Sayfa, Hakkımızda, Vizyon & Misyon, Menü. Vitrin (kategori) listesine dönmek için Antepli Vitrin → Ana sayfa & genel → "Üst menü içeriği" alanını "Mağaza" yapın. Ana sayfadaki vitrinler (kargoyla satılan ürünler) iki düzende de yerinde kalır.
+- **Sayfalar:** "Vizyon & Misyon" sayfası taslak metinle oluşturulur; "Hakkımızda" yalnızca FriSay'in hazır metnindeyse taslakla değiştirilir. İkisi de Admin → Sayfalar bölümünden düzenlenir.
+- Yüklenen menü görselleri `modules/antepli-vitrin/assets/uploads/menu/` klasöründe tutulur (git dışında, güncellemelerde korunur).
+
+---
+
 ## 2. Plesk üzerinde kurulum
 
 ### 2.1 PHP ve alan adı

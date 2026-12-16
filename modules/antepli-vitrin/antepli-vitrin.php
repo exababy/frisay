@@ -16,6 +16,7 @@ require_once __DIR__ . '/lib/AntepliVitrinBulkInstaller.php';
  * - Tek tıkla tema etkinleştirme
  * - FriSay modüllerinin toplu kurulumu
  * - Demo vitrin: kerebiç, kahke, kuru pasta, İzmir bombası… (isteğe bağlı)
+ * - QR menü (/menu): bölüm, çeşit ve fiyat listesi; kurumsal üst menü
  *
  * Güncelleme dostu: şema sürümü ayarlarda tutulur, boot() sırasında
  * eksik tablo/kolonlar otomatik eklenir. Modülü yeniden kurmak gerekmez.
@@ -29,6 +30,11 @@ class AntepliVitrinModule extends ModuleBase
 	public string $author = 'Antepli Ustalar';
 
 	public array $adminStylesheets = ['admin.css'];
+
+	/** /menu → QR menü sayfası (şablon: templates/antepli/menu.tpl) */
+	public array $routes = [
+		'menu' => 'front/menu.php',
+	];
 
 	public function install(): bool
 	{
@@ -45,6 +51,7 @@ class AntepliVitrinModule extends ModuleBase
 	{
 		// Tema etkin kalabilir: antepli teması modül olmadan da varsayılan değerlerle çalışır.
 		DB::execute('DROP TABLE IF EXISTS `antepli_vitrin_styles`');
+		// QR menü tabloları bilerek bırakılır: modül yeniden kurulursa menü kaybolmasın.
 		Settings::set(AntepliVitrinService::KEY_SCHEMA, '');
 
 		return true;
@@ -130,6 +137,33 @@ class AntepliVitrinModule extends ModuleBase
 				$flash = $result['message'];
 				$flashType = $result['success'] ? 'success' : 'warning';
 				$tab = 'moduller';
+			} elseif (Tools::isSubmit('cvMenuAddSection')) {
+				$result = AntepliMenuService::saveSection([
+					'name' => (string) Tools::getValue('section_name'),
+					'note' => (string) Tools::getValue('section_note'),
+					'active' => 1,
+				]);
+				$flash = $result['message'];
+				$flashType = $result['success'] ? 'success' : 'danger';
+				$tab = 'menu';
+			} elseif (Tools::isSubmit('cvMenuDeleteSection')) {
+				$result = AntepliMenuService::deleteSection((int) Tools::getValue('id_section'));
+				$flash = $result['message'];
+				$flashType = $result['success'] ? 'success' : 'danger';
+				$tab = 'menu';
+			} elseif (Tools::isSubmit('cvMenuDeleteItem')) {
+				$result = AntepliMenuService::deleteItem((int) Tools::getValue('cvMenuDeleteItem'));
+				$flash = $result['message'];
+				$flashType = $result['success'] ? 'success' : 'danger';
+				$tab = 'menu';
+			} elseif (Tools::isSubmit('cvMenuSaveSection')) {
+				[$flash, $flashType] = $this->saveMenuSection();
+				$tab = 'menu';
+			} elseif (Tools::isSubmit('cvMenuImport')) {
+				$result = AntepliMenuService::importFromShop();
+				$flash = $result['message'];
+				$flashType = $result['success'] ? 'success' : 'warning';
+				$tab = 'menu';
 			} elseif (Tools::isSubmit('cvLoadDemo')) {
 				require_once __DIR__ . '/lib/AntepliVitrinDemo.php';
 				$result = AntepliVitrinDemo::load();
@@ -142,7 +176,10 @@ class AntepliVitrinModule extends ModuleBase
 		$smarty->assign([
 			'cvFlash' => $flash,
 			'cvFlashType' => $flashType,
-			'cvTab' => in_array($tab, ['vitrin', 'genel', 'moduller'], true) ? $tab : 'vitrin',
+			'cvTab' => in_array($tab, ['vitrin', 'genel', 'menu', 'moduller'], true) ? $tab : 'vitrin',
+			'cvMenu' => AntepliMenuService::getMenu(false),
+			'cvMenuUrl' => AntepliMenuService::menuUrl(),
+			'cvQrLib' => $this->getAssetUrl('js/qrcode.js'),
 			'cvSettings' => AntepliVitrinService::getSettings(),
 			'cvCategories' => AntepliVitrinService::getAdminCategories(),
 			'cvPalettes' => AntepliVitrinService::palettes(),
@@ -153,5 +190,81 @@ class AntepliVitrinModule extends ModuleBase
 			'cvVersion' => AntepliVitrinService::VERSION,
 			'cvLogoUrl' => AntepliVitrinService::logoUrl(),
 		]);
+	}
+
+	/**
+	 * QR menü sekmesi: bir bölümü, içindeki çeşitleri ve varsa yeni çeşidi tek formdan kaydeder.
+	 *
+	 * @return array{0: string, 1: string} [mesaj, tür]
+	 */
+	private function saveMenuSection(): array
+	{
+		$idSection = (int) Tools::getValue('id_section');
+		$result = AntepliMenuService::saveSection([
+			'id_section' => $idSection,
+			'name' => (string) Tools::getValue('section_name'),
+			'note' => (string) Tools::getValue('section_note'),
+			'position' => (int) Tools::getValue('section_position'),
+			'active' => Tools::getValue('section_active') ? 1 : 0,
+		]);
+
+		if (!$result['success']) {
+			return [$result['message'], 'danger'];
+		}
+
+		$errors = [];
+		$saved = 0;
+		$rows = $_POST['items'] ?? [];
+		$files = $_FILES['item_image'] ?? null;
+
+		foreach (is_array($rows) ? $rows : [] as $id => $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+
+			$file = null;
+
+			if (is_array($files) && isset($files['name'][$id])) {
+				$file = [
+					'name' => $files['name'][$id],
+					'type' => $files['type'][$id] ?? '',
+					'tmp_name' => $files['tmp_name'][$id] ?? '',
+					'error' => $files['error'][$id] ?? UPLOAD_ERR_NO_FILE,
+					'size' => $files['size'][$id] ?? 0,
+				];
+			}
+
+			$row['id_item'] = (int) $id;
+			$row['id_section'] = $idSection;
+			unset($row['image']);
+			$r = AntepliMenuService::saveItem($row, $file);
+
+			if ($r['success']) {
+				$saved++;
+			} else {
+				$errors[] = $r['message'];
+			}
+		}
+
+		$new = $_POST['new'] ?? [];
+
+		if (is_array($new) && trim((string) ($new['name'] ?? '')) !== '') {
+			$new['id_section'] = $idSection;
+			$new['active'] = 1;
+			unset($new['image'], $new['id_item']);
+			$r = AntepliMenuService::saveItem($new, $_FILES['new_image'] ?? null);
+
+			if ($r['success']) {
+				$saved++;
+			} else {
+				$errors[] = $r['message'];
+			}
+		}
+
+		if ($errors !== []) {
+			return ['Bölüm kaydedildi ancak bazı çeşitler kaydedilemedi: ' . implode(' ', $errors), 'warning'];
+		}
+
+		return ['Bölüm kaydedildi (' . $saved . ' çeşit).', 'success'];
 	}
 }

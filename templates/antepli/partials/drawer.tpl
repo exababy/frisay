@@ -11,6 +11,21 @@
 			{include file='theme4/plugin/header-search.tpl' smSearchInputId='cvDrawerSearch'}
 		</div>
 
+{assign var=_dNav value=$antepli.nav_links|default:[]}
+{assign var=_dCorp value=($antepli.nav_mode|default:'kurumsal' == 'kurumsal' && $_dNav|@count)}
+		{if $_dCorp}
+		<ul class="cv-drawer__cats cv-drawer__cats--nav">
+			{foreach $_dNav as $nl name=drawerNav}
+				<li style="--i:{$smarty.foreach.drawerNav.index}">
+					<a href="{$nl.url|escape}">
+						<span class="cv-drawer__num">{($smarty.foreach.drawerNav.iteration)|string_format:'%02d'}</span>
+						<span class="cv-drawer__name">{$nl.label|escape}</span>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+					</a>
+				</li>
+			{/foreach}
+		</ul>
+		{else}
 		<p class="cv-kicker">Vitrinler</p>
 		<ul class="cv-drawer__cats">
 			{foreach $menuCategories as $cat name=drawerCats}
@@ -24,9 +39,11 @@
 			{/foreach}
 		</ul>
 
-		<p class="cv-kicker">Menü</p>
+		{/if}
+
+		<p class="cv-kicker">{if $_dCorp}Hesap &amp; destek{else}Menü{/if}</p>
 		<ul class="cv-drawer__links">
-			<li><a href="{$domain}">{'Home Page'|translate}</a></li>
+			{if !$_dCorp}<li><a href="{$domain}">{'Home Page'|translate}</a></li>{/if}
 			<li><a href="{$domain}special">Fırsatlar</a></li>
 			<li><a href="{$domain}favorites">{'Favorites'|translate}</a></li>
 			<li><a href="{$domain}{if $isLoggedIn}orders{else}login{/if}">{if $isLoggedIn}Siparişlerim{else}{'Login'|translate}{/if}</a></li>

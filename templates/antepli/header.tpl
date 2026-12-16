@@ -110,6 +110,15 @@
 
 		<nav class="cv-nav" aria-label="{'Menu'|translate}">
 					<ul class="cv-nav__list">
+{assign var=_navLinks value=$cv.nav_links|default:[]}
+{assign var=_cmsSlug value=''}
+{if isset($cmsPage) && isset($cmsPage.slug)}{assign var=_cmsSlug value=$cmsPage.slug}{/if}
+						{if $cv.nav_mode|default:'kurumsal' == 'kurumsal' && $_navLinks|@count}
+							{foreach $_navLinks as $nl}
+							<li><a href="{$nl.url|escape}" class="cv-nav__link{if $pageName == $nl.slug || ($pageName == 'cms' && $_cmsSlug == $nl.slug)} is-active{/if}">{$nl.label|escape}</a></li>
+							{/foreach}
+							<li><a href="{$domain}contact" class="cv-nav__link{if $pageName == 'contact'} is-active{/if}">{'Contact Us'|translate}</a></li>
+						{else}
 						<li class="cv-nav__mega">
 							<button type="button" class="cv-nav__link" aria-haspopup="true">Vitrinler</button>
 							<div class="cv-mega">
@@ -128,6 +137,7 @@
 						{else}
 						<li><a href="{$domain}special" class="cv-nav__link{if $pageName == 'special'} is-active{/if}">Fırsatlar</a></li>
 						<li><a href="{$domain}contact" class="cv-nav__link{if $pageName == 'contact'} is-active{/if}">{'Contact Us'|translate}</a></li>
+						{/if}
 						{/if}
 					</ul>
 				</nav>

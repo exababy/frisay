@@ -3,10 +3,17 @@
 		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V10a8 8 0 0 1 16 0v11Z"/><path d="M10 21v-5a2 2 0 0 1 4 0v5"/></svg>
 		<span>{'Home Page'|translate}</span>
 	</a>
+{if $antepli.nav_mode|default:'kurumsal' == 'kurumsal' && $antepli.menu_url|default:'' != ''}
+	<a href="{$antepli.menu_url|escape}" class="cv-bottom-nav__item{if $pageName == 'menu'} is-active{/if}">
+		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-3-2V5a2 2 0 0 1 2-2Z" transform="translate(0 -1)"/><path d="M9 8h6M9 12h6"/></svg>
+		<span>{$antepli.menu_title|default:'Menü'|escape}</span>
+	</a>
+	{else}
 	<button type="button" class="cv-bottom-nav__item{if $pageName == 'category'} is-active{/if}" data-bs-toggle="offcanvas" data-bs-target="#cvDrawer" aria-controls="cvDrawer">
 		<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
 		<span>Vitrinler</span>
 	</button>
+	{/if}
 	<a href="#" class="cv-bottom-nav__item cv-bottom-nav__cart js-show-cart" data-cv-cart-target aria-label="{'Cart'|translate}">
 		<span class="cv-bottom-nav__icon">
 			<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>

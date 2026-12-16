@@ -1163,3 +1163,46 @@ body.cart-modal-open .cv-toast { opacity: 0; pointer-events: none; }
 .cv-body .sm-trust-bar .sm-trust-item strong, .cv-body .tb-trust-item strong { font-size: .92rem; letter-spacing: -.01em; color: var(--cv-ink-c); }
 .cv-body .sm-trust-bar .sm-trust-item span, .cv-body .tb-trust-item span { font-size: .8rem; color: var(--cv-ink-soft); }
 @media (min-width: 768px) { .cv-body .sm-trust-bar { gap: 14px; } .cv-body .sm-trust-bar .sm-trust-item, .cv-body .tb-trust-item { padding: 18px; } }
+
+/* ==========================================================================
+   QR MENÜ (/menu) — sade bölüm → çeşit → fiyat listesi
+   ========================================================================== */
+.cv-page--menu .sm-breadcrumb { display: none; }
+.cv-page--menu .cv-page-wrap { padding-top: 14px; }
+.cv-menu { max-width: 1040px; margin: 0 auto; }
+.cv-menu__head { padding: 8px 2px 16px; }
+.cv-menu__title { margin: 0 0 8px; font-size: clamp(2.6rem, 12vw, 4.6rem); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+.cv-menu__intro { margin: 0; max-width: 520px; color: var(--cv-ink-soft); }
+.cv-menu__picker { margin-left: calc(var(--cv-gutter) * -1); margin-right: calc(var(--cv-gutter) * -1); }
+.cv-menu__sections { display: grid; gap: 34px; }
+.cv-menu__section { scroll-margin-top: calc(var(--cv-header-h) + 76px); }
+.cv-menu__section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 2px 12px; }
+.cv-menu__section-title { margin: 0; font-size: clamp(1.6rem, 6.4vw, 2.3rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.cv-menu__count { font-size: 12.5px; font-weight: 700; color: var(--cv-gold); }
+.cv-menu__section-note { flex: 1 1 100%; margin: 2px 0 0; font-size: .95rem; color: var(--cv-ink-soft); }
+.cv-menu__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cv-menu__item { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 14px 8px 8px; border: 1px solid var(--cv-line); border-radius: var(--cv-r-lg); background: var(--cv-paper); }
+.cv-menu__item--plain { padding-left: 16px; min-height: 60px; }
+.cv-menu__thumb { flex: 0 0 auto; width: 92px; height: 92px; overflow: hidden; border-radius: calc(var(--cv-r-lg) - 6px); background: #fff; }
+.cv-menu__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-menu__body { flex: 1 1 auto; min-width: 0; }
+.cv-body .cv-menu__name { margin: 0; font-family: var(--cv-font); font-size: 1rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.cv-menu__badge { display: inline-block; margin-left: 4px; padding: 2px 8px; border-radius: var(--cv-pill); background: var(--cv-accent-c); color: var(--cv-espresso); font-size: 10.5px; font-weight: 800; letter-spacing: 0; vertical-align: 2px; white-space: nowrap; }
+.cv-menu__desc { margin: 3px 0 0; font-size: .86rem; line-height: 1.35; color: var(--cv-ink-soft); }
+.cv-menu__price { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; font-variant-numeric: tabular-nums; }
+.cv-menu__price strong { font-family: var(--cv-display); font-size: 1.12rem; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.cv-menu__price small { font-size: 11.5px; font-weight: 600; color: var(--cv-ink-soft); white-space: nowrap; }
+.cv-menu__note { margin: 22px 2px 0; font-size: 12.5px; color: var(--cv-ink-soft); }
+.cv-menu__shop { display: grid; gap: 16px; margin-top: 34px; padding: 24px 20px; border-radius: var(--cv-r-xl); background: var(--cv-espresso); color: rgba(255, 247, 234, .74); }
+.cv-menu__shop h2 { margin: 0 0 6px; font-size: 1.5rem; font-weight: 700; letter-spacing: -.035em; color: #fff; }
+.cv-menu__shop p { margin: 0; max-width: 520px; font-size: .95rem; }
+.cv-menu__shop .cv-btn { justify-self: start; }
+@media (min-width: 768px) {
+	.cv-menu__sections { gap: 48px; }
+	.cv-menu__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+	.cv-menu__item { padding: 10px 18px 10px 10px; gap: 16px; }
+	.cv-menu__thumb { width: 112px; height: 112px; }
+	.cv-body .cv-menu__name { font-size: 1.08rem; }
+	.cv-menu__picker { margin-left: 0; margin-right: 0; }
+	.cv-menu__shop { grid-template-columns: 1fr auto; align-items: center; padding: 30px 34px; }
+}
