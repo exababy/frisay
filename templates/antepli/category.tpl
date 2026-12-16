@@ -27,7 +27,7 @@
 	<section class="cv-cat-hero cv-pal--{$_pal}">
 		<div class="cv-container cv-cat-hero__inner">
 			<div class="cv-cat-hero__copy">
-				{include file='theme4/partials/breadcrumb.tpl'}
+				{include file='default/partials/breadcrumb.tpl'}
 				<p class="cv-kicker cv-anim" style="--d:.05s"><span class="cv-rule" aria-hidden="true"></span>{$_kicker}{if $_ribbon != ''} · {$_ribbon|escape}{/if}</p>
 				<h1 class="cv-cat-hero__title" data-cv-split>{$listTitle|escape}</h1>
 				{if $_tagline != ''}<p class="cv-cat-hero__tagline cv-anim" style="--d:.45s">{$_tagline|escape}</p>{/if}
@@ -70,7 +70,7 @@
 			</div>
 		{else}
 			{include file='./partials/vitrin.tpl' products=$products title=$listTitle url='' pal=$_pal vid='vitrin-liste' mode='grid' idx=0 showHead=false eagerFirst=true}
-			{include file='theme4/plugin/pagination.tpl'}
+			{include file='default/plugin/pagination.tpl'}
 		{/if}
 
 		{if $menuCategories|@count > 1}
@@ -96,7 +96,7 @@
 		<button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{'Close'|translate}"></button>
 	</div>
 	<div class="offcanvas-body">
-		{include file='theme4/plugin/catalogFilters.tpl'}
+		{include file='default/plugin/catalogFilters.tpl'}
 	</div>
 </div>
 {/if}

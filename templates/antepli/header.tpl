@@ -67,9 +67,9 @@
 		setTimeout(function () { if (!window.cvReady) document.documentElement.classList.remove('cv-js'); }, 4000);
 	</script>
 </head>
-{assign var=t4IsAuthScreen value=(isset($authMode) && ($authMode == 'gate' || $authMode == 'login' || $authMode == 'register' || $authMode == 'forgot' || $authMode == 'reset'))}
+{assign var=t4IsAuthScreen value=(isset($authMode) && $authMode == 'gate')}
 {assign var=cv value=$antepli|default:[]}
-<body id="{$pageName}" class="sm-body prime-body cv-body cv-page--{$pageName|escape}{if $t4IsAuthScreen} t4-auth-screen{/if}">
+<body id="{$pageName}" class="ms-body bl-body sm-body prime-body cv-body cv-page--{$pageName|escape}{if $t4IsAuthScreen} t4-auth-screen{/if}">
 {if $adminImpersonationActive|default:false}
 <div class="cv-impersonate">
 	<span>Yönetici önizlemesi: <strong>{$adminImpersonationName|escape}</strong> hesabındasınız.</span>
@@ -145,7 +145,7 @@
 		<div class="cv-header__tools">
 			{if $isLoggedIn}
 			<div class="cv-header__notify sm-header__action-slot cv-hide-sm">
-				{include file='theme4/plugin/notifications-dropdown.tpl'}
+				{include file='default/plugin/notifications-dropdown.tpl'}
 			</div>
 			{/if}
 			<a href="{$domain}favorites" class="cv-icon-btn cv-hide-sm" title="{'Favorites'|translate}" aria-label="{'Favorites'|translate}">
@@ -166,7 +166,7 @@
 	</div>
 	<div class="cv-header__search" data-cv-search-panel hidden>
 		<div class="cv-container">
-			{include file='theme4/plugin/header-search.tpl' smSearchInputId='cvSearchInput'}
+			{include file='default/plugin/header-search.tpl' smSearchInputId='cvSearchInput'}
 		</div>
 	</div>
 </header>
@@ -174,6 +174,6 @@
 <main class="page cv-main" role="main" id="cvMain">
 {if $pageName != 'home' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}
 <div class="cv-container sm-container sm-page-wrap cv-page-wrap">
-{include file='theme4/partials/breadcrumb.tpl'}
+{include file='default/partials/breadcrumb.tpl'}
 {/if}
 {/if}

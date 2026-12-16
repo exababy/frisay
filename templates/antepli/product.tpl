@@ -6,7 +6,7 @@
 <div class="cv-product cv-pal--{$_pal}">
 	<span class="cv-product__backdrop" aria-hidden="true"></span>
 	<div class="cv-container cv-product__inner">
-		{include file='theme4/product.tpl'}
+		{include file='default/product.tpl'}
 	</div>
 	<div class="cv-product__promise cv-container" data-cv-reveal>
 		<div class="cv-promise"><span class="cv-promise__num">01</span><strong>Sıcak fırından</strong><small>Her gün taze üretim</small></div>

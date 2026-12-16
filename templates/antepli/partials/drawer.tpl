@@ -8,7 +8,7 @@
 	</div>
 	<div class="cv-drawer__body">
 		<div class="cv-drawer__search">
-			{include file='theme4/plugin/header-search.tpl' smSearchInputId='cvDrawerSearch'}
+			{include file='default/plugin/header-search.tpl' smSearchInputId='cvDrawerSearch'}
 		</div>
 
 {assign var=_dNav value=$antepli.nav_links|default:[]}

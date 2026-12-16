@@ -235,7 +235,7 @@
 				<ul class="small text-muted ps-3 mb-0">
 					<li>Tema <code>templates/antepli/</code>, modül <code>modules/antepli-vitrin/</code> klasöründedir; FriSay çekirdek güncellemesi bu klasörlere dokunmaz.</li>
 					<li>Modül yeni sürüme geçince tablo/ayarlar otomatik güncellenir — yeniden kurmanız gerekmez.</li>
-					<li>Temada bulunmayan yeni bir sayfa şablonu gelirse otomatik olarak <code>theme4</code> şablonu kullanılır.</li>
+					<li>Temada bulunmayan yeni bir sayfa şablonu gelirse otomatik olarak FriSay'in <code>default</code> şablonu kullanılır.</li>
 				</ul>
 			</div>
 		</div>

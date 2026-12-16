@@ -65,7 +65,27 @@ body.cv-body {
 	--sm-border: #e7dccb;
 	--sn-blue: var(--cv-primary-c);
 	--sn-blue-dark: var(--cv-espresso);
+	/* FriSay 3.2 "default" temasının (ms-*) renk ve köşe değişkenleri */
+	--ms-primary: var(--cv-primary-c);
+	--ms-primary-hover: var(--cv-espresso);
+	--ms-accent: var(--cv-gold);
+	--ms-header-bg: var(--cv-bg-c);
+	--ms-topbar-bg: var(--cv-espresso);
+	--ms-header-text: var(--cv-ink-c);
+	--ms-bg: var(--cv-bg-c);
+	--ms-surface: #fffcf7;
+	--ms-border: #e7dccb;
+	--ms-text: var(--cv-ink-c);
+	--ms-muted: var(--cv-ink-soft);
+	--ms-price: var(--cv-ink-c);
+	--ms-sale: #a33a32;
+	--ms-footer-bg: var(--cv-espresso);
+	--ms-footer-text: rgba(255, 247, 234, .72);
+	--ms-radius: var(--cv-r-md);
+	--ms-radius-lg: var(--cv-r-lg);
 }
+/* default temanın kendi alt menüsü için ayırdığı boşluk bizde kullanılmaz (kendi alt çubuğumuz var) */
+body.cv-body.ms-body { --ms-bottom-nav-h: 0px; padding-bottom: 0; }
 .cv-body .sm-breadcrumb, .cv-body .sm-breadcrumb__list { color: var(--cv-ink-soft); }
 
 @media (min-width: 992px) {
@@ -1206,3 +1226,34 @@ body.cart-modal-open .cv-toast { opacity: 0; pointer-events: none; }
 	.cv-menu__picker { margin-left: 0; margin-right: 0; }
 	.cv-menu__shop { grid-template-columns: 1fr auto; align-items: center; padding: 30px 34px; }
 }
+
+/* ==========================================================================
+   FriSay 3.2 "default" tema bileşenleri (ms-*): ürün sayfası, ürün kartı, üyelik
+   ========================================================================== */
+body.cv-body .cv-product .ms-gallery__main { aspect-ratio: 1 / 1; min-height: 0; border: 0; border-radius: var(--cv-r-xl); overflow: hidden; background: var(--cv-sand); }
+body.cv-body .cv-product .ms-gallery__image { width: 100% !important; height: 100% !important; max-width: none; max-height: none; padding: 0 !important; object-fit: cover !important; transition: transform 1.4s var(--cv-ease); }
+body.cv-body .cv-product .ms-gallery__main:hover .ms-gallery__image { transform: scale(1.04); }
+body.cv-body .cv-product .ms-gallery__thumbs { gap: 8px; margin-top: 10px; }
+body.cv-body .cv-product .ms-gallery__thumbs .product-gallery__thumb { border-radius: 14px; overflow: hidden; }
+body.cv-body .cv-product .ms-product__info { border: 1px solid var(--cv-line); border-radius: var(--cv-r-xl); background: var(--cv-paper); }
+body.cv-body .ms-product__title { font-family: var(--cv-display); font-size: clamp(1.8rem, 6.6vw, 2.7rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+body.cv-body .cv-product .ms-product__price { padding: 14px 0 4px; background: transparent; }
+body.cv-body .cv-product .ms-product__price .current-price { font-family: var(--cv-display); font-size: 2rem; font-weight: 700; letter-spacing: -.04em; color: var(--cv-ink-c); }
+body.cv-body .ms-btn { border-radius: var(--cv-pill); font-weight: 700; letter-spacing: 0; text-transform: none; }
+body.cv-body .ms-btn--lg { min-height: 54px; font-size: 15px; }
+body.cv-body .ms-btn--primary { background: var(--cv-primary-c); border-color: var(--cv-primary-c); color: var(--cv-cream); }
+body.cv-body .ms-btn--primary:hover { background: var(--cv-espresso); color: var(--cv-accent-c); }
+body.cv-body .ms-card { border: 1px solid var(--cv-line); border-radius: var(--cv-r-lg); background: var(--cv-paper); overflow: hidden; }
+body.cv-body .ms-card__visual, body.cv-body .ms-card__media { width: 100%; aspect-ratio: 1 / 1; height: auto; border-radius: calc(var(--cv-r-lg) - 8px); overflow: hidden; background: var(--cv-sand); }
+body.cv-body .ms-card__media img { width: 100%; height: 100%; max-height: none; padding: 0; object-fit: cover; }
+body.cv-body .ms-card__title { font-weight: 700; color: var(--cv-ink-c); }
+body.cv-body .ms-card__cart { min-height: 40px; border: 0; border-radius: var(--cv-pill); background: var(--cv-primary-c); color: var(--cv-cream); font-size: 13px; font-weight: 700; }
+body.cv-body .ms-card__cart:hover { background: var(--cv-espresso); color: var(--cv-accent-c); }
+body.cv-body .ms-tag { border-radius: var(--cv-pill); }
+/* Üyelik sayfaları */
+body.cv-body .ms-auth-page { max-width: 480px; margin: 0 auto; padding: 8px 0 40px; }
+body.cv-body .ms-listhead__title { font-family: var(--cv-display); font-weight: 700; letter-spacing: -.04em; }
+body.cv-body .ms-auth { padding: 22px; border: 1px solid var(--cv-line); border-radius: var(--cv-r-xl); background: var(--cv-paper); }
+body.cv-body .ms-input { height: 50px; border: 1px solid var(--cv-line-strong); border-radius: var(--cv-r-md); background: #fff; color: var(--cv-ink-c); }
+body.cv-body .ms-input:focus { border-color: var(--cv-ink-c); box-shadow: 0 0 0 3px rgba(59, 31, 15, .08); }
+body.cv-body .ms-auth__submit { width: 100%; }

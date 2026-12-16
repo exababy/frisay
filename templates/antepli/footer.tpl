@@ -1,10 +1,10 @@
-{assign var=t4IsAuthScreen value=(isset($authMode) && ($authMode == 'gate' || $authMode == 'login' || $authMode == 'register' || $authMode == 'forgot' || $authMode == 'reset'))}
-{assign var=_t4js value=$domain|cat:'templates/theme4/js/'}
+{assign var=t4IsAuthScreen value=(isset($authMode) && $authMode == 'gate')}
+{assign var=_t4js value=$domain|cat:'templates/default/js/'}
 {if !$t4IsAuthScreen}
 {if $pageName != 'home' && $pageName != 'category' && $pageName != 'brand' && $pageName != 'product'}</div>{/if}
 </main>
 
-{include file='theme4/plugin/schema-jsonld.tpl'}
+{include file='default/plugin/schema-jsonld.tpl'}
 
 <footer class="cv-footer" role="contentinfo">
 	<div class="cv-footer__top cv-container">
@@ -75,14 +75,15 @@
 </a>
 {/if}
 
-{include file='theme4/plugin/cart.tpl'}
-{include file='theme4/plugin/auth-modal.tpl'}
+{include file='default/plugin/cart.tpl'}
+{include file='default/plugin/auth-modal.tpl'}
 {/if}
 <script src="{($_t4js|cat:'jquery-3.2.1.min.js')|asset_url}"></script>
 <script src="{($_t4js|cat:'bootstrap.bundle.min.js')|asset_url}"></script>
 <script src="{($_t4js|cat:'style.js')|asset_url}"></script>
 {if !$t4IsAuthScreen}
 <script src="{($_t4js|cat:'shopmore.js')|asset_url}"></script>
+<script src="{($_t4js|cat:'modernstore.js')|asset_url}" defer></script>
 {/if}
 {if $recaptchaConfigJson}
 <script>window.fshopRecaptcha={$recaptchaConfigJson nofilter};</script>
@@ -107,7 +108,7 @@
 {/if}
 <script src="{($js_dir|cat:'antepli.js')|asset_url}"></script>
 {if !$t4IsAuthScreen}
-{include file='theme4/_mini/priceAllert.tpl'}
+{include file='default/_mini/priceAllert.tpl'}
 {/if}
 <div id="tostAlert" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
 	<div class="d-flex">

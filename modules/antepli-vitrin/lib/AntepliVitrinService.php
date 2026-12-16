@@ -18,7 +18,21 @@ class AntepliVitrinService
 	public const SCHEMA_VERSION = 1;
 
 	public const THEME = 'antepli';
-	public const FALLBACK_THEME = 'theme4';
+	/** FriSay 3.2+: altyapı teması "default" (eski adı theme4) */
+	public const FALLBACK_THEME = 'default';
+
+	/** Kurulu FriSay sürümündeki altyapı teması klasörü (3.2+: default, öncesi: theme4). */
+	public static function baseTheme(): string
+	{
+		static $base = null;
+
+		if ($base === null) {
+			$root = dirname(__DIR__, 3) . '/templates/';
+			$base = is_file($root . self::FALLBACK_THEME . '/css/shopmore.css') || !is_dir($root . 'theme4') ? self::FALLBACK_THEME : 'theme4';
+		}
+
+		return $base;
+	}
 	public const KEY_SCHEMA = 'AU_SCHEMA_VERSION';
 	public const TABLE = 'antepli_vitrin_styles';
 
@@ -120,7 +134,7 @@ class AntepliVitrinService
 
 	/**
 	 * antepli temasında olmayan bir .tpl istenirse (ör. FriSay güncellemesiyle gelen yeni
-	 * bir sayfa) aynı dosyayı theme4 klasöründen yükler. Böylece güncellemeden sonra
+	 * bir sayfa) aynı dosyayı altyapı temasından (default) yükler. Böylece güncellemeden sonra
 	 * tema "şablon bulunamadı" hatası vermez.
 	 */
 	public static function registerTemplateFallback(): void
@@ -150,9 +164,15 @@ class AntepliVitrinService
 			$needle = '/templates/' . self::THEME . '/';
 			$pos = strrpos($normalized, $needle);
 
+			// Şablon klasörüne göre adlar: "antepli/plugin/x.tpl" (FriSay 3.2 tema adıyla include eder)
+			if ($pos === false && strpos($normalized, '/' . self::THEME . '/') === 0) {
+				$needle = '/' . self::THEME . '/';
+				$pos = 0;
+			}
+
 			if ($pos !== false) {
 				$rest = substr($normalized, $pos + strlen($needle));
-				$candidate = dirname(__DIR__, 3) . '/templates/' . self::FALLBACK_THEME . '/' . $rest;
+				$candidate = dirname(__DIR__, 3) . '/templates/' . self::baseTheme() . '/' . $rest;
 
 				if ($rest !== '' && strpos($rest, '..') === false && is_file($candidate)) {
 					return $candidate;

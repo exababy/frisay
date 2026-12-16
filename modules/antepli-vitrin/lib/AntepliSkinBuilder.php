@@ -5,23 +5,25 @@ if (!defined('IN_SCRIPT') && !defined('IN_ADMIN') && PHP_SAPI !== 'cli') {
 }
 
 /**
- * theme4 CSS'indeki sabit renkleri (lacivert, turuncu, mavi, soğuk griler) Antepli Ustalar
+ * altyapı teması CSS'indeki sabit renkleri (lacivert, turuncu, mavi, soğuk griler) Antepli Ustalar
  * renklerine çeviren bir "renk katmanı" üretir: templates/antepli/css/antepli-skin.css
  *
- * - theme4 dosyalarına dokunmaz; aynı seçicileri `.cv-body` önekiyle ezer.
+ * - altyapı teması dosyalarına dokunmaz; aynı seçicileri `.cv-body` önekiyle ezer.
  * - Yalnızca renk / gölge / köşe yuvarlaklığı içeren bildirimleri çıkarır.
- * - FriSay güncellemesiyle theme4 CSS'i değişirse modül boot sırasında yeniden üretir
+ * - FriSay güncellemesiyle altyapı teması CSS'i değişirse modül boot sırasında yeniden üretir
  *   (isStale), böylece güncellemeden sonra da uyum bozulmaz.
  */
 class AntepliSkinBuilder
 {
-	/** theme4'ten okunacak dosyalar (sıra önemli değil) */
+	/** Altyapı temasından okunacak dosyalar (sıra önemli değil) */
 	/** Üretim kuralları sürümü (değişince antepli-skin.css yeniden kurulur) */
-	private const BUILD = 2;
+	private const BUILD = 4;
 
 	private const SOURCES = [
 		'style.css', 'pages.css', 'account-orders.css', 'account-hub.css', 'auth.css',
 		'notifications.css', 'cart-modal.css', 'shopmore.css', 'product.css', 'catalog.css',
+		'modernstore.css',
+		'bella.css',
 	];
 
 	/** Renk eşlemesi: soğuk / yabancı renk → marka tonu */
@@ -81,7 +83,7 @@ class AntepliSkinBuilder
 
 	public static function themeCssDir(): string
 	{
-		return dirname(__DIR__, 3) . '/templates/theme4/css';
+		return dirname(__DIR__, 3) . '/templates/' . AntepliVitrinService::baseTheme() . '/css';
 	}
 
 	public static function outputPath(): string
@@ -89,7 +91,7 @@ class AntepliSkinBuilder
 		return dirname(__DIR__, 3) . '/templates/antepli/css/antepli-skin.css';
 	}
 
-	/** theme4 CSS'lerinden biri katmandan yeniyse true */
+	/** altyapı teması CSS'lerinden biri katmandan yeniyse true */
 	public static function isStale(): bool
 	{
 		$out = self::outputPath();
@@ -135,14 +137,14 @@ class AntepliSkinBuilder
 			$out = self::processBlock($css, $count);
 
 			if (trim($out) !== '') {
-				$chunks[] = "/* --- theme4/css/{$file} --- */\n" . $out;
+				$chunks[] = "/* --- css/{$file} --- */\n" . $out;
 				$total += $count;
 			}
 		}
 
-		$header = "/**\n * Antepli Ustalar — theme4 renk katmanı (OTOMATİK ÜRETİLİR, elle düzenlemeyin).\n"
-			. " * Kaynak: templates/theme4/css/*  ·  Üretici: modules/antepli-vitrin/lib/AntepliSkinBuilder.php\n"
-			. " * theme4 değiştiğinde Antepli Vitrin modülü bu dosyayı kendiliğinden yeniler.\n * skin-build: " . self::BUILD . "\n */\n";
+		$header = "/**\n * Antepli Ustalar — altyapı teması renk katmanı (OTOMATİK ÜRETİLİR, elle düzenlemeyin).\n"
+			. " * Kaynak: templates/default/css/*  ·  Üretici: modules/antepli-vitrin/lib/AntepliSkinBuilder.php\n"
+			. " * altyapı teması değiştiğinde Antepli Vitrin modülü bu dosyayı kendiliğinden yeniler.\n * skin-build: " . self::BUILD . "\n */\n";
 
 		$written = @file_put_contents(self::outputPath(), $header . implode("\n", $chunks));
 

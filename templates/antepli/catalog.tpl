@@ -14,6 +14,6 @@
 		</div>
 	{else}
 		{include file='./productGrid.tpl' products=$products}
-		{include file='theme4/plugin/pagination.tpl'}
+		{include file='default/plugin/pagination.tpl'}
 	{/if}
 </div>

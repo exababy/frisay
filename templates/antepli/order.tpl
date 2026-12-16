@@ -1,2 +1,2 @@
-{* Bu sayfa theme4 altyapısını kullanır — FriSay güncellemeleri otomatik yansır. Stiller: css/antepli.css *}
-{include file='theme4/order.tpl'}
+{* Bu sayfa FriSay varsayılan tema (default) altyapısını kullanır — FriSay güncellemeleri otomatik yansır. Stiller: css/antepli.css *}
+{include file='default/order.tpl'}
