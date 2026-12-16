@@ -1567,7 +1567,7 @@ class Admin
 			'hepsiburada' => 'Hepsiburada',
 			'n11' => 'N11',
 			'prestashop' => 'PrestaShop',
-			'frisay' => 'FriSay',
+			'frisay' => FShop::NAME,
 		];
 		$key = strtolower(trim($key));
 
@@ -1845,9 +1845,9 @@ class Admin
 		$returnPending = Order::STATUS_RETURN_PENDING;
 		$exclude = [$from, $to, $cancelled, $returned, $returnPending];
 
-		$siteName = trim((string) Settings::get('SITE_NAME', 'Frisay'));
+		$siteName = trim((string) Settings::get('SITE_NAME', FShop::NAME));
 		if ($siteName === '') {
-			$siteName = 'Frisay';
+			$siteName = FShop::NAME;
 		}
 
 		$colors = [

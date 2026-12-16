@@ -545,7 +545,6 @@
 		['title' => adminT('API'), 'description' => adminT('Manage integration keys and API access permissions.'), 'icon' => 'link-2', 'url' => Admin::url('api'), 'tone' => 'indigo'],
 		['title' => adminT('Debug'), 'description' => adminT('Control error display and review PHP error logs.'), 'icon' => 'bug', 'url' => Admin::url('settings?tab=debug'), 'tone' => 'red'],
 		['title' => adminT('My Account'), 'description' => adminT('Update your administrator profile and sign-in preferences.'), 'icon' => 'user-cog', 'url' => Admin::url('account'), 'tone' => 'purple'],
-		['title' => adminT('Support'), 'description' => adminT('Support for issues you encounter.'), 'icon' => 'life-buoy', 'url' => Admin::url('support'), 'tone' => 'slate'],
 	];
 
 	$phpErrorLogPath = dirname(__DIR__, 2) . '/logs/php-error.log';

@@ -9,8 +9,8 @@ require_once dirname(__DIR__, 2) . '/core/MarketplaceSettingsModule.php';
 class FriSayModule extends MarketplaceSettingsModule
 {
 	public string $name = 'frisay';
-	public string $title = 'FriSay Entegrasyonu';
-	public string $description = 'FriSay mağaza ayarları ve sipariş senkronizasyonu';
+	public string $title = 'PrinceX Entegrasyonu';
+	public string $description = 'PrinceX mağaza ayarları ve sipariş senkronizasyonu';
 	public string $author = 'FShop';
 	public array $integration = [
 		'category' => 'marketplace',
@@ -18,7 +18,7 @@ class FriSayModule extends MarketplaceSettingsModule
 		'capabilities' => ['Sipariş senkronizasyonu'],
 	];
 
-	protected string $marketplaceLabel = 'FriSay';
+	protected string $marketplaceLabel = 'PrinceX';
 	protected string $orderService = Frisay\OrderService::class;
 	protected string $productService = Frisay\ProductSyncService::class;
 	protected string $mappingTable = 'frisay_products';

@@ -43,7 +43,7 @@ try {
 					</span>
 					<span class="sidebar-brand__text">
 						<strong>{$siteName|escape}</strong>
-						<small>FriSay</small>
+						<small>{$fshopName|escape}</small>
 					</span>
 				</a>
 				<button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="{'Toggle menu'|adminT}" title="{'Toggle menu'|adminT}">
@@ -65,7 +65,7 @@ try {
 					<span class="sidebar-account-menu__meta"><strong>{$adminUser.full_name|default:$siteName|default:'Admin'|escape}</strong><small>{$adminUser.email|default:'Yönetim hesabı'|escape}</small></span>
 				</button>
 				<ul class="dropdown-menu dropdown-menu-end header-add-menu sidebar-account-menu__dropdown">
-					<li class="dropdown-header small">{$siteName|default:'FShop'|escape}</li>
+					<li class="dropdown-header small">{$siteName|default:$fshopName|escape}</li>
 					<li><a class="dropdown-item" href="{$adminUrl}account"><i data-lucide="user-round"></i> {'My Account'|adminT}</a></li>
 					<li><a class="dropdown-item" href="{$domain}" target="_blank" rel="noopener"><i data-lucide="external-link"></i> {'View Store'|adminT}</a></li>
 					<li><hr class="dropdown-divider"></li>

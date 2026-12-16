@@ -12,7 +12,7 @@ class SameDayShippingModule extends ModuleBase
 	public string $title = 'Bugün Kargoda';
 	public string $version = '1.0.0';
 	public string $description = 'Ürün sayfasında haftalık kargo çıkış saatine göre canlı geri sayım gösterir.';
-	public string $author = 'FriSay';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = ['product_detail' => 'Sepete ekle düğmesinin altına kargo geri sayımı'];
 	public array $defaultDisplayHooks = ['product_detail'];

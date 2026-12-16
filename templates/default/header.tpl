@@ -17,7 +17,7 @@
 	{if $pageDesc}
 	<meta name="twitter:description" content="{$pageDesc|escape}">
 	{/if}
-	<meta name="author" content="FriSay">
+	<meta name="author" content="{$siteName|escape}">
 	<link rel="canonical" href="{$canonicalUrl|escape}">
 	<meta name="robots" content="{$robotsMeta|default:'index, follow'|escape}">
 	<meta name="publisher" content="{$siteName|escape}" />

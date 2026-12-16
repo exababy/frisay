@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Antepli Ustalar — FriSay mağaza teması (v2 "yeni nesil")
+   Antepli Ustalar — mağaza teması (v2 "yeni nesil")
    Yüzen cam başlık · bento giriş · yuvarlak vitrinler · mobil öncelikli
    Renkler: css/colors.css (Admin › Temalar › Antepli Ustalar › Özelleştir)
    ========================================================================== */
@@ -65,7 +65,7 @@ body.cv-body {
 	--sm-border: #e7dccb;
 	--sn-blue: var(--cv-primary-c);
 	--sn-blue-dark: var(--cv-espresso);
-	/* FriSay 3.2 "default" temasının (ms-*) renk ve köşe değişkenleri */
+	/* Altyapı 3.2 "default" temasının (ms-*) renk ve köşe değişkenleri */
 	--ms-primary: var(--cv-primary-c);
 	--ms-primary-hover: var(--cv-espresso);
 	--ms-accent: var(--cv-gold);
@@ -1228,7 +1228,7 @@ body.cart-modal-open .cv-toast { opacity: 0; pointer-events: none; }
 }
 
 /* ==========================================================================
-   FriSay 3.2 "default" tema bileşenleri (ms-*): ürün sayfası, ürün kartı, üyelik
+   Altyapı 3.2 "default" tema bileşenleri (ms-*): ürün sayfası, ürün kartı, üyelik
    ========================================================================== */
 body.cv-body .cv-product .ms-gallery__main { aspect-ratio: 1 / 1; min-height: 0; border: 0; border-radius: var(--cv-r-xl); overflow: hidden; background: var(--cv-sand); }
 body.cv-body .cv-product .ms-gallery__image { width: 100% !important; height: 100% !important; max-width: none; max-height: none; padding: 0 !important; object-fit: cover !important; transition: transform 1.4s var(--cv-ease); }
@@ -1330,7 +1330,7 @@ body.cv-body .ms-auth__submit { width: 100%; }
 	.cv-shop .cv-showcases { padding-top: 56px; }
 }
 
-/* FriSay 3.2 arama kutusu (ms-search): başlık paneli ve yan menü */
+/* Altyapı 3.2 arama kutusu (ms-search): başlık paneli ve yan menü */
 body.cv-body .ms-search__form { display: flex; align-items: center; gap: 8px; padding: 0 5px 0 14px; border: 0; border-radius: var(--cv-pill); background: transparent; box-shadow: none; }
 body.cv-body .ms-search__icon { position: static; flex: 0 0 auto; color: var(--cv-ink-soft); transform: none; }
 body.cv-body .ms-search__input { flex: 1 1 auto; min-width: 0; height: 46px; padding: 0; border: 0; background: transparent; font-family: var(--cv-font); font-size: 1.02rem; font-weight: 600; color: var(--cv-ink-c); box-shadow: none; }

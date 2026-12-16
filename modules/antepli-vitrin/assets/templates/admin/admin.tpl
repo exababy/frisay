@@ -226,9 +226,9 @@
 			<div class="admin-panel p-3 cv-admin__panel">
 				<h3 class="h6">Güncellemeler</h3>
 				<ul class="small text-muted ps-3 mb-0">
-					<li>Tema <code>templates/antepli/</code>, modül <code>modules/antepli-vitrin/</code> klasöründedir; FriSay çekirdek güncellemesi bu klasörlere dokunmaz.</li>
+					<li>Tema <code>templates/antepli/</code>, modül <code>modules/antepli-vitrin/</code> klasöründedir; çekirdek güncellemesi bu klasörlere dokunmaz.</li>
 					<li>Modül yeni sürüme geçince tablo/ayarlar otomatik güncellenir — yeniden kurmanız gerekmez.</li>
-					<li>Temada bulunmayan yeni bir sayfa şablonu gelirse otomatik olarak FriSay'in <code>default</code> şablonu kullanılır.</li>
+					<li>Temada bulunmayan yeni bir sayfa şablonu gelirse otomatik olarak altyapının <code>default</code> şablonu kullanılır.</li>
 				</ul>
 			</div>
 		</div>

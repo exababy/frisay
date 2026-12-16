@@ -70,17 +70,6 @@
             </button>
 
         {/if}
-		{* Module Store *}
-        <a href="https://frisay.com/modules"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn btn-secondary module-store-btn">
-
-            <i data-lucide="store"></i>
-            {'Module Store'|adminT}
-
-            <i data-lucide="external-link" class="module-external-icon"></i>
-        </a>
 
     </div>
 
@@ -144,7 +133,7 @@
                                 </h6>
 
                                 <span class="text-muted small">
-                                    {$mod.name|escape}
+                                    {$mod.name|replace:'frisay':'princex'|escape}
                                 </span>
                             </div>
 

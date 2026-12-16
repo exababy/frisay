@@ -18,7 +18,6 @@
 	{if $settingsTab == 'overview'}
 	<header class="settings-workspace__header">
 		<label class="settings-catalog-search" for="settingsCatalogSearch"><i data-lucide="search"></i><input type="search" id="settingsCatalogSearch" placeholder="{'Search settings...'|adminT}" autocomplete="off"><kbd>ESC</kbd></label>
-		<a href="https://www.youtube.com/@frisaycom" target="_blank" rel="noopener noreferrer" class="settings-workspace__help-link"><i data-lucide="circle-play"></i> {'Help videos'|adminT}</a>
 	</header>
 	{/if}
 

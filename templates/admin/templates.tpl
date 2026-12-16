@@ -119,7 +119,6 @@
 		<button type="submit" class="btn customer-filter-submit">{'Search'|adminT}</button>
 		<span class="customer-filter-spacer"></span>
 		<button type="button" class="btn btn-dark customer-filter-add" data-bs-toggle="modal" data-bs-target="#addThemeModal">{'Add New'|adminT}</button>
-		<a href="https://frisay.com/themes" target="_blank" class="btn btn-secondary customer-filter-add">Template Store</a>
 	</form>
 </div>
 

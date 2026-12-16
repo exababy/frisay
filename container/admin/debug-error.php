@@ -9,4 +9,4 @@
 		return;
 	}
 
-	throw new RuntimeException('FriSay hata sayfası testi. Bu hata bilerek oluşturuldu.');
+	throw new RuntimeException('Hata sayfası testi. Bu hata bilerek oluşturuldu.');

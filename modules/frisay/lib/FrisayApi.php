@@ -3,7 +3,7 @@
 namespace Frisay;
 
 /**
- * Uzak FriSay / FShop Web API istemcisi (`docs/WEBAPI.md`).
+ * Uzak PrinceX / FShop Web API istemcisi (`docs/WEBAPI.md`).
  */
 class FrisayApi
 {
@@ -209,7 +209,7 @@ class FrisayApi
 	public function request(string $method, string $path, ?array $body = null, array $query = []): array
 	{
 		if (!$this->isConfigured()) {
-			return ['ok' => false, 'success' => false, 'message' => 'FriSay API ayarları eksik'];
+			return ['ok' => false, 'success' => false, 'message' => 'PrinceX API ayarları eksik'];
 		}
 
 		if (!function_exists('curl_init')) {
@@ -226,7 +226,7 @@ class FrisayApi
 		$headers = [
 			'X-API-Key: ' . $this->apiKey,
 			'Accept: application/json',
-			'User-Agent: FriSay-Marketplace',
+			'User-Agent: PrinceX-Marketplace',
 		];
 
 		$method = strtoupper($method);

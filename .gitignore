@@ -72,3 +72,6 @@ modules/product-files/uploads/*
 !modules/product-files/uploads/index.php
 modules/antepli-vitrin/assets/uploads/menu/*
 !modules/antepli-vitrin/assets/uploads/menu/index.php
+
+# Panelden üretilir (SEO › llms.txt); yoksa /llms.txt dinamik olarak sunulur
+/llms.txt

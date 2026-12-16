@@ -102,7 +102,7 @@ class NewsFeed
 			'<?xml version="1.0" encoding="UTF-8"?>',
 			'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
 			'<channel>',
-			'<title>' . self::xmlEscape('FriSay ' . FShop::NAME . ' Haberleri') . '</title>',
+			'<title>' . self::xmlEscape(FShop::NAME . ' Haberleri') . '</title>',
 			'<link>' . self::xmlEscape($channelLink) . '</link>',
 			'<description>' . self::xmlEscape(FShop::NAME . ' sürüm, modül ve özellik duyuruları') . '</description>',
 			'<language>tr</language>',

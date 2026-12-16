@@ -6,6 +6,17 @@ define('IN_SCRIPT', true);
 require_once dirname(__DIR__) . '/config/admin_bootstrap.php';
 require_once dirname(__DIR__) . '/core/marketplace/bootstrap.php';
 
+// Görünen cron adresinde platform=princex kullanılır; içteki anahtar 'frisay' olarak kalır.
+if (($_GET['platform'] ?? '') === 'princex') {
+	$_GET['platform'] = 'frisay';
+}
+if (($_POST['platform'] ?? '') === 'princex') {
+	$_POST['platform'] = 'frisay';
+}
+if (($_REQUEST['platform'] ?? '') === 'princex') {
+	$_REQUEST['platform'] = 'frisay';
+}
+
 $action = trim((string) Tools::getValue('action'));
 
 $actions = [

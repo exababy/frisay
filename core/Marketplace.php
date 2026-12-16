@@ -277,7 +277,7 @@ class Marketplace
 		$urls['cronOrdersUrlN11'] = $api . '?action=cron&type=orders&platform=n11&token=' . $token;
 		$urls['cronQuestionsUrlN11'] = $api . '?action=cron&type=questions&platform=n11&token=' . $token;
 		$urls['cronOrdersUrlPs'] = $api . '?action=cron&type=orders&platform=prestashop&token=' . $token;
-		$urls['cronOrdersUrlFrisay'] = $api . '?action=cron&type=orders&platform=frisay&token=' . $token;
+		$urls['cronOrdersUrlFrisay'] = $api . '?action=cron&type=orders&platform=princex&token=' . $token;
 
 		$urls['exportOrdersUrl'] = $api . '?action=export-orders';
 		$urls['orderActionUrl'] = $api . '?action=order-action';

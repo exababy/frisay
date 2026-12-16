@@ -38,11 +38,12 @@ RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 RewriteRule ^\.git(/|$) - [F,L]
 RewriteRule ^\.svn(/|$) - [F,L]
 RewriteRule ^cache/assets/css/next-[a-f0-9]{16}\.css$ - [L]
-RewriteRule ^(logs|upgrade|cache|backups|config|core|container|storage|lang|tools)(/|$) - [F,L]
+RewriteRule ^(logs|upgrade|cache|backups|config|core|container|storage|lang|tools|docs|data)(/|$) - [F,L]
 RewriteRule ^install/.*\.sql$ - [F,L]
 RewriteRule ^modules/.*\.php$ - [F,L]
 RewriteRule ^img/.*\.php$ - [F,L]
-RewriteRule \.(sql|tpl)$ - [F,L]
+RewriteRule \.(sql|tpl|md)$ - [F,L]
+RewriteRule ^nginx\.conf\.example$ - [F,L]
 
 # PWA — dynamic manifest & service worker (mobil-app module)
 RewriteRule ^manifest\.json$ manifest.php [L]
@@ -78,7 +79,7 @@ RewriteRule ^api/cron$ api/cron.php [L,QSA]
 RewriteRule ^api/v1/?$ api/webapi.php [L,QSA]
 RewriteRule ^api/v1/(.*)$ api/webapi.php?route=$1 [L,QSA]
 
-# 4d1. PrestaShop-compatible WebService (FriSay facade — does not replace /api/v1)
+# 4d1. PrestaShop-compatible WebService (facade — does not replace /api/v1)
 RewriteRule ^api/?$ api/psws.php [L,QSA]
 RewriteRule ^api/(.+)$ api/psws.php?ps_path=$1 [L,QSA]
 

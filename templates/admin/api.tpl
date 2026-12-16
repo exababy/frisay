@@ -29,7 +29,7 @@
 	<div class="col-lg-5">
 		<div class="admin-panel p-3">
 			<h2 class="h6 mb-3">{'API status'|adminT}</h2>
-			<p class="small text-muted mb-2">FriSay JSON API: <code>{$webApiUrl|escape}</code></p>
+			<p class="small text-muted mb-2">JSON API: <code>{$webApiUrl|escape}</code></p>
 			<p class="small text-muted mb-2">PrestaShop uyumlu (kargo entegrasyonu): <code>{$psWsUrl|escape}</code></p>
 			<form method="post">
 				<input type="hidden" name="saveApiEnabled" value="1">
@@ -44,7 +44,6 @@
 				<li>Header: <code>X-API-Key: ...</code></li>
 				<li>{'or'|adminT} <code>Authorization: Bearer ...</code></li>
 				<li>PrestaShop / Prapazar: 32 karakterlik anahtar + HTTP Basic (Admin listesindeki Prapazar satırı)</li>
-				<li><a href="{$apiDocsPortalUrl|escape}" target="_blank" rel="noopener">{'FriSay API documentation'|adminT}</a></li>
 			</ul>
 		</div>
 
@@ -154,32 +153,6 @@
 				{/foreach}
 			</div>
 			{/if}
-		</div>
-
-		<div class="admin-panel p-3 mt-4">
-			<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-				<h2 class="h6 mb-0">{'Documentation'|adminT}</h2>
-				<a href="{$apiDocsPortalUrl|escape}" class="btn btn-sm btn-outline-dark" target="_blank" rel="noopener">{'All documentation'|adminT}</a>
-			</div>
-			<p class="small text-muted mb-3">{'Sample PHP code and endpoint descriptions for partner integration.'|adminT}</p>
-
-			{foreach $apiDocs as $section}
-			<div class="mb-3">
-				<div class="small fw-semibold text-muted text-uppercase mb-2" style="letter-spacing:.04em">{$section.group|escape}</div>
-				<div class="list-group list-group-flush border rounded">
-					{foreach $section.items as $doc}
-					<a href="{$doc.url|escape}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-start gap-2 py-2"
-						target="_blank" rel="noopener">
-						<span>
-							<span class="d-block fw-semibold">{$doc.title|escape}</span>
-							<span class="small text-muted">{$doc.desc|escape}</span>
-						</span>
-						<span class="text-muted small flex-shrink-0">↗</span>
-					</a>
-					{/foreach}
-				</div>
-			</div>
-			{/foreach}
 		</div>
 
 		<div class="admin-panel p-3 mt-4">

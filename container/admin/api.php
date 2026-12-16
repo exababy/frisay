@@ -157,7 +157,8 @@ $smarty->assign([
 	'editKey' => $editKey,
 	'webApiUrl' => rtrim($domain, '/') . '/api/v1/',
 	'psWsUrl' => rtrim($domain, '/') . '/api/',
-	'apiDocs' => $apiDocs,
+	// Dış (frisay.com) belge bağlantıları gösterilmez
+	'apiDocs' => [],
 	'apiDocsPortalUrl' => $apiDocsBase,
 	'psWsLogs' => $psWsLogs,
 ]);

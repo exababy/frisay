@@ -93,7 +93,7 @@ final class ErrorPage
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title><?= $status ?> · FriSay</title>
+	<title><?= $status ?></title>
 	<style>
 		*{box-sizing:border-box}
 		body{margin:0;background:#f5f3ff;color:#221942;font:16px/1.55 system-ui,sans-serif;padding:clamp(1rem,5vw,4rem)}
@@ -111,7 +111,7 @@ final class ErrorPage
 </head>
 <body>
 	<main>
-		<p class="brand">FriSay · HTTP <?= $status ?></p>
+		<p class="brand">HTTP <?= $status ?></p>
 		<h1><?= $escape($title) ?></h1>
 		<?php if ($showDetails): ?>
 			<dl>

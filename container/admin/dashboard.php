@@ -84,9 +84,9 @@
 		: [1 => 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 	$now = time();
 	$dashWhen = (int) date('j', $now) . ' ' . $months[(int) date('n', $now)] . ' ' . date('Y', $now) . ', ' . $weekdays[(int) date('w', $now)];
-	$dashSiteName = trim((string) Settings::get('SITE_NAME', 'FriSay'));
+	$dashSiteName = trim((string) Settings::get('SITE_NAME', FShop::NAME));
 	if ($dashSiteName === '') {
-		$dashSiteName = 'FriSay';
+		$dashSiteName = FShop::NAME;
 	}
 
 	$profitRate = (float) ($analytics['period_stats']['profit_rate'] ?? 0);

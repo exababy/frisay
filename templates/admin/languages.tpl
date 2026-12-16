@@ -24,10 +24,6 @@
 			<i data-lucide="plus" aria-hidden="true"></i>
 			{'Add language'|adminT}
 		</button>
-		<a href="https://frisay.com/languages" class="btn btn-outline-primary" target="_blank" rel="noopener">
-			<i data-lucide="download" aria-hidden="true"></i>
-			{'Download language'|adminT}
-		</a>
 		<a href="{$adminUrl}translations" class="btn btn-outline-secondary">
 			<i data-lucide="languages" aria-hidden="true"></i>
 			{'UI Translations'|adminT}
