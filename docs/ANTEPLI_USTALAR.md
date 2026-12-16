@@ -5,7 +5,7 @@ Bu dal, FriSay 3.0.2 üzerine **Antepli Ustalar** (Sıcak Fırından · Patisser
 | Parça | Konum | Ne yapar |
 |-------|-------|----------|
 | **Antepli Ustalar teması** | `templates/antepli/` | Mobil öncelikli vitrin teması. Mağazadaki gibi her ürün grubu (kerebiç, kahke, kuru pasta, İzmir bombası…) ayrı bir cam vitrinde, alüminyum tepsilerde. Marka renkleri: kahverengi `#3B1F0F`, bej `#F5D7A1`, krem beyaz. |
-| **Antepli Vitrin modülü** | `modules/antepli-vitrin/` | Kategori başına vitrin rengi / emoji / slogan / kurdele, ana sayfa metinleri, WhatsApp butonu, tek tıkla tema etkinleştirme, **tüm modülleri toplu kurma**, demo vitrin. |
+| **Antepli Vitrin modülü** | `modules/antepli-vitrin/` | Kategori başına vitrin rengi / emoji / slogan / kurdele, ana sayfa metinleri, WhatsApp butonu, tek tıkla tema etkinleştirme, **tüm modülleri toplu kurma**. |
 | **frisay.com'daki eksik modüller** | `modules/ai-chat`, `barcode-label`, `image-optimizer`, `product-files`, `story`, `whatsapp` | frisay.com/modules sayfasında olup repoda bulunmayan modüller. |
 
 frisay.com'daki diğer 25 modül zaten repoda vardı ve repodaki sürümleri sitedekilerden **daha yeni** (ör. `pos` 1.6.4 ↔ 1.4.0, `ai-assistant` 1.2.0 ↔ 1.0.0). Bu yüzden onlara dokunulmadı.
@@ -104,7 +104,6 @@ Site üç bölüme ayrılır:
      - Ödeme (PayTR, iyzico, KuveytTürk, ParamPOS…) ve API anahtarı isteyen modüller (Google, Akakçe, e-Fatura, kargo, reCAPTCHA, yapay zeka…) **pasif** kurulur. Ayarlarını girdikten sonra Modüller sayfasından etkinleştirin. Böylece bilgisi girilmemiş bir ödeme yöntemi müşteriye görünmez.
    - **Kategori vitrinleri** sekmesi: her kategori için ana sayfada gösterme, palet, emoji, slogan, kurdele.
    - **Ana sayfa & genel** sekmesi: duyuru bandı, hero metinleri ve butonları, rozetler, kayan yazı, WhatsApp numarası, footer metni, animasyon anahtarları.
-   - Demo istiyorsanız: "Demo vitrini yükle" (8 kategori, videolarınızdan alınmış görsellerle 26 örnek ürün; fiyatlar örnektir). Gerçek ürünlerinizi ekleyince demo ürünleri Ürünler sayfasından silebilirsiniz.
 3. Renkleri değiştirmek için: Admin → **Temalar → Antepli Ustalar → Özelleştir** (kahverengi, bej, krem, bakır vurgu, fıstık yeşili).
 4. Logo: tema Antepli Ustalar logosuyla gelir; Admin → Ayarlar → Logo'dan yüklerseniz o kullanılır.
 
@@ -148,9 +147,7 @@ Tasarım gereği hiçbir güncellemede tema veya modülü kaldırıp yeniden kur
 
 **Git ile çalışırken dikkat edilecekler**
 
-- Çekirdeği güncellemenin iki yolu var, birini seçin:
-  1. **Admin → Güncelleme** butonu (en kolayı). Antepli dosyaları korunur. Ancak sonra Git'ten yeni bir şey çekerseniz Plesk çekirdek dosyalarını repodaki eski haline döndürür. Git ile deploy kullanıyorsanız 2. yolu tercih edin.
-  2. **Git üzerinden**: FriSay'in yeni sürümünü bu dala birleştirin (`git merge`), Plesk'te **Pull** + **Deploy** yapın, ardından `https://alanadiniz.com/admin/upgrade` sayfasından bekleyen veritabanı göçlerini çalıştırın. (Antepli Vitrin modülünün kendi göçleri buna gerek kalmadan otomatik çalışır.)
+- Çekirdek güncellemesi **yalnızca Git üzerinden** yapılır: FriSay'in yeni sürümünü bu dala birleştirin (`git merge`), Plesk'te **Pull** + **Deploy** yapın, ardından `https://alanadiniz.com/admin/upgrade` sayfasından bekleyen veritabanı göçlerini çalıştırın. (Antepli Vitrin modülünün kendi göçleri buna gerek kalmadan otomatik çalışır.) Paneldeki uzaktan güncelleme (FriSay'den denetleme ve tek tıkla kurma) bu dalda kaldırılmıştır; `/admin/upgrade` sayfası yalnızca bekleyen veritabanı adımlarını uygular.
 - `.htaccess` repoda bulunur ve `RewriteBase /` (alan adının kökü) ile gelir. Dağıtım dosyayı farklı bir değerle geri yazarsa modül, ana sayfanın ilk açılışında `config/env.php` içindeki `REWRITE_BASE` değerine kendiliğinden döndürür (aksi halde `/admin`, `/menu`, `/magaza` 404 verir). `config/env.php` içindeki `ADMIN_URI` değerini değiştirdiyseniz her deploy'dan sonra `/admin` adresinden bir kez giriş yapın; FriSay `.htaccess`'i kendiliğinden yeniden senkronlar.
 
 ---

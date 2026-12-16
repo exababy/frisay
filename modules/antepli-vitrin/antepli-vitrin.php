@@ -16,7 +16,6 @@ require_once __DIR__ . '/lib/AntepliSocialService.php';
  * - Ana sayfa hero ve duyuru metinleri
  * - Tek tıkla tema etkinleştirme
  * - FriSay modüllerinin toplu kurulumu
- * - Demo vitrin: kerebiç, kahke, kuru pasta, İzmir bombası… (isteğe bağlı)
  * - QR menü (/menu): bölüm, çeşit ve fiyat listesi; kurumsal üst menü
  * - Sosyal bağlantı sayfası (/sosyal): menülerde görünmeyen "link in bio" sayfası
  *
@@ -179,12 +178,6 @@ class AntepliVitrinModule extends ModuleBase
 				AntepliSocialService::reset();
 				$flash = 'Sosyal bağlantı sayfası hazır listeye döndürüldü.';
 				$tab = 'sosyal';
-			} elseif (Tools::isSubmit('cvLoadDemo')) {
-				require_once __DIR__ . '/lib/AntepliVitrinDemo.php';
-				$result = AntepliVitrinDemo::load();
-				$flash = $result['message'];
-				$flashType = $result['success'] ? 'success' : 'danger';
-				$tab = 'genel';
 			}
 		}
 

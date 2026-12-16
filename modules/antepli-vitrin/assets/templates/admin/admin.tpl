@@ -85,7 +85,7 @@
 							<td><input type="text" name="styles[{$c.id_category}][ribbon]" value="{$c.style.ribbon|escape}" class="form-control form-control-sm" maxlength="64" placeholder="Günün favorisi"></td>
 						</tr>
 					{foreachelse}
-						<tr><td colspan="5" class="text-muted">Henüz kategori yok. “Ana sayfa &amp; genel” sekmesinden demo vitrini yükleyebilirsiniz.</td></tr>
+						<tr><td colspan="5" class="text-muted">Henüz kategori yok. Katalog › Kategoriler bölümünden ekleyin.</td></tr>
 					{/foreach}
 					</tbody>
 				</table>
@@ -223,14 +223,6 @@
 			</div>
 		</div>
 		<div class="col-lg-4">
-			<div class="admin-panel p-3 cv-admin__panel mb-4">
-				<h3 class="h6">Demo vitrin</h3>
-				<p class="small text-muted">8 kategori (Kerebiç, Yöresel Kahkeler, Şekerli / Tuzlu Kuru Pasta, Tahinli &amp; Çörekler, İzmir Bombası, Spesiyal &amp; Tartolet, Bayram Paketleri) ve videolarınızdan alınmış görsellerle örnek ürünler ekler. Fiyatlar örnektir. Var olan kayıtlar tekrar eklenmez.</p>
-				<form method="post" onsubmit="return confirm('Demo kategoriler ve ürünler eklensin mi?');">
-					<input type="hidden" name="token" value="{$adminToken}">
-					<button type="submit" name="cvLoadDemo" value="1" class="btn btn-outline-primary w-100">Demo vitrini yükle</button>
-				</form>
-			</div>
 			<div class="admin-panel p-3 cv-admin__panel">
 				<h3 class="h6">Güncellemeler</h3>
 				<ul class="small text-muted ps-3 mb-0">

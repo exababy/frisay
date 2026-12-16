@@ -99,12 +99,12 @@
 		'upgrade' => 0,
 	];
 
-	if ($adminUser) {
-		$updateStatus = UpdateChecker::maybeRefresh();
+	// Uzaktan (FriSay) güncelleme denetimi kapalı: güncellemeler git ile gelir.
+	// Rozet yalnızca bekleyen veritabanı adımı varken görünür.
+	$updateStatus = [];
 
-		if (!empty($updateStatus['update_available'])) {
-			$adminNavBadges['upgrade'] = 1;
-		}
+	if ($adminUser && !Upgrade::isUpToDate()) {
+		$adminNavBadges['upgrade'] = 1;
 	}
 
 	$adminMenuItems = Module::getAdminMenuItems();

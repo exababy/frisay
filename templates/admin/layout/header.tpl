@@ -170,18 +170,6 @@ try {
 			</div>
 			{/if}
 			<div class="admin-content">
-			{if $adminUriIsDefault|default:false AND $pageName == 'dashboard'}
-			<div class="adminAlert mb-3" role="alert">
-				<h5>{'Please change your admin URL'|adminT}</h5>
-				<p class="mb-2 mt-2 small">{'The default <em>/admin</em> path is easy for bots to find. Hide it with a custom slug:'|adminT nofilter}</p>
-				<ol class="small mb-2 ps-3">
-					<li>{'Open <em>config/env.php</em> and set for example:'|adminT nofilter} <em>'ADMIN_URI' =&gt; 'bo_9xK2m7',</em></li>
-					<li>{'Use only letters, numbers, underscore and hyphen. Do not rename the physical <em>admin/</em> folder.'|adminT nofilter}</li>
-					<li>{'Open the panel at the new URL (e.g. <em>/bo_9xK2m7/</em>) and bookmark it. The old <em>/admin</em> path will return 404.'|adminT nofilter}</li>
-				</ol>
-				<p class="small mb-0">{'Details:'|adminT} <em>docs/ADMIN_URI.md</em></p>
-			</div>
-			{/if}
 			{if !empty($adminHooks.admin_header)}
 			<div class="admin-layout-hook admin-layout-hook--header mb-3">
 				{$adminHooks.admin_header nofilter}
