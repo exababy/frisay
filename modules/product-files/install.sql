@@ -16,3 +16,15 @@ CREATE TABLE IF NOT EXISTS `product_files_documents` (
 	PRIMARY KEY (`id_document`),
 	KEY `id_product` (`id_product`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `product_files_links` (
+	`id_link` INT NOT NULL AUTO_INCREMENT,
+	`id_product` INT NOT NULL,
+	`title` VARCHAR(255) NOT NULL,
+	`url` VARCHAR(2048) NOT NULL,
+	`open_new_tab` TINYINT(1) NOT NULL DEFAULT 1,
+	`sort_order` INT NOT NULL DEFAULT 0,
+	`date_add` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	PRIMARY KEY (`id_link`),
+	KEY `id_product` (`id_product`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

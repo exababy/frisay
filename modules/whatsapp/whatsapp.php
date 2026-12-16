@@ -343,7 +343,7 @@ class WhatsappModule extends ModuleBase
 		}
 
 		$status = $this->getStatusNow();
-		$name = trim((string) Settings::get(self::SET_NAME, 'Destek'));
+		$name = trim((string) Settings::get(self::SET_NAME));
 		$greeting = trim((string) Settings::get(self::SET_GREETING, 'Merhaba 👋 Size nasıl yardımcı olabiliriz?'));
 		$avatar = '';
 
@@ -352,12 +352,12 @@ class WhatsappModule extends ModuleBase
 		}
 
 		$html = $this->renderFrontTemplate('footer', [
-			'waName' => $name !== '' ? $name : 'Destek',
+			'waName' => $name !== '' ? $name : $this->trans('chat.support'),
 			'waGreeting' => $greeting,
 			'waAvatar' => $avatar,
 			'waInitial' => mb_strtoupper(mb_substr($name !== '' ? $name : 'W', 0, 1, 'UTF-8')),
 			'waIsOpen' => !empty($status['is_open']),
-			'waStatusLabel' => $status['status_label'],
+			'waStatusLabel' => $this->trans(!empty($status['is_open']) ? 'chat.online' : 'chat.offline'),
 			'waOfflineMessage' => $status['offline_message'],
 			'waReplyWindow' => $status['reply_window'],
 			'waBaseUrl' => $this->buildWaLink(''),

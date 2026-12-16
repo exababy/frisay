@@ -12,6 +12,8 @@ if (!defined('IN_SCRIPT') || !Admin::isLoggedIn()) {
 	productFilesResponse(['success' => false, 'message' => 'Yönetici oturumu bulunamadı'], 403);
 }
 
+require_once dirname(__DIR__, 3) . '/core/MediaLibrary.php';
+
 // /api/module.php admin bootstrap'i kullanmadığı için token'ı oturumdan doğrula.
 $expectedToken = (string) ($_SESSION['admin_csrf_token'] ?? '');
 $token = (string) Tools::getValue('token');
@@ -25,6 +27,21 @@ if ($id < 1 || !Product::getByIdAdmin($id)) {
 }
 
 $kind = (string) Tools::getValue('kind');
+
+$deleteModuleUpload = static function (string $relativePath): void {
+	$relativePath = ltrim(str_replace('\\', '/', $relativePath), '/');
+
+	if ($relativePath === '' || strpos($relativePath, 'uploads/') !== 0) {
+		return;
+	}
+
+	$full = dirname(__DIR__) . '/' . $relativePath;
+
+	if (is_file($full)) {
+		@unlink($full);
+	}
+};
+
 $base = dirname(__DIR__) . '/uploads/' . $id;
 if (!is_dir($base) && !mkdir($base, 0755, true) && !is_dir($base)) {
 	productFilesResponse(['success' => false, 'message' => 'Yükleme klasörü oluşturulamadı'], 500);
@@ -65,6 +82,72 @@ if ($kind === 'documents') {
 	productFilesResponse(['success' => $inserted > 0, 'message' => $inserted . ' indirilebilir dosya eklendi']);
 }
 
+if ($kind === 'document_media') {
+	$titles = $_POST['document_titles'] ?? [];
+	$paths = $_POST['document_media_paths'] ?? [];
+
+	if (!is_array($titles) || !is_array($paths)) {
+		productFilesResponse(['success' => false, 'message' => 'Dosya verisi okunamadı'], 422);
+	}
+
+	$inserted = 0;
+	$count = max(count($titles), count($paths));
+
+	for ($i = 0; $i < $count; $i++) {
+		$mediaPath = trim((string) ($paths[$i] ?? ''));
+
+		if ($mediaPath === '') {
+			continue;
+		}
+
+		$validPath = MediaLibrary::validateSelectablePath($mediaPath, 'document');
+
+		if ($validPath === null) {
+			productFilesResponse(['success' => false, 'message' => 'Medya kütüphanesinden geçerli bir dosya seçin'], 422);
+		}
+
+		$title = trim(strip_tags((string) ($titles[$i] ?? '')));
+
+		if ($title === '') {
+			$title = pathinfo($validPath, PATHINFO_FILENAME);
+		}
+
+		$fileName = basename($validPath);
+		DB::execute(
+			'INSERT INTO product_files_documents (id_product, title, file_path, file_name) VALUES (?, ?, ?, ?)',
+			[$id, mb_substr($title, 0, 255), $validPath, $fileName]
+		);
+		$inserted++;
+	}
+
+	productFilesResponse([
+		'success' => $inserted > 0,
+		'message' => $inserted > 0 ? $inserted . ' dosya ürüne eklendi' : 'Eklemek için medyadan dosya seçin',
+	]);
+}
+
+if ($kind === 'logo_media') {
+	$mediaPath = trim((string) Tools::getValue('logo_media_path'));
+
+	if ($mediaPath === '') {
+		productFilesResponse(['success' => false, 'message' => 'Medya kütüphanesinden logo seçin'], 422);
+	}
+
+	$validPath = MediaLibrary::validateSelectablePath($mediaPath, 'image');
+
+	if ($validPath === null) {
+		productFilesResponse(['success' => false, 'message' => 'Geçerli bir görsel seçin (medya klasörü)'], 422);
+	}
+
+	$fileName = basename($validPath);
+	DB::execute(
+		'INSERT INTO product_files_assets (id_product, logo_path, logo_name) VALUES (?, ?, ?)
+		ON DUPLICATE KEY UPDATE logo_path = VALUES(logo_path), logo_name = VALUES(logo_name)',
+		[$id, $validPath, $fileName]
+	);
+	productFilesResponse(['success' => true, 'message' => 'Ürün logosu kaydedildi']);
+}
+
 if ($kind === 'logo') {
 	$file = $_FILES['logo_file'] ?? null;
 	if (!$file || (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || !is_uploaded_file((string) $file['tmp_name'])) {
@@ -85,6 +168,79 @@ if ($kind === 'logo') {
 	if (!empty($row['logo_path'])) @unlink(dirname(__DIR__) . '/' . $row['logo_path']);
 	DB::execute('INSERT INTO product_files_assets (id_product, logo_path, logo_name) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE logo_path = VALUES(logo_path), logo_name = VALUES(logo_name)', [$id, 'uploads/' . $id . '/' . $stored, $original]);
 	productFilesResponse(['success' => true, 'message' => 'Ürün logosu yüklendi']);
+}
+
+if ($kind === 'delete_document') {
+	$idDocument = (int) Tools::getValue('id_document');
+
+	if ($idDocument < 1) {
+		productFilesResponse(['success' => false, 'message' => 'Geçersiz dosya'], 422);
+	}
+
+	$row = DB::execute(
+		'SELECT * FROM product_files_documents WHERE id_document = ? AND id_product = ? LIMIT 1',
+		[$idDocument, $id]
+	);
+	$doc = is_array($row[0] ?? null) ? $row[0] : null;
+
+	if (!$doc) {
+		productFilesResponse(['success' => false, 'message' => 'Dosya bulunamadı'], 404);
+	}
+
+	$deleteModuleUpload((string) ($doc['file_path'] ?? ''));
+	DB::execute('DELETE FROM product_files_documents WHERE id_document = ? AND id_product = ?', [$idDocument, $id]);
+	productFilesResponse(['success' => true, 'message' => 'Dosya kaldırıldı']);
+}
+
+if ($kind === 'delete_logo') {
+	$rows = DB::getAssocRow('product_files_assets', 'id_product = ' . $id);
+	$row = is_array($rows[0] ?? null) ? $rows[0] : [];
+
+	if (!empty($row['logo_path'])) {
+		$deleteModuleUpload((string) $row['logo_path']);
+	}
+
+	DB::execute(
+		'INSERT INTO product_files_assets (id_product, logo_path, logo_name) VALUES (?, \'\', \'\')
+		ON DUPLICATE KEY UPDATE logo_path = \'\', logo_name = \'\'',
+		[$id]
+	);
+	productFilesResponse(['success' => true, 'message' => 'Logo kaldırıldı']);
+}
+
+if ($kind === 'links') {
+	$titles = $_POST['link_title'] ?? [];
+	$urls = $_POST['link_url'] ?? [];
+	$newTabs = $_POST['link_new_tab'] ?? [];
+	if (!is_array($titles) || !is_array($urls)) {
+		productFilesResponse(['success' => false, 'message' => 'Link verisi okunamadı'], 422);
+	}
+
+	DB::execute('DELETE FROM product_files_links WHERE id_product = ?', [$id]);
+
+	$inserted = 0;
+	$count = max(count($titles), count($urls));
+	for ($i = 0; $i < $count; $i++) {
+		$title = trim(strip_tags((string) ($titles[$i] ?? '')));
+		$url = trim((string) ($urls[$i] ?? ''));
+		if ($title === '' && $url === '') {
+			continue;
+		}
+		if ($url === '' || !filter_var($url, FILTER_VALIDATE_URL)) {
+			productFilesResponse(['success' => false, 'message' => 'Geçerli bir link URL girin (https://…)'], 422);
+		}
+		if ($title === '') {
+			$title = 'Link';
+		}
+		$openNew = is_array($newTabs) && in_array((string) $i, array_map('strval', $newTabs), true) ? 1 : 0;
+		DB::execute(
+			'INSERT INTO product_files_links (id_product, title, url, open_new_tab, sort_order) VALUES (?, ?, ?, ?, ?)',
+			[$id, mb_substr($title, 0, 255), mb_substr($url, 0, 2048), $openNew, $i]
+		);
+		$inserted++;
+	}
+
+	productFilesResponse(['success' => true, 'message' => $inserted . ' ürün linki kaydedildi']);
 }
 
 productFilesResponse(['success' => false, 'message' => 'Geçersiz işlem'], 400);
