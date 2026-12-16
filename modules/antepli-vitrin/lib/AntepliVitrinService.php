@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.4.1';
+	public const VERSION = '1.4.2';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -156,6 +156,7 @@ class AntepliVitrinService
 		// QR menü tabloları ve kurumsal sayfalar (Hakkımızda taslağı, Vizyon & Misyon)
 		AntepliMenuService::migrate();
 		self::seedMenuOnce();
+		self::seedMenuPricesOnce();
 		self::ensureCorporatePages();
 
 		// Instagram linki boşsa bir kereliğine markanın hesabını yaz (admin'den değiştirilebilir)
@@ -808,11 +809,13 @@ class AntepliVitrinService
 						continue;
 					}
 
-					foreach ($items as [$itemName, $description, $image]) {
+					foreach ($items as [$itemName, $description, $image, $price, $unit]) {
 						AntepliMenuService::saveItem([
 							'id_section' => (int) $section['id'],
 							'name' => $itemName,
 							'description' => $description,
+							'price' => (string) $price,
+							'unit' => $unit,
 							'image' => $dir . $image,
 							'active' => 1,
 						]);
@@ -826,6 +829,40 @@ class AntepliVitrinService
 		}
 
 		Settings::set('AU_MENU_SEEDED', '1');
+	}
+
+	/**
+	 * Hazır menü çeşitlerine tahmini (piyasa ortalaması) fiyat ve birim yazar. Yalnızca fiyatı
+	 * boş olan çeşitlere dokunur; yönetimden girilmiş fiyatı ezmez. Bir kez çalışır
+	 * (AU_MENU_PRICES_SEEDED). Çeşit, hazır görseliyle ya da adıyla eşleştirilir.
+	 */
+	private static function seedMenuPricesOnce(): void
+	{
+		if (Settings::get('AU_MENU_PRICES_SEEDED') === '1') {
+			return;
+		}
+
+		try {
+			require_once __DIR__ . '/AntepliMenuSeed.php';
+			$dir = 'modules/antepli-vitrin/assets/menu/';
+
+			foreach (AntepliMenuSeed::data() as [, , $items]) {
+				foreach ($items as [$itemName, , $image, $price, $unit]) {
+					DB::execute(
+						'UPDATE `' . AntepliMenuService::T_ITEMS . '`'
+						. ' SET price = ?, unit = IF(unit = \'\', ?, unit)'
+						. ' WHERE price = 0 AND (image = ? OR name = ?)',
+						[(float) $price, $unit, $dir . $image, $itemName]
+					);
+				}
+			}
+		} catch (Throwable $e) {
+			error_log('antepli-vitrin menu prices: ' . $e->getMessage());
+
+			return;
+		}
+
+		Settings::set('AU_MENU_PRICES_SEEDED', '1');
 	}
 
 	/**
