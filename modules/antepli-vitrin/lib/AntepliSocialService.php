@@ -18,10 +18,13 @@ class AntepliSocialService
 	public const KEY_TITLE = 'AU_SOCIAL_TITLE';
 	public const KEY_BIO = 'AU_SOCIAL_BIO';
 	public const MAX_LINKS = 20;
-	public const DEFAULT_BIO = 'Kuru pasta, kurabiye, kahke ve kerebiç.';
+	public const DEFAULT_BIO = 'Antep usulü kuru pasta, kurabiye, kahke ve kerebiç üretimi.';
 
-	/** Önceki sürümün hazır tanıtım yazısı (elle değiştirilmediyse yenisiyle değişir) */
-	public const OLD_BIO = 'Kerebiç, kahke ve kuru pasta. Sıcak fırından, her gün taze.';
+	/** Önceki sürümlerin hazır tanıtım yazıları (elle değiştirilmediyse yenisiyle değişir) */
+	public const OLD_BIOS = [
+		'Kerebiç, kahke ve kuru pasta. Sıcak fırından, her gün taze.',
+		'Kuru pasta, kurabiye, kahke ve kerebiç.',
+	];
 
 	public static function url(): string
 	{
@@ -95,16 +98,16 @@ class AntepliSocialService
 	{
 		$menuTitle = trim((string) Settings::get('AU_MENU_TITLE')) ?: 'Menü';
 		$links = [
-			['title' => $menuTitle, 'sub' => 'Çeşitlerimiz ve fiyatlar', 'url' => AntepliMenuService::ROUTE, 'icon' => 'menu'],
-			['title' => 'Online Sipariş', 'sub' => 'Kargoyla kapınıza', 'url' => AntepliVitrinService::SHOP_ROUTE, 'icon' => 'bag'],
+			['title' => $menuTitle, 'sub' => 'Ürünler ve güncel fiyatlar', 'url' => AntepliMenuService::ROUTE, 'icon' => 'menu'],
+			['title' => 'Online Sipariş', 'sub' => 'Kargo ile gönderim', 'url' => AntepliVitrinService::SHOP_ROUTE, 'icon' => 'bag'],
 		];
 
 		$whatsapp = preg_replace('/\D+/', '', (string) Settings::get('AU_WHATSAPP')) ?? '';
 
 		if ($whatsapp !== '') {
 			$links[] = [
-				'title' => 'WhatsApp\'tan yazın',
-				'sub' => 'Sipariş ve bilgi için',
+				'title' => 'WhatsApp',
+				'sub' => 'Sipariş ve bilgi',
 				'url' => 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode((string) Settings::get('AU_WHATSAPP_TEXT')),
 				'icon' => 'whatsapp',
 			];
@@ -120,21 +123,23 @@ class AntepliSocialService
 		$phoneTel = trim((string) Settings::get('CONTACT_PHONE_TEL')) ?: $phone;
 
 		if ($phone !== '') {
-			$links[] = ['title' => 'Bizi arayın', 'sub' => $phone, 'url' => 'tel:' . preg_replace('/[^\d+]/', '', $phoneTel), 'icon' => 'phone'];
+			$links[] = ['title' => 'Telefon', 'sub' => $phone, 'url' => 'tel:' . preg_replace('/[^\d+]/', '', $phoneTel), 'icon' => 'phone'];
 		}
 
 		$address = trim((string) Settings::get('CONTACT_ADDRESS'));
 
-		if ($address !== '') {
+		$mapUrl = AntepliVitrinService::sanitizeMapLink((string) Settings::get('AU_MAP_URL'));
+
+		if ($address !== '' || $mapUrl !== '') {
 			$links[] = [
-				'title' => 'Yol tarifi',
+				'title' => 'Adres ve yol tarifi',
 				'sub' => mb_substr($address, 0, 80),
-				'url' => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address),
+				'url' => $mapUrl !== '' ? $mapUrl : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($address),
 				'icon' => 'pin',
 			];
 		}
 
-		$links[] = ['title' => 'Web sitemiz', 'sub' => self::host(), 'url' => '/', 'icon' => 'globe'];
+		$links[] = ['title' => 'Kurumsal web sitemiz', 'sub' => self::host(), 'url' => '/', 'icon' => 'globe'];
 
 		return $links;
 	}

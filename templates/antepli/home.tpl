@@ -183,7 +183,7 @@
 				<ul class="cv-op__contact">
 					{if $contactPhone|default:'' != ''}<li><span>Telefon</span><a href="tel:{$contactPhoneTel|default:$contactPhone|escape}">{$contactPhone|escape}</a></li>{/if}
 					{if $contactEmail|default:'' != ''}<li><span>E-posta</span><a href="mailto:{$contactEmail|escape}">{$contactEmail|escape}</a></li>{/if}
-					{if $contactAddress|default:'' != ''}<li><span>Adres</span>{$contactAddress|escape}</li>{/if}
+					{if $contactAddress|default:'' != ''}<li><span>Adres</span>{if $cv.map_url|default:'' != ''}<a href="{$cv.map_url|escape}" target="_blank" rel="noopener">{$contactAddress|escape}</a>{else}{$contactAddress|escape}{/if}</li>{/if}
 					{if $openHour|default:'' != ''}<li><span>Çalışma saatleri</span>{$openHour|escape} – {$closeHour|default:''|escape}</li>{/if}
 				</ul>
 			</div>
@@ -191,6 +191,9 @@
 				<a href="{$domain}contact" class="cv-btn cv-btn--light">Mesaj gönderin</a>
 				{if $cv.whatsapp_link|default:'' != ''}
 				<a href="{$cv.whatsapp_link|escape}" class="cv-btn cv-btn--ghost-light" target="_blank" rel="noopener">WhatsApp</a>
+				{/if}
+				{if $cv.map_url|default:'' != ''}
+				<a href="{$cv.map_url|escape}" class="cv-btn cv-btn--ghost-light" target="_blank" rel="noopener">Yol tarifi</a>
 				{/if}
 			</div>
 		</div>

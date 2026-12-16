@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.5.6';
+	public const VERSION = '1.5.7';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -40,7 +40,7 @@ class AntepliVitrinService
 	public const KEY_HTACCESS = 'AU_HTACCESS_MTIME';
 
 	/** Hazır metinlerin sürümü; artınca refreshCopyOnce() yeniden çalışır */
-	private const COPY_VERSION = '2';
+	private const COPY_VERSION = '3';
 	public const TABLE = 'antepli_vitrin_styles';
 
 	/** @var array<string, mixed>|null */
@@ -162,6 +162,7 @@ class AntepliVitrinService
 		self::seedMenuPricesOnce();
 		self::ensureCorporatePages();
 		self::refreshCopyOnce();
+		self::applyBusinessInfoOnce();
 
 		// Instagram linki boşsa bir kereliğine markanın hesabını yaz (admin'den değiştirilebilir)
 		if (trim((string) Settings::get('INSTAGRAM_LINK')) === '' && Settings::get('AU_IG_PREFILLED') === '') {
@@ -252,9 +253,11 @@ class AntepliVitrinService
 			'AU_BADGE_2' => 'Toplu ve kurumsal sipariş',
 			'AU_BADGE_3' => 'Kargo ile gönderim',
 			'AU_SHOWCASE_TITLE' => 'Vitrinlerimiz',
-			'AU_SHOWCASE_TEXT' => 'Ürünleri çeşidine göre ayırdık. İstediğiniz bölüme bakıp sipariş verebilirsiniz.',
+			'AU_SHOWCASE_TEXT' => 'Ürünlerimiz çeşitlerine göre gruplandırılmıştır. İlgili vitrinden ürün seçerek sipariş verebilirsiniz.',
 			'AU_WHATSAPP' => '',
 			'AU_WHATSAPP_TEXT' => 'Merhaba, sipariş vermek istiyorum.',
+			// Google işletme kaydı / harita bağlantısı ("Yol tarifi")
+			'AU_MAP_URL' => 'https://share.google/Z5kEMBrKe3xQx0NZh',
 			'AU_SHOW_HOME_SLIDER' => '1',
 			'AU_SHOW_SPRINKLES' => '1',
 			'AU_SHOW_MARQUEE' => '1',
@@ -291,6 +294,7 @@ class AntepliVitrinService
 			'AU_SHOWCASE_TEXT' => [
 				'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi. Rafları kaydırarak keşfet.',
 				'Mağazamızdaki gibi: her çeşit kendi vitrininde, tepsi tepsi.',
+				'Ürünleri çeşidine göre ayırdık. İstediğiniz bölüme bakıp sipariş verebilirsiniz.',
 			],
 			'AU_MENU_INTRO' => ['Fırından taze çıkan çeşitlerimiz ve güncel fiyatlarımız.', 'Mağazamızda satılan ürünler ve fiyatları.'],
 			'AU_FOOTER_TEXT' => [
@@ -344,10 +348,22 @@ class AntepliVitrinService
 				$value = self::sanitizeLink($value);
 			}
 
+			if ($key === 'AU_MAP_URL') {
+				$value = self::sanitizeMapLink($value);
+			}
+
 			Settings::set($key, mb_substr(strip_tags($value), 0, 1200));
 		}
 
 		self::$frontConfig = null;
+	}
+
+	/** Harita bağlantısı: yalnızca http(s) adresi kabul edilir */
+	public static function sanitizeMapLink(string $url): string
+	{
+		$url = trim($url);
+
+		return preg_match('#^https?://#i', $url) && filter_var($url, FILTER_VALIDATE_URL) ? $url : '';
 	}
 
 	private static function sanitizeLink(string $url): string
@@ -681,6 +697,7 @@ class AntepliVitrinService
 			'showcase_title' => $settings['AU_SHOWCASE_TITLE'],
 			'showcase_text' => $settings['AU_SHOWCASE_TEXT'],
 			'whatsapp_link' => $waLink,
+			'map_url' => self::sanitizeMapLink((string) ($settings['AU_MAP_URL'] ?? '')),
 			'show_home_slider' => $settings['AU_SHOW_HOME_SLIDER'] === '1',
 			'show_sprinkles' => $settings['AU_SHOW_SPRINKLES'] === '1',
 			'show_marquee' => $settings['AU_SHOW_MARQUEE'] === '1',
@@ -937,6 +954,37 @@ class AntepliVitrinService
 		Settings::set('AU_PAGES_SEEDED', '1');
 	}
 
+	/**
+	 * İşletme bilgileri (Google işletme kaydından, Aralık 2026): telefon, adres, çalışma saatleri.
+	 * Bir kez yazılır (AU_BIZ_INFO); sonrasında Ayarlar'dan yapılan değişikliklere dokunulmaz.
+	 * WhatsApp numarası yalnızca kurulumdan kalan örnek numaraysa değiştirilir.
+	 */
+	private static function applyBusinessInfoOnce(): void
+	{
+		if (Settings::get('AU_BIZ_INFO') === '1') {
+			return;
+		}
+
+		Settings::set('CONTACT_PHONE', '0531 432 74 24');
+		Settings::set('CONTACT_PHONE_TEL', '+905314327424');
+		Settings::set('CONTACT_ADDRESS', 'Fıstıklı Mahallesi, 152072 Nolu Sokak No: 31/B, Şehitkamil / Gaziantep');
+		Settings::set('CONTACT_CITY', 'Gaziantep');
+		Settings::set('POSTAL_CODE', '27100');
+		Settings::set('OPEN_HOUR', '06:00');
+		Settings::set('CLOSE_HOUR', '22:00');
+
+		$placeholders = ['905551112233', '905550000000'];
+
+		foreach (['AU_WHATSAPP', 'WHATSAPP_PHONE'] as $key) {
+			if (in_array(preg_replace('/\D+/', '', (string) Settings::get($key)), $placeholders, true)) {
+				Settings::set($key, '905314327424');
+			}
+		}
+
+		Settings::set('AU_BIZ_INFO', '1');
+		self::$frontConfig = null;
+	}
+
 	/** Hakkımızda taslağı */
 	private static function aboutDraft(): string
 	{
@@ -1015,7 +1063,7 @@ class AntepliVitrinService
 				DB::execute('UPDATE `' . AntepliMenuService::T_SECTIONS . '` SET note = ? WHERE note = ?', [$new, $old]);
 			}
 
-			if (class_exists('AntepliSocialService') && trim((string) Settings::get(AntepliSocialService::KEY_BIO)) === AntepliSocialService::OLD_BIO) {
+			if (class_exists('AntepliSocialService') && in_array(trim((string) Settings::get(AntepliSocialService::KEY_BIO)), AntepliSocialService::OLD_BIOS, true)) {
 				Settings::set(AntepliSocialService::KEY_BIO, AntepliSocialService::DEFAULT_BIO);
 			}
 		} catch (Throwable $e) {

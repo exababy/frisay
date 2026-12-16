@@ -200,6 +200,12 @@
 						<input type="text" name="AU_WHATSAPP_TEXT" value="{$cvSettings.AU_WHATSAPP_TEXT|escape}" class="form-control">
 					</div>
 
+					<div class="col-12 mt-4"><h3 class="h6 mb-0">Harita bağlantısı</h3></div>
+					<div class="col-12">
+						<input type="text" name="AU_MAP_URL" value="{$cvSettings.AU_MAP_URL|escape}" class="form-control" placeholder="https://…">
+						<div class="form-text">“Yol tarifi” bağlantısı buraya gider. Telefon, adres ve çalışma saatleri Ayarlar bölümünden değişir.</div>
+					</div>
+
 					<div class="col-12 mt-4"><h3 class="h6 mb-0">Footer</h3></div>
 					<div class="col-12">
 						<textarea name="AU_FOOTER_TEXT" class="form-control" rows="2">{$cvSettings.AU_FOOTER_TEXT|escape}</textarea>

@@ -10,7 +10,7 @@
 	</div>
 	<div class="cv-product__promise cv-container" data-cv-reveal>
 		<div class="cv-promise"><span class="cv-promise__num">01</span><strong>Günlük üretim</strong><small>Kendi fırınımızda</small></div>
-		<div class="cv-promise"><span class="cv-promise__num">02</span><strong>Antep usulü</strong><small>Kendi tarifimizle</small></div>
-		<div class="cv-promise"><span class="cv-promise__num">03</span><strong>Kutulu gönderim</strong><small>Kargoyla adresinize</small></div>
+		<div class="cv-promise"><span class="cv-promise__num">02</span><strong>Antep usulü</strong><small>Geleneksel tarif</small></div>
+		<div class="cv-promise"><span class="cv-promise__num">03</span><strong>Kutulu gönderim</strong><small>Kargo ile teslimat</small></div>
 	</div>
 </div>

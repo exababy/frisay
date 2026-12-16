@@ -51,7 +51,7 @@
 			<ul>
 				{if $contactPhone}<li><a href="tel:{$contactPhoneTel|default:$contactPhone|escape}">{$contactPhone|escape}</a></li>{/if}
 				{if $contactEmail}<li><a href="mailto:{$contactEmail|escape}">{$contactEmail|escape}</a></li>{/if}
-				{if $contactAddress}<li>{$contactAddress|escape}</li>{/if}
+				{if $contactAddress}<li>{if $antepli.map_url|default:'' != ''}<a href="{$antepli.map_url|escape}" target="_blank" rel="noopener">{$contactAddress|escape}</a>{else}{$contactAddress|escape}{/if}</li>{/if}
 				<li>{$openHour|escape} – {$closeHour|escape}</li>
 			</ul>
 		</div>
