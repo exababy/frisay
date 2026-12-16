@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.5.0';
+	public const VERSION = '1.5.1';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -446,7 +446,11 @@ class AntepliVitrinService
 		$stored = trim((string) Settings::get('LOGO_HEADER'));
 
 		if ($stored !== '' && class_exists('SiteAssets', false) && SiteAssets::logoExists('header')) {
-			return SiteAssets::resolveLogoUrl('header');
+			// Görseller tarayıcıda uzun süre önbelleklenir; logo değişince hemen görünsün diye sürüm eki
+			$url = SiteAssets::resolveLogoUrl('header');
+			$mtime = @filemtime(dirname(__DIR__, 3) . '/img/' . basename((string) parse_url($url, PHP_URL_PATH)));
+
+			return $mtime ? $url . '?v=' . $mtime : $url;
 		}
 
 		return rtrim((string) $domain, '/') . '/templates/' . self::THEME . '/img/logo.png';
