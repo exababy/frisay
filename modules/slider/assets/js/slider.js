@@ -1,5 +1,5 @@
 /**
- * FShop Slider Module
+ * Slider Module
  */
 (function () {
 	'use strict';

@@ -12,7 +12,7 @@ class AiChatModule extends ModuleBase
 	public string $title = 'Yapay Zeka Canlı Destek';
 	public string $version = '1.1.0';
 	public string $description = 'WhatsApp tarzı yapay zeka müşteri hizmetleri sohbet penceresi';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = [
 		'footer' => 'Sağ altta canlı destek sohbet widget\'ı',
@@ -436,7 +436,7 @@ class AiChatModule extends ModuleBase
 
 		if (stripos($base, 'openrouter.ai') !== false) {
 			$headers[] = 'HTTP-Referer: ' . rtrim((string) Settings::get('DOMAIN'), '/');
-			$headers[] = 'X-Title: FShop AI Chat';
+			$headers[] = 'X-Title: PrinceX AI Chat';
 		}
 
 		if (function_exists('curl_init')) {

@@ -11,7 +11,7 @@ class PrestaShopModule extends MarketplaceSettingsModule
 	public string $name = 'prestashop';
 	public string $title = 'PrestaShop Entegrasyonu';
 	public string $description = 'PrestaShop mağaza ayarları ve sipariş senkronizasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',

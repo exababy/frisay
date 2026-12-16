@@ -11,7 +11,7 @@ class FriSayModule extends MarketplaceSettingsModule
 	public string $name = 'frisay';
 	public string $title = 'PrinceX Entegrasyonu';
 	public string $description = 'PrinceX mağaza ayarları ve sipariş senkronizasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',

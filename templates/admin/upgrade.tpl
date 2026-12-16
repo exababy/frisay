@@ -24,9 +24,9 @@
 			<h2 class="h6 mb-3">{'Version status'|adminT}</h2>
 			<dl class="row mb-0 small">
 				<dt class="col-5 text-muted">{'Installed schema'|adminT}</dt>
-				<dd class="col-7"><code>{$upgradeInstalled|escape}</code> <span class="text-muted">(FS_VERSION)</span></dd>
+				<dd class="col-7"><code>{$upgradeInstalled|escape}</code></dd>
 				<dt class="col-5 text-muted">{'Code version'|adminT}</dt>
-				<dd class="col-7"><code>{$upgradeCode|escape}</code> <span class="text-muted">(FShop::VERSION)</span></dd>
+				<dd class="col-7"><code>{$upgradeCode|escape}</code></dd>
 				<dt class="col-5 text-muted">{'Status'|adminT}</dt>
 				<dd class="col-7">
 					{if $upgradeUpToDate}

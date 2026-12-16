@@ -13,7 +13,7 @@ class MngKargoModule extends ModuleBase
 	public string $title = 'MNG Kargo · DHL eCommerce';
 	public string $version = '1.0.0';
 	public string $description = 'MNG SOAP ile gönderi oluşturur, barkod yazdırır ve takip bilgilerini günceller.';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'cargo',
 		'icon' => 'truck',

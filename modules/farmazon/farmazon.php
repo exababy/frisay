@@ -12,7 +12,7 @@ class FarmazonModule extends MarketplaceSettingsModule
 	public string $name = 'farmazon';
 	public string $title = 'Farmazon Entegrasyonu';
 	public string $description = 'Farmazon satış siparişleri ve mevcut ilanların fiyat ve stok yönetimi';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',
@@ -68,7 +68,7 @@ class FarmazonModule extends MarketplaceSettingsModule
 
 		$productId = $_POST['id_product'] ?? '';
 		if (!is_string($productId) || !ctype_digit($productId) || (int) $productId < 1) {
-			return 'Geçerli bir FShop ürünü seçin.';
+			return 'Geçerli bir PrinceX ürünü seçin.';
 		}
 		$idProduct = (int) $productId;
 		if ($action === 'link') {

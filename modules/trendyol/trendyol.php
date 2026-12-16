@@ -12,7 +12,7 @@ class TrendyolModule extends MarketplaceSettingsModule
 	public string $title = 'Trendyol Entegrasyonu';
 	public string $version = '2.0.1';
 	public string $description = 'Trendyol mağaza ayarları, sipariş ve soru senkronizasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',

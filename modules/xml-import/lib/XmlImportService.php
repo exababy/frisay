@@ -643,7 +643,7 @@ class XmlImportService
 
 	private static function fetchUrl(string $url): ?string
 	{
-		$download = Security::fetchOutboundUrl($url, 'FShop-XmlImport/1.0', 60, 15);
+		$download = Security::fetchOutboundUrl($url, 'PrinceX-XmlImport/1.0', 60, 15);
 		return $download['body'] ?? null;
 	}
 

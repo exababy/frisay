@@ -12,7 +12,7 @@ class WhatsappModule extends ModuleBase
 	public string $title = 'WhatsApp İletişim';
 	public string $version = '2.1.2';
 	public string $description = 'WhatsApp sohbet widget’ı — mesai saatleri ve wa.me yönlendirme';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = [
 		'footer' => 'WhatsApp canlı destek widget’ı (sabit buton)',

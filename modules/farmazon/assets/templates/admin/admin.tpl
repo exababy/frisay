@@ -7,7 +7,7 @@
 
 <section class="admin-panel p-3">
 	<h2 class="h6">Farmazon bağlantısı</h2>
-	<p class="text-muted">Farmazon hesabınızda FShop bağlantısını etkinleştirip oluşturduğunuz entegrasyon şifresini kullanın.</p>
+	<p class="text-muted">Farmazon hesabınızda PrinceX bağlantısını etkinleştirip oluşturduğunuz entegrasyon şifresini kullanın.</p>
 	<form method="post">
 		<input type="hidden" name="saveMarketplaceSettings" value="1">
 		<input type="hidden" name="token" value="{$adminToken|escape}">

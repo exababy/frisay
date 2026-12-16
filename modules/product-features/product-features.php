@@ -12,7 +12,7 @@ class ProductFeaturesModule extends ModuleBase
 	public string $title = 'Ürün Özellikleri';
 	public string $version = '1.0.0';
 	public string $description = 'RAM, kapasite, kamera gibi özellikler. Ürün sekmesinde ve kategori filtresinde görünür.';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = [
 		'admin_product_tab' => 'Admin ürün düzenleme — Özellikler sekmesi',

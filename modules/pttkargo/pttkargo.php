@@ -13,7 +13,7 @@ class PttKargoModule extends ModuleBase
 	public string $title = 'PTT Kargo';
 	public string $version = '2.0.0';
 	public string $description = 'PTT gönderisi oluşturur, barkod yazdırır ve gönderi hareketlerini sorgular.';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'cargo',
 		'icon' => 'package-check',
@@ -108,7 +108,7 @@ class PttKargoModule extends ModuleBase
 			return $this->result(false, 'Müşteri numarası, parola, barkod aralığı, gram ve desi değerlerini kontrol edin.');
 		}
 		if ($auto && ($carrier <= 0 || !Cargo::getById($carrier))) {
-			return $this->result(false, 'Otomatik gönderi için FShop kargo firmasını seçin.');
+			return $this->result(false, 'Otomatik gönderi için PrinceX kargo firmasını seçin.');
 		}
 		if (!$this->ensureSchema()) {
 			return $this->result(false, 'PTT gönderi tablosu hazırlanamadı.');

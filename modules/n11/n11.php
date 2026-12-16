@@ -11,7 +11,7 @@ class N11Module extends MarketplaceSettingsModule
 	public string $name = 'n11';
 	public string $title = 'N11 Entegrasyonu';
 	public string $description = 'N11 mağaza ayarları ve sipariş ve soru senkronizasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',

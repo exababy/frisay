@@ -94,7 +94,7 @@ class NewsFeed
 	{
 		$items = self::loadLocalItems();
 		$domain = Settings::get('DOMAIN') ?: 'https://frisay.com/';
-		$siteName = Settings::get('SITE_NAME') ?: 'FShop';
+		$siteName = Settings::get('SITE_NAME') ?: 'PrinceX';
 		$channelLink = rtrim($domain, '/');
 		$buildDate = gmdate('D, d M Y H:i:s') . ' GMT';
 

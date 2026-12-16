@@ -79,7 +79,7 @@
 		exit;
 	}
 
-	$pageTitle = 'FShop';
+	$pageTitle = 'PrinceX';
 	$pageDesc = Settings::get('SITE_NAME');
 	$css = $js = false;
 	$noLayout = false;

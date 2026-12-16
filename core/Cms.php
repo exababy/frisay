@@ -507,7 +507,7 @@ class Cms
 		return [
 			'hakkimizda' => [
 				'title' => 'Hakkımızda',
-				'desc' => 'FShop hakkında bilgi',
+				'desc' => 'PrinceX hakkında bilgi',
 			],
 			'mesafeli-satis' => [
 				'title' => 'Mesafeli Satış Sözleşmesi',

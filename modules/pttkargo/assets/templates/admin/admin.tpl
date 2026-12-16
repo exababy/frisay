@@ -28,7 +28,7 @@
 				<input id="pttEnd" name="barcode_end" class="form-control" value="{$pttEnd|escape}" inputmode="numeric" pattern="[0-9]+" required>
 			</div>
 			<div class="col-md-6">
-				<label for="pttCarrier" class="form-label">FShop kargo firması</label>
+				<label for="pttCarrier" class="form-label">PrinceX kargo firması</label>
 				<select id="pttCarrier" name="carrier" class="form-select">
 					<option value="0">Kargo firması seçin</option>
 					{foreach $pttCarriers as $carrier}

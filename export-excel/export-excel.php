@@ -13,7 +13,7 @@ class ExportExcelModule extends ModuleBase
 	public string $title = 'Excel Aktarım';
 	public string $version = '1.3.0';
 	public string $description = 'Ürün, sipariş ve müşteri Excel aktarımı';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = [
 		'admin_header' => 'Admin orta alan üstü — Excel aktarım',

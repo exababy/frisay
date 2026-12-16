@@ -14,7 +14,7 @@ class EdmModule extends ModuleBase
 	public string $name = 'edm';
 	public string $title = 'EDM e-Fatura';
 	public string $description = 'Siparişten EDM e-Fatura oluşturma ve durum sorgulama';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = ['category' => 'accounting', 'icon' => 'file-text', 'capabilities' => ['e-Fatura', 'e-Arşiv', 'Durum sorgulama']];
 	public array $displayHooks = ['admin_order_detail' => 'EDM e-Fatura'];
 	public array $defaultDisplayHooks = ['admin_order_detail'];

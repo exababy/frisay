@@ -1893,7 +1893,7 @@ class Product
 			return ['success' => false, 'message' => 'Geçersiz görsel URL'];
 		}
 
-		$download = Security::fetchOutboundUrl($url, 'FShop-WebAPI/1.0', 20, 10, 5 * 1024 * 1024);
+		$download = Security::fetchOutboundUrl($url, 'PrinceX-WebAPI/1.0', 20, 10, 5 * 1024 * 1024);
 		$binary = $download['body'] ?? '';
 		if ($binary === '') {
 			return ['success' => false, 'message' => $download['message'] ?? 'Görsel indirilemedi'];

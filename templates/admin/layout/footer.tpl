@@ -51,7 +51,8 @@
 </div>
 {/if}
 <p class="admin-footer-meta text-center">
-	<span class="text-muted">{$fshopName|escape} v{$fshopVersion|escape}</span>
+	<a href="https://princex.net/" target="_blank" rel="noopener">{$fshopName|escape}</a>
+	<span class="text-muted"> · v{$fshopVersion|escape}</span>
 </p>
 <script src="{$adminJsDir|default:''}popper.min.js"></script>
 <script src="{$adminJsDir|default:''}bootstrap.min.js"></script>

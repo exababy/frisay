@@ -9,7 +9,7 @@ class Seo
 	/** @return array<string, array{label_key: string, title_key: string, desc_key: string, robots_key: string, slug_key: string, slug: string, default_title: string, default_desc: string, default_robots: string}> */
 	public static function getPageDefinitions(): array
 	{
-		$siteName = Settings::get('SITE_NAME') ?: 'FShop';
+		$siteName = Settings::get('SITE_NAME') ?: 'PrinceX';
 
 		return [
 			'home' => [
@@ -198,7 +198,7 @@ class Seo
 
 		$siteName = trim((string) Settings::get('SITE_NAME'));
 
-		return $siteName !== '' ? $siteName : 'FShop';
+		return $siteName !== '' ? $siteName : 'PrinceX';
 	}
 
 	/**
@@ -210,7 +210,7 @@ class Seo
 		$pageTitle = trim($pageTitle);
 		$siteName = trim((string) Settings::get('SITE_NAME'));
 		if ($siteName === '') {
-			$siteName = 'FShop';
+			$siteName = 'PrinceX';
 		}
 		$suffix = self::getTitleSuffix();
 

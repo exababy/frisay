@@ -11,7 +11,7 @@ class PttavmModule extends MarketplaceLinkedModule
 	public string $name = 'pttavm';
 	public string $title = 'PttAVM Entegrasyonu';
 	public string $description = 'PttAVM sipariş, ilan, stok ve soru entegrasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace', 'icon' => 'store',
 		'capabilities' => ['Sipariş', 'İlan eşleme', 'Fiyat ve stok', 'Soru-cevap'],

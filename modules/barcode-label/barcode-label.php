@@ -12,7 +12,7 @@ class BarcodeLabelModule extends ModuleBase
 	public string $title = 'Barkod & Etiket';
 	public string $version = '1.0.0';
 	public string $description = 'Ürün adı, fiyat, indirim ve barkodlu etiket tasarlayıp yazdırır (termal yazıcı veya A4 etiket kağıdı).';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = [];
 	public array $defaultDisplayHooks = [];

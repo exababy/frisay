@@ -20,7 +20,7 @@
 				<input type="password" class="form-control" id="mngPassword" name="password" autocomplete="new-password"{if $mngHasPassword} placeholder="Kayıtlı · Değiştirmek için girin"{else} required{/if}>
 			</div>
 			<div class="col-md-6">
-				<label class="form-label" for="mngCarrier">FShop kargo firması</label>
+				<label class="form-label" for="mngCarrier">PrinceX kargo firması</label>
 				<select class="form-select" id="mngCarrier" name="carrier">
 					<option value="0">MNG Kargo</option>
 					{foreach $mngCarriers as $carrier}

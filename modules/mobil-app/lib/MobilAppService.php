@@ -230,8 +230,8 @@ class MobilAppService
 		$icons = self::buildIconEntries($s);
 
 		return [
-			'name' => (string) ($s['app_name'] ?: 'FShop'),
-			'short_name' => (string) ($s['short_name'] ?: self::clip((string) ($s['app_name'] ?: 'FShop'), 12)),
+			'name' => (string) ($s['app_name'] ?: 'PrinceX'),
+			'short_name' => (string) ($s['short_name'] ?: self::clip((string) ($s['app_name'] ?: 'PrinceX'), 12)),
 			'description' => (string) ($s['description'] ?: 'Online alışveriş'),
 			'id' => $scope,
 			'lang' => self::getLangCode(),
@@ -257,7 +257,7 @@ class MobilAppService
 	{
 		$scope = self::getScopePath();
 		$domain = rtrim(self::getDomain(), '/');
-		$siteName = 'FShop';
+		$siteName = 'PrinceX';
 
 		try {
 			$name = trim((string) Settings::get('SITE_NAME'));
@@ -312,7 +312,7 @@ class MobilAppService
 		$cacheName = 'mobil-app-' . self::CACHE_VERSION;
 
 		$js = <<<'JS'
-/* FShop mobil-app service worker */
+/* mobil-app service worker */
 const CACHE_NAME = '__CACHE_NAME__';
 const SCOPE_PATH = '__SCOPE_PATH__';
 const OFFLINE_URL = '__OFFLINE_URL__';
@@ -477,7 +477,7 @@ JS;
 	/** @return array<string, mixed> */
 	public static function fallbackSettings(): array
 	{
-		$siteName = 'FShop';
+		$siteName = 'PrinceX';
 
 		try {
 			$name = trim((string) Settings::get('SITE_NAME'));
@@ -881,7 +881,7 @@ JS;
 
 	private static function insertDefaults(): void
 	{
-		$siteName = trim((string) Settings::get('SITE_NAME')) ?: 'FShop';
+		$siteName = trim((string) Settings::get('SITE_NAME')) ?: 'PrinceX';
 
 		DB::execute(
 			'INSERT INTO `' . self::TABLE . '` (`id`, `enabled`, `app_name`, `short_name`, `description`) VALUES (?, 1, ?, ?, ?)',

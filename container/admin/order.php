@@ -193,7 +193,7 @@
 				'id_order' => $idOrder,
 			];
 
-			$siteName = Settings::get('SITE_NAME') ?: 'FShop';
+			$siteName = Settings::get('SITE_NAME') ?: 'PrinceX';
 			$subject = $siteName . ' - ' . adminT('Order details') . ' ' . (string) ($order['reference'] ?? '');
 
 			$result = CustomerContact::send(
@@ -264,7 +264,7 @@
 			$flashType = 'danger';
 		} else {
 			$order['customer_email'] = $orderEmail;
-			$subject = (Settings::get('SITE_NAME') ?: 'FShop') . ' - ' . adminT('Distance sales contract') . ' ' . (string) ($order['reference'] ?? '');
+			$subject = (Settings::get('SITE_NAME') ?: 'PrinceX') . ' - ' . adminT('Distance sales contract') . ' ' . (string) ($order['reference'] ?? '');
 			$sent = Mail::send($orderEmail, $subject, DistanceContract::render($order));
 			$flash = $sent
 				? adminT('The distance sales contract was emailed.')

@@ -11,7 +11,7 @@
 			<input type="hidden" name="id_product" value="{$id_product}">
 			<label class="form-label">
 				Farmazon satış fiyatı
-				<input type="number" name="farmazonSalePrice" step="0.01" min="0.01" class="form-control" value="{$mapping.sale_price|default:''|escape}" placeholder="FShop satış fiyatı">
+				<input type="number" name="farmazonSalePrice" step="0.01" min="0.01" class="form-control" value="{$mapping.sale_price|default:''|escape}" placeholder="PrinceX satış fiyatı">
 			</label>
 			<div class="d-flex flex-wrap gap-2">
 				<button type="submit" class="btn btn-dark" name="farmazonListingAction" value="send-price">Fiyat / Stok Güncelle</button>

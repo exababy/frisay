@@ -31,7 +31,7 @@ final class ProductSyncService
 	{
 		$listing = ltrim(trim($listing), '0');
 		if (!ctype_digit($listing) || !\Product::getByIdAdmin($idProduct)) {
-			return ['ok' => false, 'message' => 'Geçerli bir FShop ürün kimliği ve Farmazon ilan kimliği girin.'];
+			return ['ok' => false, 'message' => 'Geçerli bir PrinceX ürün kimliği ve Farmazon ilan kimliği girin.'];
 		}
 		try {
 			$remote = Api::call('GET', '/Listings/GetListing', ['listingId' => $listing]);
@@ -49,7 +49,7 @@ final class ProductSyncService
 					$linkedProduct = self::findProductId($listing);
 					if ($linkedProduct !== $idProduct) {
 						throw new \RuntimeException($linkedProduct > 0
-							? 'Bu Farmazon ilanı FShop ürün #' . $linkedProduct . ' ile zaten eşleşmiş.'
+							? 'Bu Farmazon ilanı PrinceX ürün #' . $linkedProduct . ' ile zaten eşleşmiş.'
 							: 'Farmazon eşlemesi veritabanına kaydedilemedi.');
 					}
 				}

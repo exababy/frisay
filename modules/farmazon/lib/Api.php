@@ -103,7 +103,7 @@ final class Api
 			CURLOPT_CONNECTTIMEOUT => 8,
 			CURLOPT_TIMEOUT => 25,
 			CURLOPT_HTTPHEADER => $headers,
-			CURLOPT_USERAGENT => 'FShop Farmazon Integration',
+			CURLOPT_USERAGENT => 'PrinceX Farmazon Integration',
 		]);
 		if ($body !== null) {
 			curl_setopt($curl, CURLOPT_POSTFIELDS, $body);

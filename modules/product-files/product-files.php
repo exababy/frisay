@@ -12,7 +12,7 @@ class ProductFilesModule extends ModuleBase
 	public string $title = 'Ürün Dosyaları ve Logoları';
 	public string $version = '1.2.0';
 	public string $description = 'Ürünlere PDF, resim veya TXT dokümanı ve ürün bilgi alanına logo ekler';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $displayHooks = [
 		'product_tab' => 'Ürün dokümanı sekme başlığı',
 		'product_tab_content' => 'Ürün dokümanı indirme bağlantısı',

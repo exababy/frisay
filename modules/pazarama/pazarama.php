@@ -11,7 +11,7 @@ class PazaramaModule extends MarketplaceLinkedModule
 	public string $name = 'pazarama';
 	public string $title = 'Pazarama Entegrasyonu';
 	public string $description = 'Pazarama sipariş, ilan, stok ve soru entegrasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace', 'icon' => 'store',
 		'capabilities' => ['Sipariş', 'İlan eşleme', 'Fiyat ve stok', 'Soru-cevap'],

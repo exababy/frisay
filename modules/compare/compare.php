@@ -14,7 +14,7 @@ class CompareModule extends ModuleBase
 	public string $title = 'Ürün Karşılaştırma';
 	public string $version = '1.0.0';
 	public string $description = 'En fazla dört ürünü mağazada yan yana karşılaştırır.';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public array $displayHooks = ['product_inf' => 'Ürün karşılaştırma düğmesi'];
 	public array $defaultDisplayHooks = ['product_inf'];

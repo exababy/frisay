@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.5.3';
+	public const VERSION = '1.5.4';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -913,7 +913,7 @@ class AntepliVitrinService
 			DB::execute(
 				"UPDATE cms_lang cl JOIN cms_pages cp ON cp.id_cms = cl.id_cms
 				 SET cl.content = ?, cl.summary = ?
-				 WHERE cp.slug = 'hakkimizda' AND cl.content LIKE '<p>FShop, açık kaynak e-ticaret%'",
+				 WHERE cp.slug = 'hakkimizda' AND (cl.content LIKE '<p>FShop, açık kaynak e-ticaret%' OR cl.content LIKE '<p>PrinceX, açık kaynak e-ticaret%')",
 				[$about, 'Antepli Ustalar: Antep usulü kuru pasta, kurabiye, kahke ve kerebiç.']
 			);
 		} catch (Throwable $e) {

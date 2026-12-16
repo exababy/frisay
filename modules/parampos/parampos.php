@@ -12,7 +12,7 @@ class ParamposModule extends ModuleBase
 	public string $title = 'ParamPOS';
 	public string $version = '1.1.0';
 	public string $description = 'ParamPOS ortak ödeme sayfası ile kredi/banka kartı ödemesi';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 
 	public bool $isPayment = true;
 	public bool $paysBeforeOrder = true;
@@ -171,7 +171,7 @@ class ParamposModule extends ModuleBase
 		$bodyParams = [
 			'GUID' => $guid,
 			'Borclu_Kisi_TC' => '',
-			'Borclu_Aciklama' => 'r|FShop siparis ' . $reference,
+			'Borclu_Aciklama' => 'r|PrinceX siparis ' . $reference,
 			'Borclu_Tutar' => 'r|' . $amount,
 			'Borclu_GSM' => 'r|' . $phone,
 			'Borclu_Odeme_Tip' => 'r|Diger',
@@ -711,7 +711,7 @@ class ParamposModule extends ModuleBase
 			'Content-Type: text/xml; charset=utf-8',
 			'SOAPAction: "https://turkodeme.com.tr/TO_Pre_Encrypting_OOS"',
 			'Content-Length: ' . strlen($xml),
-			'User-Agent: FShop-ParamPOS/1.1',
+			'User-Agent: PrinceX-ParamPOS/1.1',
 		]);
 		curl_setopt($ch, CURLOPT_TIMEOUT, 45);
 		curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, $verifySsl);

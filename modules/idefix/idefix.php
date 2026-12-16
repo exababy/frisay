@@ -11,7 +11,7 @@ class IdefixModule extends MarketplaceLinkedModule
 	public string $name = 'idefix';
 	public string $title = 'İdefix Entegrasyonu';
 	public string $description = 'İdefix sipariş, ilan, stok ve soru entegrasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace', 'icon' => 'store',
 		'capabilities' => ['Sipariş', 'İlan eşleme', 'Fiyat ve stok', 'Soru-cevap'],

@@ -11,7 +11,7 @@ class HepsiburadaModule extends MarketplaceSettingsModule
 	public string $name = 'hepsiburada';
 	public string $title = 'Hepsiburada Entegrasyonu';
 	public string $description = 'Hepsiburada mağaza ayarları ve sipariş ve soru senkronizasyonu';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $integration = [
 		'category' => 'marketplace',
 		'icon' => 'store',

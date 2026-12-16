@@ -14,7 +14,7 @@ class ThemeEditModule extends ModuleBase
 	public string $title = 'Görsel Tema Editörü';
 	public string $description = 'Temanın kendi ana sayfa şablonunu görsel olarak düzenler.';
 	public string $version = '1.0.0';
-	public string $author = 'FShop';
+	public string $author = 'PrinceX';
 	public array $adminStylesheets = ['editor.css'];
 	public array $adminScripts = ['editor.js'];
 
