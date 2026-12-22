@@ -146,15 +146,25 @@
 				</div>
 				<a href="{$cv.menu_url|escape}" class="cv-link">Tüm menü<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 			</header>
+			{* Görseli olan bölümler kart, görselsiz bölümler (içecekler vb.) altta bağlantı olarak listelenir *}
+			{assign var=_menuPlain value=0}
 			<div class="cv-op__menu">
 				{foreach $op.menu as $ms}
+				{if $ms.image == ''}{assign var=_menuPlain value=$_menuPlain+1}{continue}{/if}
 				<a href="{$cv.menu_url|escape}#menu-{$ms.id}" class="cv-op__menu-tile" data-cv-reveal>
-					<span class="cv-op__menu-img">{if $ms.image != ''}<img src="{$ms.image|escape}" alt="" loading="lazy" decoding="async">{/if}</span>
+					<span class="cv-op__menu-img"><img src="{$ms.image|escape}" alt="" loading="lazy" decoding="async"></span>
 					<span class="cv-op__menu-name">{$ms.name|escape}</span>
 					<span class="cv-op__menu-count">{$ms.count} çeşit</span>
 				</a>
 				{/foreach}
 			</div>
+			{if $_menuPlain > 0}
+			<ul class="cv-op__menu-more" data-cv-reveal>
+				{foreach $op.menu as $ms}
+				{if $ms.image == ''}<li><a href="{$cv.menu_url|escape}#menu-{$ms.id}">{$ms.name|escape}<small>{$ms.count}</small></a></li>{/if}
+				{/foreach}
+			</ul>
+			{/if}
 		</div>
 	</section>
 	{/if}

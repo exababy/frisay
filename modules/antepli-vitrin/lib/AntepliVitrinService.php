@@ -12,7 +12,7 @@ require_once __DIR__ . '/AntepliMenuService.php';
 class AntepliVitrinService
 {
 	/** Modül sürümü — her yayında artırın; boot() farkı görüp migrate() çalıştırır. */
-	public const VERSION = '1.5.7';
+	public const VERSION = '1.5.8';
 
 	/** Mağaza (e-ticaret vitrinleri) sayfasının adresi: /magaza */
 	public const SHOP_ROUTE = 'magaza';
@@ -160,6 +160,7 @@ class AntepliVitrinService
 		AntepliMenuService::migrate();
 		self::seedMenuOnce();
 		self::seedMenuPricesOnce();
+		self::seedDrinksOnce();
 		self::ensureCorporatePages();
 		self::refreshCopyOnce();
 		self::applyBusinessInfoOnce();
@@ -908,6 +909,50 @@ class AntepliVitrinService
 		}
 
 		Settings::set('AU_MENU_PRICES_SEEDED', '1');
+	}
+
+	/**
+	 * İçecek ve atıştırmalık bölümlerini menünün sonuna bir kez ekler (AU_MENU_DRINKS_SEEDED).
+	 * Aynı adlı bölüm varsa onu kullanır; bölümde aynı adlı çeşit varsa atlar (fiyatına dokunmaz).
+	 */
+	private static function seedDrinksOnce(): void
+	{
+		if (Settings::get('AU_MENU_DRINKS_SEEDED') === '1') {
+			return;
+		}
+
+		try {
+			require_once __DIR__ . '/AntepliMenuSeed.php';
+
+			foreach (AntepliMenuSeed::drinks() as [$name, $items]) {
+				$idSection = (int) DB::getValue('SELECT id_section FROM `' . AntepliMenuService::T_SECTIONS . '` WHERE name = ? LIMIT 1', [$name]);
+
+				if ($idSection <= 0) {
+					$section = AntepliMenuService::saveSection(['name' => $name, 'note' => '', 'active' => 1]);
+					$idSection = (int) ($section['id'] ?? 0);
+				}
+
+				if ($idSection <= 0) {
+					continue;
+				}
+
+				foreach ($items as [$itemName, $price]) {
+					$exists = DB::getValue('SELECT id_item FROM `' . AntepliMenuService::T_ITEMS . '` WHERE id_section = ? AND name = ? LIMIT 1', [$idSection, $itemName]);
+
+					if ($exists) {
+						continue;
+					}
+
+					AntepliMenuService::saveItem(['id_section' => $idSection, 'name' => $itemName, 'price' => (string) $price, 'active' => 1]);
+				}
+			}
+		} catch (Throwable $e) {
+			error_log('antepli-vitrin drinks seed: ' . $e->getMessage());
+
+			return;
+		}
+
+		Settings::set('AU_MENU_DRINKS_SEEDED', '1');
 	}
 
 	/**

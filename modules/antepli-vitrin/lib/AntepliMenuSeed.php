@@ -67,4 +67,107 @@ class AntepliMenuSeed
 			]],
 		];
 	}
+
+	/**
+	 * İçecekler ve atıştırmalıklar (işletmenin verdiği liste, Aralık 2026). Görselsiz çeşitlerdir.
+	 * Menüye bir kez eklenir (AntepliVitrinService::seedDrinksOnce); aynı adlı bölüm ya da çeşit varsa atlanır.
+	 *
+	 * @return list<array{0: string, 1: list<array{0: string, 1: int}>}> [bölüm, [[ad, fiyat]]]
+	 */
+	public static function drinks(): array
+	{
+		return [
+			['Sıcak İçecekler', [
+				['Çay', 15],
+				['Türk Kahvesi', 120],
+			]],
+			['Sıcak Kahveler', [
+				['Espresso', 180],
+				['Double Espresso', 180],
+				['Americano', 180],
+				['Ristretto', 180],
+				['Lungo', 180],
+				['Caffè Latte', 220],
+				['Cappuccino', 220],
+				['Flat White', 220],
+				['Caffè Mocha', 220],
+				['White Chocolate Mocha', 220],
+				['Caramel Macchiato', 220],
+				['Espresso Macchiato', 220],
+				['Vanilla Latte', 220],
+				['Caramel Latte', 220],
+				['Hazelnut Latte', 220],
+				['Cortado', 220],
+			]],
+			['Soğuk Kahveler', [
+				['Iced Espresso', 180],
+				['Iced Americano', 180],
+				['Iced Latte', 220],
+				['Iced Mocha', 220],
+				['Iced White Chocolate Mocha', 220],
+				['Iced Caramel Macchiato', 220],
+				['Iced Vanilla Latte', 220],
+				['Iced Caramel Latte', 220],
+				['Iced Hazelnut Latte', 220],
+				['Iced Flat White', 220],
+				['Frappe', 220],
+				['Caramel Frappe', 220],
+				['Chocolate Frappe', 220],
+			]],
+			['Gazlı İçecekler', [
+				['Beypazarı Sade Soda', 15],
+				['Limonlu Soda', 20],
+				['Elmalı Soda', 20],
+				['Çilekli Soda', 20],
+				['Karadutlu Soda', 20],
+				['Mandalinalı Soda', 20],
+				['Cam Şişe Kola', 30],
+				['Niğde Gazozu', 30],
+				['Sarıyer Kola 330 ml', 45],
+				['Sarıyer Kola 1 L', 55],
+				['Sarıyer Kola 2,5 L', 75],
+			]],
+			['Meyve Suları', [
+				['DİMES Şeftali', 20],
+				['DİMES Vişne', 20],
+				['DİMES Kayısı', 20],
+				['DİMES Karışık', 20],
+				['DİMES Portakal', 20],
+				['Teneke Şeftali 250 ml', 40],
+				['Teneke Vişne 250 ml', 40],
+				['Teneke Kayısı 250 ml', 40],
+				['Teneke Karışık 250 ml', 40],
+				['DİMES Şeftali 1 L', 70],
+				['DİMES Vişne 1 L', 70],
+				['DİMES Kayısı 1 L', 70],
+				['DİMES Karışık 1 L', 70],
+				['DİMES Portakal 1 L', 70],
+			]],
+			['Soğuk Çaylar', [
+				['Didi Şeftali 330 ml', 40],
+				['Didi Limon 330 ml', 40],
+				['Didi Bergamot 330 ml', 40],
+				['Didi Şeftali 2,5 L', 75],
+				['Didi Limon 2,5 L', 75],
+				['Didi Bergamot 2,5 L', 75],
+			]],
+			['Süt ve Ayran', [
+				['Çilekli Süt 200 ml', 25],
+				['Muzlu Süt 200 ml', 25],
+				['Kakaolu Süt 200 ml', 25],
+				['Ayran', 25],
+			]],
+			['Limonata ve Portakal Suyu', [
+				['Limonata', 70],
+				['Portakal Suyu', 90],
+			]],
+			['Su', [
+				['Su', 10],
+				['Su 1 L', 15],
+			]],
+			['Atıştırmalıklar', [
+				['Söğüş', 50],
+			]],
+		];
+	}
 }
